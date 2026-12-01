@@ -76,7 +76,7 @@
     "opossum": "10.0.0",
     "passport": "^0.7.0",
     "passport-oauth2": "^1.8.0",
-    "redis": "6.3.1",
+    "redis": "6.4.0",
     "superagent": "^10.4.2",
     "url-value-parser": "^2.2.0"
   },
