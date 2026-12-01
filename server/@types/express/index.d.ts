@@ -23,7 +23,7 @@ export declare module 'express-session' {
 
 export declare global {
   namespace Express {
-    interface User extends HmppsUser {
+    interface User extends Partial<HmppsUser> {
       username: string
       token?: string
       authSource: string
