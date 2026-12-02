@@ -1,12 +1,16 @@
 import type { NextFunction, Request, Response } from 'express'
 import config from '../config'
+import { PrisonerMockDataA } from '../data/localMockData/prisoner'
+import { prisonUserMock } from '../data/localMockData/user'
+import { auditServiceMock } from '../../tests/mocks/auditServiceMock'
 import { JustifyAccessController } from './justifyAccessController'
 
-const prisonerNumber = 'G6123VU'
+const { prisonerNumber } = PrisonerMockDataA
 const originalUrl = `/prisoner/${prisonerNumber}/alerts/active?sort=dateCreated%2CASC`
 
 describe('Justify access controller', () => {
-  const controller = new JustifyAccessController()
+  const auditService = auditServiceMock()
+  const controller = new JustifyAccessController(auditService)
 
   const flash = jest.fn() as jest.Mock<Request['flash']>
   let req: Request
@@ -23,6 +27,7 @@ describe('Justify access controller', () => {
 
   beforeEach(() => {
     req = {
+      id: 'req-111',
       method: 'GET',
       originalUrl,
       session: {},
@@ -32,25 +37,69 @@ describe('Justify access controller', () => {
     } as unknown as Request
     res = {
       locals: {
+        user: prisonUserMock,
         prisonerNumber,
         isHighProfilePrisoner: undefined,
         isHighProfilePrisonerOutsideCaseloads: undefined,
-        prisonerName: { firstLast: 'John Smith' },
+        prisonerName: { firstLast: 'John Saunders' },
       },
       redirect: jest.fn(),
       render: jest.fn(),
     } as unknown as Response
     next = jest.fn() as NextFunction
+
+    auditService.sendEvent.mockReturnValue(Promise.resolve())
   })
+
   afterEach(() => {
     jest.resetAllMocks()
   })
+
+  function expectNoAuditEvents(): void {
+    expect(auditService.sendEvent).not.toHaveBeenCalled()
+  }
+
+  function expectAuditEvents(lastStage: 'attempt' | 'success' | 'failure'): void {
+    expect(auditService.sendEvent).toHaveBeenCalledWith({
+      who: 'JSMITH_GEN',
+      what: 'VIEW_HIGH_PROFILE_PRISONER_DATA_ATTEMPT',
+      subjectId: 'G6123VU',
+      subjectType: 'PRISONER_ID',
+      correlationId: 'req-111',
+      justification: null,
+    })
+
+    if (lastStage === 'success') {
+      expect(auditService.sendEvent).toHaveBeenCalledTimes(2)
+      expect(auditService.sendEvent).toHaveBeenCalledWith({
+        who: 'JSMITH_GEN',
+        what: 'VIEW_HIGH_PROFILE_PRISONER_DATA_SUCCESS',
+        subjectId: 'G6123VU',
+        subjectType: 'PRISONER_ID',
+        correlationId: 'req-111',
+        justification: null,
+      })
+      expect(auditService.sendEvent).toHaveBeenCalledTimes(2)
+    } else if (lastStage === 'failure') {
+      expect(auditService.sendEvent).toHaveBeenCalledWith({
+        who: 'JSMITH_GEN',
+        what: 'VIEW_HIGH_PROFILE_PRISONER_DATA_FAILURE',
+        subjectId: 'G6123VU',
+        subjectType: 'PRISONER_ID',
+        correlationId: 'req-111',
+        justification: null,
+      })
+    } else {
+      expect(auditService.sendEvent).toHaveBeenCalledTimes(1)
+    }
+  }
 
   it('should defer to next request handler by default', () => {
     controller.requestHandler(req, res, next)
 
     expect(next).toHaveBeenCalledWith()
     expect(res.render).not.toHaveBeenCalled()
+    expectNoAuditEvents()
   })
 
   describe('when enabled', () => {
@@ -67,6 +116,7 @@ describe('Justify access controller', () => {
       expect(next).not.toHaveBeenCalled()
       expect(res.redirect).not.toHaveBeenCalled()
       expect(res.render).not.toHaveBeenCalled()
+      expectNoAuditEvents()
     })
 
     describe.each(['GET', 'POST'] as const)('and method is %s', method => {
@@ -100,6 +150,7 @@ describe('Justify access controller', () => {
         expect(next).toHaveBeenCalledWith()
         expect(res.redirect).not.toHaveBeenCalled()
         expect(res.render).not.toHaveBeenCalled()
+        expectNoAuditEvents()
       })
 
       it('should defer to next request handler when accessing high-profile prisoner outside caseloads and had already justified it', () => {
@@ -112,6 +163,7 @@ describe('Justify access controller', () => {
         expect(next).toHaveBeenCalledWith()
         expect(res.redirect).not.toHaveBeenCalled()
         expect(res.render).not.toHaveBeenCalled()
+        expectNoAuditEvents()
       })
     })
 
@@ -132,6 +184,7 @@ describe('Justify access controller', () => {
           errors: [],
           backUrl: '/',
         })
+        expectAuditEvents('attempt')
       })
 
       it.each([
@@ -203,6 +256,7 @@ describe('Justify access controller', () => {
           errors,
           backUrl: '/',
         })
+        expectAuditEvents('attempt')
       })
     })
 
@@ -223,6 +277,7 @@ describe('Justify access controller', () => {
         expect(next).not.toHaveBeenCalled()
         expect(res.redirect).toHaveBeenCalledWith(originalUrl)
         expect(res.render).not.toHaveBeenCalled()
+        expectAuditEvents('success')
       })
 
       it.each([
@@ -287,6 +342,7 @@ describe('Justify access controller', () => {
           expect(next).not.toHaveBeenCalled()
           expect(res.redirect).toHaveBeenCalledWith(originalUrl)
           expect(res.render).not.toHaveBeenCalled()
+          expectAuditEvents('failure')
         },
       )
     })

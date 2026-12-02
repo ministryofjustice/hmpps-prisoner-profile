@@ -1,9 +1,14 @@
 import type { Request, RequestHandler, Response } from 'express'
+import logger from '../../logger'
 import config from '../config'
+import type { AuditService } from '../services/interfaces/auditService'
+import { SubjectType } from '../services/interfaces/auditService/subjectType'
 
 /** Presents a form where justification must be entered once per session to access the given high-profile prisoner */
 // eslint-disable-next-line import/prefer-default-export
 export class JustifyAccessController {
+  constructor(private readonly auditService: AuditService) {}
+
   #characterLimit = 250
 
   get requestHandler(): RequestHandler {
@@ -28,6 +33,8 @@ export class JustifyAccessController {
         next()
         return
       }
+
+      this.sendAuditEvent(req, res, 'ATTEMPT')
 
       if (req.method === 'POST') {
         this.submitForm(req, res)
@@ -63,11 +70,15 @@ export class JustifyAccessController {
     if (errors.length > 0) {
       req.flash('formValues', { confirmation, justification })
       req.flash('errors', errors)
+
+      this.sendAuditEvent(req, res, 'FAILURE')
     } else {
       if (!req.session.justifiedHighProfilePrisonerAccess) {
         req.session.justifiedHighProfilePrisonerAccess = {}
       }
       req.session.justifiedHighProfilePrisonerAccess[prisonerNumber] = justification
+
+      this.sendAuditEvent(req, res, 'SUCCESS')
     }
 
     res.redirect(req.originalUrl)
@@ -99,6 +110,21 @@ export class JustifyAccessController {
     const confirmation = confirmationRaw === 'yes' ? 'yes' : undefined
     const justification = justificationRaw?.trim() ?? ''
     return { confirmation, justification }
+  }
+
+  private sendAuditEvent(req: Request, res: Response, stage: 'ATTEMPT' | 'SUCCESS' | 'FAILURE'): void {
+    const { prisonerNumber, user } = res.locals
+
+    this.auditService
+      .sendEvent({
+        what: `VIEW_HIGH_PROFILE_PRISONER_DATA_${stage}`,
+        who: user.username,
+        subjectId: prisonerNumber,
+        subjectType: SubjectType.PrisonerId,
+        correlationId: req.id,
+        justification: null,
+      })
+      .catch(error => logger.error(error))
   }
 }
 
