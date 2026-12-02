@@ -59,7 +59,9 @@ describe('Justify access controller', () => {
     expect(auditService.sendEvent).not.toHaveBeenCalled()
   }
 
-  function expectAuditEvents(lastStage: 'attempt' | 'success' | 'failure'): void {
+  function expectAuditEvents(lastStage: 'attempt' | 'failure'): void
+  function expectAuditEvents(lastStage: 'success', justification: string): void
+  function expectAuditEvents(lastStage: 'attempt' | 'success' | 'failure', justification: string | null = null): void {
     expect(auditService.sendEvent).toHaveBeenCalledWith({
       who: 'JSMITH_GEN',
       what: 'VIEW_HIGH_PROFILE_PRISONER_DATA_ATTEMPT',
@@ -77,7 +79,7 @@ describe('Justify access controller', () => {
         subjectId: 'G6123VU',
         subjectType: 'PRISONER_ID',
         correlationId: 'req-111',
-        justification: null,
+        justification,
       })
       expect(auditService.sendEvent).toHaveBeenCalledTimes(2)
     } else if (lastStage === 'failure') {
@@ -277,7 +279,7 @@ describe('Justify access controller', () => {
         expect(next).not.toHaveBeenCalled()
         expect(res.redirect).toHaveBeenCalledWith(originalUrl)
         expect(res.render).not.toHaveBeenCalled()
-        expectAuditEvents('success')
+        expectAuditEvents('success', 'checking non-associations for work')
       })
 
       it.each([

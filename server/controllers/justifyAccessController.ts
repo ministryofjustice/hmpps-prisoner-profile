@@ -122,7 +122,7 @@ export class JustifyAccessController {
         subjectId: prisonerNumber,
         subjectType: SubjectType.PrisonerId,
         correlationId: req.id,
-        justification: null,
+        justification: req.session.justifiedHighProfilePrisonerAccess?.[prisonerNumber] ?? null,
       })
       .catch(error => logger.error(error))
   }
