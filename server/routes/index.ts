@@ -70,7 +70,7 @@ export default function routes(services: Services): Router {
     next()
   })
 
-  const justifyAccessController = new JustifyAccessController()
+  const justifyAccessController = new JustifyAccessController(services.auditService)
   router.use(
     basePath,
     getPrisonerData(services, { minimal: true }),
