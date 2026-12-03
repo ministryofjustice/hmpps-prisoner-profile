@@ -8,7 +8,7 @@ import { appWithAllRoutes, flashProvider } from './testutils/appSetup'
 import { aliasServiceMock } from '../../tests/mocks/aliasServiceMock'
 import { auditServiceMock } from '../../tests/mocks/auditServiceMock'
 import { commonApiRoutesMock } from '../../tests/mocks/comonApiRoutesMock'
-import { permissionsApiClientMock } from '../../tests/mocks/permissionsApiClientMock'
+import { permissionsServiceMock } from '../../tests/mocks/permissionsServiceMock'
 import { prisonerSearchClientMock } from '../../tests/mocks/prisonerSearchClientMock'
 import errorHandler from '../errorHandler'
 
@@ -30,19 +30,19 @@ describe('Justify access checks are correctly wired up', () => {
   })
 
   const auditService = auditServiceMock()
-  const permissionsApiClient = permissionsApiClientMock()
+  const permissionsService = permissionsServiceMock()
   const prisonerSearchClient = prisonerSearchClientMock()
 
   const makeApp = () =>
     appWithAllRoutes({
       services: {
         dataAccess: {
-          permissionsApiClientBuilder: () => permissionsApiClient,
           prisonerSearchApiClientBuilder: () => prisonerSearchClient,
         } as unknown as DataAccess,
         auditService,
         commonApiRoutes: commonApiRoutesMock(),
         aliasService: aliasServiceMock(),
+        prisonPermissionsService: permissionsService,
       },
       userSupplier: () => prisonUserMock,
     })
@@ -76,7 +76,7 @@ describe('Justify access checks are correctly wired up', () => {
       .get(url)
       .expect(res => {
         expectNoRoutesMatched(res)
-        expect(permissionsApiClient.checkHighProfilePrisonerStatus).not.toHaveBeenCalled()
+        expect(permissionsService.checkHighProfilePrisonerStatus).not.toHaveBeenCalled()
       })
   })
 
@@ -89,13 +89,13 @@ describe('Justify access checks are correctly wired up', () => {
       {
         scenario: 'not high-profile',
         setup() {
-          permissionsApiClient.checkHighProfilePrisonerStatus.mockResolvedValue(false)
+          permissionsService.checkHighProfilePrisonerStatus.mockResolvedValue(false)
         },
       },
       {
         scenario: 'high-profile and in caseloads',
         setup() {
-          permissionsApiClient.checkHighProfilePrisonerStatus.mockResolvedValue(true)
+          permissionsService.checkHighProfilePrisonerStatus.mockResolvedValue(true)
           prisonerSearchClient.getPrisonerDetails.mockResolvedValue(prisonerInCaseloads)
         },
       },
@@ -106,13 +106,13 @@ describe('Justify access checks are correctly wired up', () => {
         .get(url)
         .expect(res => {
           expectNoRoutesMatched(res)
-          expect(permissionsApiClient.checkHighProfilePrisonerStatus).toHaveBeenCalledWith(prisonerNumber)
+          expect(permissionsService.checkHighProfilePrisonerStatus).toHaveBeenCalledWith(prisonerNumber)
         })
     })
 
     describe('accessing high-profile prisoner outside of caseloads', () => {
       beforeEach(() => {
-        permissionsApiClient.checkHighProfilePrisonerStatus.mockResolvedValue(true)
+        permissionsService.checkHighProfilePrisonerStatus.mockResolvedValue(true)
       })
 
       it('should ask for justification', () => {
@@ -122,7 +122,7 @@ describe('Justify access checks are correctly wired up', () => {
           .expect(200)
           .expect(res => {
             expectJustifyAccessForm(res)
-            expect(permissionsApiClient.checkHighProfilePrisonerStatus).toHaveBeenCalledWith(prisonerNumber)
+            expect(permissionsService.checkHighProfilePrisonerStatus).toHaveBeenCalledWith(prisonerNumber)
             expect(flashProvider).not.toHaveBeenCalledWith(
               'errors',
               expect.arrayContaining([
@@ -134,7 +134,7 @@ describe('Justify access checks are correctly wired up', () => {
       })
 
       it('should redirect back to page being accessed when justification was incorrectly submitted', () => {
-        permissionsApiClient.checkHighProfilePrisonerStatus.mockResolvedValue(true)
+        permissionsService.checkHighProfilePrisonerStatus.mockResolvedValue(true)
 
         return request
           .agent(makeApp())
@@ -145,7 +145,7 @@ describe('Justify access checks are correctly wired up', () => {
             expect(res.redirects).toHaveLength(1)
             expect(res.request.url).toMatch(url)
             expectJustifyAccessForm(res)
-            expect(permissionsApiClient.checkHighProfilePrisonerStatus).toHaveBeenCalledWith(prisonerNumber)
+            expect(permissionsService.checkHighProfilePrisonerStatus).toHaveBeenCalledWith(prisonerNumber)
             expect(flashProvider).toHaveBeenCalledWith(
               'errors',
               expect.arrayContaining([
@@ -157,7 +157,7 @@ describe('Justify access checks are correctly wired up', () => {
       })
 
       it('should redirect back to page being accessed when justification was correctly submitted', () => {
-        permissionsApiClient.checkHighProfilePrisonerStatus.mockResolvedValue(true)
+        permissionsService.checkHighProfilePrisonerStatus.mockResolvedValue(true)
 
         return request
           .agent(makeApp())
@@ -168,7 +168,7 @@ describe('Justify access checks are correctly wired up', () => {
             expect(res.redirects).toHaveLength(1)
             expect(res.request.url).toMatch(url)
             expectNoRoutesMatched(res)
-            expect(permissionsApiClient.checkHighProfilePrisonerStatus).toHaveBeenCalledWith(prisonerNumber)
+            expect(permissionsService.checkHighProfilePrisonerStatus).toHaveBeenCalledWith(prisonerNumber)
             expect(flashProvider).not.toHaveBeenCalled()
           })
       })
