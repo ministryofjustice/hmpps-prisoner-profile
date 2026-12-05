@@ -1,9 +1,10 @@
 import type { NextFunction, Request, Response } from 'express'
-import type { PermissionsService } from '@ministryofjustice/hmpps-prison-permissions-lib'
+import type { PrisonerPermissions } from '@ministryofjustice/hmpps-prison-permissions-lib'
 import { PrisonerMockDataA } from '../data/localMockData/prisoner'
 import { prisonUserMock } from '../data/localMockData/user'
 import { inmateDetailMock } from '../data/localMockData/inmateDetailMock'
 import { auditServiceMock } from '../../tests/mocks/auditServiceMock'
+import { permissionsServiceMock } from '../../tests/mocks/permissionsServiceMock'
 import { justifiedHighProfilePrisonerAccessSpy } from '../../tests/utils/justifiedHighProfilePrisonerAccessSpy'
 import type { AuditService } from '../services/interfaces/auditService'
 import { Page } from '../services/interfaces/auditService/page'
@@ -16,15 +17,15 @@ let req: Request
 let res: Response
 let next: NextFunction
 let controller: DuplicateProfilesController
-let permissionsService: PermissionsService
+const permissionsService = permissionsServiceMock()
 let auditService: AuditService
 
 const prisonerInContext = PrisonerMockDataA
 const duplicateRecord1 = { ...PrisonerMockDataA, prisonerNumber: 'X1111XX', prisonId: 'OUT' }
 const duplicateRecord2 = { ...PrisonerMockDataA, prisonerNumber: 'Y1111YY', prisonId: 'TRN' }
 
-const mockPermissionsRecord1 = { permission1: true }
-const mockPermissionsRecord2 = { permission2: true }
+const mockPermissionsRecord1 = { permission1: true } as unknown as PrisonerPermissions
+const mockPermissionsRecord2 = { permission2: true } as unknown as PrisonerPermissions
 
 describe('DuplicateProfilesController', () => {
   const justifiedHighProfilePrisonerAccess = justifiedHighProfilePrisonerAccessSpy()
@@ -32,13 +33,11 @@ describe('DuplicateProfilesController', () => {
   beforeEach(() => {
     jest.resetAllMocks()
 
-    permissionsService = {
-      getPrisonerPermissions: jest.fn().mockImplementation(({ prisoner }) => {
-        if (prisoner.prisonerNumber === duplicateRecord1.prisonerNumber) return mockPermissionsRecord1
-        if (prisoner.prisonerNumber === duplicateRecord2.prisonerNumber) return mockPermissionsRecord2
-        return {}
-      }),
-    } as unknown as PermissionsService
+    permissionsService.getPrisonerPermissions.mockImplementation(({ prisoner: { prisonerNumber } }) => {
+      if (prisonerNumber === duplicateRecord1.prisonerNumber) return mockPermissionsRecord1
+      if (prisonerNumber === duplicateRecord2.prisonerNumber) return mockPermissionsRecord2
+      return {} as PrisonerPermissions
+    })
 
     auditService = auditServiceMock()
     controller = new DuplicateProfilesController(permissionsService, auditService)
