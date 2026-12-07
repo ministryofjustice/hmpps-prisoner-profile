@@ -1,6 +1,6 @@
 import type { UUID } from 'node:crypto'
 import type SharedData from '@ministryofjustice/hmpps-connect-dps-components/dist/types/SharedData'
-import type { PrisonerPermissions } from '@ministryofjustice/hmpps-prison-permissions-lib'
+import type { LocalsExtension } from '@ministryofjustice/hmpps-prison-permissions-lib'
 import type HmppsError from '../../interfaces/HmppsError'
 import type { HmppsUser } from '../../interfaces/HmppsUser'
 import type { AlertSummaryData } from '../../data/interfaces/alertsApi/Alert'
@@ -48,7 +48,7 @@ export declare global {
       flash(type: string, message: unknown): number
     }
 
-    interface Locals {
+    interface Locals extends LocalsExtension {
       feComponents: {
         header: string
         footer: string
@@ -57,11 +57,6 @@ export declare global {
         sharedData: SharedData
       }
       user: HmppsUser
-      prisonerPermissions?: PrisonerPermissions
-      /** Whether current prisoner is high-profile */
-      isHighProfilePrisoner?: boolean
-      /** Whether current prisoner is high-profile, in prison but outside user’s caseloads */
-      isHighProfilePrisonerOutsideCaseloads?: boolean
     }
   }
 }

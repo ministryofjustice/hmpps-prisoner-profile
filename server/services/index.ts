@@ -1,6 +1,6 @@
 import { SQSClient } from '@aws-sdk/client-sqs'
 import { ApolloClient, HttpLink, InMemoryCache } from '@apollo/client'
-import { PermissionsService as PrisonPermissionsService } from '@ministryofjustice/hmpps-prison-permissions-lib'
+import { PermissionsService, PermissionsServiceInterface } from '@ministryofjustice/hmpps-prison-permissions-lib'
 import { AuthenticationClient } from '@ministryofjustice/hmpps-auth-clients'
 import { OsPlacesAddressService } from '@ministryofjustice/hmpps-connect-dps-shared-items'
 import { telemetry } from '@ministryofjustice/hmpps-azure-telemetry'
@@ -97,7 +97,8 @@ export const services = () => {
     config.audit.enabled,
   )
 
-  const prisonPermissionsService = PrisonPermissionsService.create({
+  const prisonPermissionsService: PermissionsServiceInterface = PermissionsService.create({
+    permissionsConfig: config.apis.permissionsApi,
     prisonerSearchConfig: config.apis.prisonerSearchApi,
     authenticationClient: new AuthenticationClient(config.apis.hmppsAuth, logger, tokenStore),
     logger,

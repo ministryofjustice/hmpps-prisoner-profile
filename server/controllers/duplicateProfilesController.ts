@@ -1,5 +1,5 @@
 import type { NextFunction, Request, Response } from 'express'
-import type { PermissionsService } from '@ministryofjustice/hmpps-prison-permissions-lib'
+import type { PermissionsServiceInterface } from '@ministryofjustice/hmpps-prison-permissions-lib'
 import type { HmppsUser } from '@ministryofjustice/hmpps-prison-permissions-lib/dist/types/internal/user/HmppsUser'
 import logger from '../../logger'
 import type { AuditService } from '../services/interfaces/auditService'
@@ -9,7 +9,7 @@ import NotFoundError from '../utils/notFoundError'
 
 export default class DuplicateProfilesController {
   constructor(
-    private readonly permissionsService: PermissionsService,
+    private readonly permissionsService: PermissionsServiceInterface,
     private readonly auditService: AuditService,
   ) {}
 
