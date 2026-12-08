@@ -5,40 +5,46 @@ import MetricsService from '../services/metrics/metricsService'
 import ProblemSavingError from '../utils/problemSavingError'
 import CaseNoteNotSavedError from '../utils/CaseNoteNotSavedError'
 
-describe('nomisLockedMiddleware', () => {
-  it('should flash isLocked, call the metricsService, and redirect when NomisLockedError happens', () => {
-    const req = {
-      flash: jest.fn(),
-      body: { foo: 'bar' },
-      originalUrl: '/somePage',
-      middleware: { prisonerData: { prisonerNumber: 'A1234BC' } },
-    } as unknown as Request
+describe('warningMiddleware', () => {
+  it.each([
+    { scenario: 'known API endpoint', apiUrlCalled: '/someApiUrl' },
+    { scenario: 'missing API endpoint', apiUrlCalled: undefined },
+  ])(
+    'should flash isLocked, call the metricsService, and redirect when NomisLockedError happens',
+    ({ apiUrlCalled }) => {
+      const req = {
+        flash: jest.fn(),
+        body: { foo: 'bar' },
+        originalUrl: '/somePage',
+        middleware: { prisonerData: { prisonerNumber: 'A1234BC' } },
+      } as unknown as Request
 
-    const res = {
-      redirect: jest.fn(),
-      locals: { user: {} },
-    } as unknown as Response
+      const res = {
+        redirect: jest.fn(),
+        locals: { user: {} },
+      } as unknown as Response
 
-    const err = new NomisLockedError('Resource Locked', '/someApiEndpoint')
-    const next = jest.fn()
+      const err = new NomisLockedError('Resource Locked', apiUrlCalled)
+      const next = jest.fn()
 
-    const metricsService = {
-      trackNomisLockedWarning: jest.fn(),
-    } as unknown as MetricsService
+      const metricsService = {
+        trackNomisLockedWarning: jest.fn(),
+      } as unknown as MetricsService
 
-    warningMiddleware(metricsService)(err, req, res, next)
+      warningMiddleware(metricsService)(err, req, res, next)
 
-    expect(req.flash).toHaveBeenCalledWith('isLocked', 'true')
-    expect(req.flash).toHaveBeenCalledWith('requestBody', JSON.stringify(req.body))
-    expect(res.redirect).toHaveBeenCalledWith('/somePage')
-    expect(next).not.toHaveBeenCalled()
-    expect(metricsService.trackNomisLockedWarning).toHaveBeenCalledWith(
-      'A1234BC',
-      '/somePage',
-      '/someApiEndpoint',
-      res.locals.user,
-    )
-  })
+      expect(req.flash).toHaveBeenCalledWith('isLocked', 'true')
+      expect(req.flash).toHaveBeenCalledWith('requestBody', JSON.stringify(req.body))
+      expect(res.redirect).toHaveBeenCalledWith('/somePage')
+      expect(next).not.toHaveBeenCalled()
+      expect(metricsService.trackNomisLockedWarning).toHaveBeenCalledWith(
+        'A1234BC',
+        '/somePage',
+        apiUrlCalled,
+        res.locals.user,
+      )
+    },
+  )
 
   it('should flash problemSaving and the request body then redirect when ProblemSavingError happens', () => {
     const req = {
@@ -129,7 +135,7 @@ describe('warningRenderMiddleware', () => {
 
     warningRenderMiddleware(req, res, next)
 
-    const patchedRender = res.render as jest.Mock
+    const patchedRender = res.render
 
     const options = { some: 'option' }
     const callback = jest.fn()
@@ -141,6 +147,6 @@ describe('warningRenderMiddleware', () => {
       { ...options, isLocked: true, problemSaving: true, caseNoteNotSaved: true },
       callback,
     )
-    expect(next).toHaveBeenCalled()
+    expect(next).toHaveBeenCalledWith()
   })
 })

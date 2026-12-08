@@ -2,13 +2,13 @@ import logger from '../../logger'
 import { errorHasStatus } from './errorHelpers'
 
 export class NomisLockedError extends Error {
-  status = 423
+  readonly status = 423
 
-  endpoint: string
-
-  constructor(message: string, endpoint: string) {
+  constructor(
+    message: string,
+    readonly endpoint?: string,
+  ) {
     super(message)
-    this.endpoint = endpoint
   }
 }
 
@@ -17,7 +17,7 @@ export async function handleNomisLockedError<T>(apiClientFunction: () => Promise
     return await apiClientFunction()
   } catch (e) {
     if (errorHasStatus(e, 423)) {
-      logger.warn(`NomisLockedError: 423 status occurred when calling ${e.endpoint}`)
+      logger.warn(`NomisLockedError: 423 status occurred when calling ${e.endpoint ?? 'a NOMIS endpoint'}`)
       throw new NomisLockedError(e.message, e.endpoint)
     }
     throw e

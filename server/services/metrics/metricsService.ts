@@ -95,7 +95,7 @@ export default class MetricsService {
     })
   }
 
-  trackNomisLockedWarning(prisonerNumber: string, pageUrl: string, apiUrlCalled: string, user: PrisonUser) {
+  trackNomisLockedWarning(prisonerNumber: string, pageUrl: string, apiUrlCalled: string | undefined, user: PrisonUser) {
     telemetry.trackEvent('prisoner-profile-nomis-locked-warning-shown', {
       prisonerNumber,
       pageUrl,
