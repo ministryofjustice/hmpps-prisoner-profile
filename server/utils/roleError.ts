@@ -3,6 +3,5 @@ export default class RoleError extends Error {
 
   constructor(message = 'Not authorised') {
     super(message)
-    this.name = 'RoleError'
   }
 }

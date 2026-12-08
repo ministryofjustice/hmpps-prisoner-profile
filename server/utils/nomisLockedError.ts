@@ -8,7 +8,6 @@ export class NomisLockedError extends Error {
 
   constructor(message: string, endpoint: string) {
     super(message)
-    this.name = 'NomisLockedError'
     this.endpoint = endpoint
   }
 }

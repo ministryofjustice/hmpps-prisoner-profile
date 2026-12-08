@@ -7,7 +7,6 @@ export default class NotFoundError extends Error {
 
   constructor(message = 'Not found', hmppsStatusCode: HmppsStatusCode = HmppsStatusCode.NOT_FOUND) {
     super(message)
-    this.name = 'NotFoundError'
     this.hmppsStatus = hmppsStatusCode
   }
 }
