@@ -5,7 +5,6 @@ import logger from '../logger'
 import NotFoundError from './utils/notFoundError'
 import ServerError from './utils/serverError'
 import RoleError from './utils/roleError'
-import { HmppsStatusCode } from './data/enums/hmppsStatusCode'
 import { errorHasStatus, getErrorStatus } from './utils/errorHelpers'
 
 export default function createErrorHandler(production: boolean) {
@@ -15,7 +14,7 @@ export default function createErrorHandler(production: boolean) {
     res: Response,
     _next: NextFunction,
   ): void => {
-    if (error instanceof NotFoundError && error.hmppsStatus !== HmppsStatusCode.NOT_FOUND) {
+    if (error instanceof NotFoundError) {
       logger.warn(`Error handling request for '${req.originalUrl}', user '${res.locals.user?.username}'`, error.message)
     } else {
       logger.error(`Error handling request for '${req.originalUrl}', user '${res.locals.user?.username}'`, error)
