@@ -1,12 +1,12 @@
-import { Request, Response, NextFunction } from 'express'
+import { ErrorRequestHandler, Request, Response, NextFunction } from 'express'
 import { NomisLockedError } from '../utils/nomisLockedError'
 import MetricsService from '../services/metrics/metricsService'
 import { PrisonUser } from '../interfaces/HmppsUser'
 import ProblemSavingError from '../utils/problemSavingError'
 import CaseNoteNotSavedError from '../utils/CaseNoteNotSavedError'
 
-export function warningMiddleware(metricsService: MetricsService) {
-  return (err: unknown, req: Request, res: Response, next: NextFunction) => {
+export function warningMiddleware(metricsService: MetricsService): ErrorRequestHandler {
+  return (err, req, res, next) => {
     if (err instanceof NomisLockedError) {
       const { prisonerNumber } = req.middleware.prisonerData
       metricsService.trackNomisLockedWarning(

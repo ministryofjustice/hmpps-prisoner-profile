@@ -1,7 +1,7 @@
-import { NextFunction, Request, Response } from 'express'
+import type { NextFunction, Request, Response } from 'express'
+import { NotFound } from 'http-errors'
 import { PrisonerMockDataA } from '../data/localMockData/prisoner'
 import { parameterGuard } from './parameterGuard'
-import NotFoundError from '../utils/notFoundError'
 
 describe('Parameter guard middleware', () => {
   const req = {
@@ -35,8 +35,6 @@ describe('Parameter guard middleware', () => {
     await parameterGuard(parameterName, acceptedValues)(req, res, next)
 
     expect(next).toHaveBeenCalledTimes(1)
-    expect(next).toHaveBeenCalledWith(
-      new NotFoundError(`Value ${value} is not supported for parameter ${parameterName}`),
-    )
+    expect(next).toHaveBeenCalledWith(new NotFound(`Value ${value} is not supported for parameter ${parameterName}`))
   })
 })

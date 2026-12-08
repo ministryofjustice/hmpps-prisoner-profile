@@ -1,11 +1,11 @@
 /* eslint-disable no-param-reassign */
 
 import express from 'express'
+import { NotFound } from 'http-errors'
 import superagent from 'superagent'
 import { SanitisedError } from '@ministryofjustice/hmpps-rest-client'
 import * as Sentry from '@sentry/node'
 import config from '../config'
-import NotFoundError from '../utils/notFoundError'
 
 export function setUpSentry() {
   if (config.sentry.dsn) {
@@ -41,7 +41,7 @@ export function setUpSentry() {
         const error = hint.originalException
 
         // ignore 404 errors as long as they are explicitly thrown in application code
-        if (error instanceof NotFoundError) {
+        if (error instanceof NotFound) {
           return null
         }
 

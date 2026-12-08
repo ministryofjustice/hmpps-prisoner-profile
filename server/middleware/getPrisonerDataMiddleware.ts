@@ -1,8 +1,8 @@
 import type { RequestHandler } from 'express'
 import { isToday, isWithinInterval, parseISO, startOfToday, subDays } from 'date-fns'
+import { NotFound } from 'http-errors'
 import logger from '../../logger'
 import config from '../config'
-import NotFoundError from '../utils/notFoundError'
 import { Result } from '../utils/result/result'
 import { formatName, isActiveCaseLoad } from '../utils/utils'
 import type { Services } from '../services'
@@ -26,7 +26,7 @@ export default function getPrisonerData(
     }
 
     if (prisonerNumber === '' || !prisonerNumberRegex.test(prisonerNumber)) {
-      return next(new NotFoundError())
+      return next(new NotFound())
     }
 
     /** Provide a minimal set of commonly used data to the template */
@@ -35,7 +35,7 @@ export default function getPrisonerData(
       const prisonerData = await prisonerSearchClient.getPrisonerDetails(prisonerNumber)
 
       if (!prisonerData.prisonerNumber) {
-        throw new NotFoundError()
+        throw new NotFound()
       }
 
       const { firstName, middleNames, lastName } = prisonerData

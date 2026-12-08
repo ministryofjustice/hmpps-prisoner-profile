@@ -1,5 +1,5 @@
-import { NextFunction, Request, Response } from 'express'
-import NotFoundError from '../utils/notFoundError'
+import type { NextFunction, Request, Response } from 'express'
+import { NotFound } from 'http-errors'
 
 const prisonerNumberRegex = /^[a-zA-Z][0-9]{4}[a-zA-Z]{2}$/
 
@@ -8,7 +8,7 @@ export function prisonerNumberGuard() {
     const { prisonerNumber } = req.params
 
     if (!prisonerNumber || !prisonerNumberRegex.test(prisonerNumber)) {
-      return next(new NotFoundError(`Value ${prisonerNumber} is not a valid prisoner number`))
+      return next(new NotFound(`Value ${prisonerNumber} is not a valid prisoner number`))
     }
 
     return next()

@@ -1,3 +1,4 @@
+import { NotFound } from 'http-errors'
 import { OsAddress, OsPlacesAddressService } from '@ministryofjustice/hmpps-connect-dps-shared-items'
 import { RestClientBuilder } from '../data'
 import { PrisonApiClient } from '../data/interfaces/prisonApi/prisonApiClient'
@@ -11,7 +12,6 @@ import {
   CorePersonRecordReferenceDataDomain,
   PersonIntegrationApiClient,
 } from '../data/interfaces/personIntegrationApi/personIntegrationApiClient'
-import NotFoundError from '../utils/notFoundError'
 import { ReferenceDataCodeDto } from '../data/interfaces/referenceData'
 import { PersonalRelationshipsReferenceDataDomain } from '../data/interfaces/personalRelationshipsApi/personalRelationshipsApiClient'
 import MetricsService from './metrics/metricsService'
@@ -205,7 +205,7 @@ export default class AddressService {
   public async getAddressByUprn(uprn: string, token: string): Promise<AddressRequestDto> {
     const result = await this.osPlacesAddressService.getAddressByUprn(uprn)
 
-    if (!result) throw new NotFoundError('Could not find address by UPRN')
+    if (!result) throw new NotFound('Could not find address by UPRN')
 
     return this.addressMapper.toAddressRequestDto(result, token)
   }

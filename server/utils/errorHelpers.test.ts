@@ -1,6 +1,4 @@
-import { NotFound } from 'http-errors'
-import NotFoundError from './notFoundError'
-import ServerError from './serverError'
+import { BadRequest, InternalServerError, NotFound } from 'http-errors'
 import { errorHasStatus, getErrorStatus } from './errorHelpers'
 
 describe('Error helpers', () => {
@@ -18,8 +16,10 @@ describe('Error helpers', () => {
     it.each([
       ['Error with status', errorWithStatus, 404],
       ['Error with responseStatus', errorWithResponseStatus, 500],
-      ['NotFoundError', new NotFoundError(), 404],
-      ['ServerError', new ServerError(), 500],
+      ['BadRequest', new BadRequest(), 400],
+      ['NotFound', new NotFound(), 404],
+      ['NotFound with custom message', new NotFound('prisoner number not found'), 404],
+      ['InternalServerError', new InternalServerError(), 500],
       ['Error with neither', errorWithNeither, undefined],
       ['Generic Error', new Error('problem'), undefined],
       ['undefined', undefined, undefined],
@@ -35,8 +35,9 @@ describe('Error helpers', () => {
       ['Error with status: false', errorWithStatus, 500, false],
       ['Error with responseStatus: true', errorWithResponseStatus, 500, true],
       ['Error with responseStatus: false', errorWithResponseStatus, 404, false],
-      ['NotFoundError has status 404', new NotFoundError(), 404, true],
-      ['ServerError does not have status 404', new ServerError(), 404, false],
+      ['BadRequest has status 400', new BadRequest(), 400, true],
+      ['NotFound has status 404', new NotFound(), 404, true],
+      ['InternalServerError does not have status 404', new InternalServerError(), 404, false],
       ['Error with neither', errorWithNeither, 400, false],
       ['Generic Error', new Error('problem'), 400, false],
       ['undefined', undefined, 400, false],
@@ -47,6 +48,7 @@ describe('Error helpers', () => {
 
     it('Checks error code against a list', () => {
       expect(errorHasStatus(new NotFound(), 400, 404)).toBe(true)
+      expect(errorHasStatus(new InternalServerError(), 400, 404)).toBe(false)
     })
   })
 })

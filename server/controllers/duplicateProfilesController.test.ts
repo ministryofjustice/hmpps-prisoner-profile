@@ -1,4 +1,5 @@
 import type { NextFunction, Request, Response } from 'express'
+import { NotFound } from 'http-errors'
 import type { PrisonerPermissions } from '@ministryofjustice/hmpps-prison-permissions-lib'
 import { PrisonerMockDataA } from '../data/localMockData/prisoner'
 import { prisonUserMock } from '../data/localMockData/user'
@@ -9,7 +10,6 @@ import { justifiedHighProfilePrisonerAccessSpy } from '../../tests/utils/justifi
 import type { AuditService } from '../services/interfaces/auditService'
 import { Page } from '../services/interfaces/auditService/page'
 import DuplicateProfilesController from './duplicateProfilesController'
-import NotFoundError from '../utils/notFoundError'
 
 jest.mock('../../logger')
 
@@ -73,21 +73,21 @@ describe('DuplicateProfilesController', () => {
   })
 
   describe('getDuplicateProfiles', () => {
-    it('should call next with NotFoundError when duplicatePrisonerData is undefined', async () => {
+    it('should call next with NotFound when duplicatePrisonerData is undefined', async () => {
       req.middleware.duplicatePrisonerData = undefined
 
       await controller.getDuplicateProfiles(req, res, next)
 
-      expect(next).toHaveBeenCalledWith(expect.any(NotFoundError))
+      expect(next).toHaveBeenCalledWith(expect.any(NotFound))
       expect(res.render).not.toHaveBeenCalled()
     })
 
-    it('should call next with NotFoundError when duplicatePrisonerData is empty', async () => {
+    it('should call next with NotFound when duplicatePrisonerData is empty', async () => {
       req.middleware.duplicatePrisonerData = []
 
       await controller.getDuplicateProfiles(req, res, next)
 
-      expect(next).toHaveBeenCalledWith(expect.any(NotFoundError))
+      expect(next).toHaveBeenCalledWith(expect.any(NotFound))
       expect(res.render).not.toHaveBeenCalled()
     })
 

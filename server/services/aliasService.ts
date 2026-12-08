@@ -1,10 +1,10 @@
+import { NotFound } from 'http-errors'
 import { RestClientBuilder } from '../data'
 import MetricsService from './metrics/metricsService'
 import {
   PersonIntegrationApiClient,
   PseudonymRequestDto,
 } from '../data/interfaces/personIntegrationApi/personIntegrationApiClient'
-import NotFoundError from '../utils/notFoundError'
 import { PrisonUser } from '../interfaces/HmppsUser'
 
 export interface Name {
@@ -45,7 +45,7 @@ export default class AliasService {
     const personIntegrationApiClient = this.personIntegrationApiClientBuilder(clientToken)
     const existingWorkingName = await this.getWorkingNameAlias(clientToken, prisonerNumber)
 
-    if (!existingWorkingName) throw new NotFoundError('Existing working name not found')
+    if (!existingWorkingName) throw new NotFound('Existing working name not found')
 
     const normalise = (value: string) => value.trim().toUpperCase()
 
@@ -76,7 +76,7 @@ export default class AliasService {
     const personIntegrationApiClient = this.personIntegrationApiClientBuilder(clientToken)
     const existingWorkingName = await this.getWorkingNameAlias(clientToken, prisonerNumber)
 
-    if (!existingWorkingName) throw new NotFoundError('Existing working name not found')
+    if (!existingWorkingName) throw new NotFound('Existing working name not found')
 
     const response = personIntegrationApiClient.updatePseudonym(existingWorkingName.sourceSystemId, {
       isWorkingName: true,
@@ -104,7 +104,7 @@ export default class AliasService {
     const personIntegrationApiClient = this.personIntegrationApiClientBuilder(clientToken)
     const existingWorkingName = await this.getWorkingNameAlias(clientToken, prisonerNumber)
 
-    if (!existingWorkingName) throw new NotFoundError('Existing working name not found')
+    if (!existingWorkingName) throw new NotFound('Existing working name not found')
 
     const response = personIntegrationApiClient.updatePseudonym(existingWorkingName.sourceSystemId, {
       isWorkingName: true,
@@ -132,7 +132,7 @@ export default class AliasService {
     const personIntegrationApiClient = this.personIntegrationApiClientBuilder(clientToken)
     const existingWorkingName = await this.getWorkingNameAlias(clientToken, prisonerNumber)
 
-    if (!existingWorkingName) throw new NotFoundError('Existing working name not found')
+    if (!existingWorkingName) throw new NotFound('Existing working name not found')
 
     const response = personIntegrationApiClient.createPseudonym(prisonerNumber, {
       isWorkingName: true,

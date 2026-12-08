@@ -1,4 +1,5 @@
 import { subDays } from 'date-fns'
+import { NotFound } from 'http-errors'
 import { OsAddress, OsPlacesAddressService } from '@ministryofjustice/hmpps-connect-dps-shared-items'
 import { PrisonApiClient } from '../data/interfaces/prisonApi/prisonApiClient'
 import { prisonApiClientMock } from '../../tests/mocks/prisonApiClientMock'
@@ -19,7 +20,6 @@ import { ReferenceDataCodeDto } from '../data/interfaces/referenceData'
 import { AddressLocation } from './mappers/addressMapper'
 import { formatDateISO } from '../utils/dateHelpers'
 import { AddressForDisplay } from './interfaces/personalPageService/PersonalPage'
-import NotFoundError from '../utils/notFoundError'
 import { mockOsAddresses } from '../data/localMockData/osAddressesMock'
 
 const clientToken = 'CLIENT_TOKEN'
@@ -382,7 +382,7 @@ describe('addressService', () => {
     it('Throws NotFoundException if empty result returned', async () => {
       osPlacesAddressService.getAddressByUprn = jest.fn(async () => null as OsAddress)
       await expect(addressService.getAddressByUprn('123', clientToken)).rejects.toThrow(
-        new NotFoundError('Could not find address by UPRN'),
+        new NotFound('Could not find address by UPRN'),
       )
     })
 

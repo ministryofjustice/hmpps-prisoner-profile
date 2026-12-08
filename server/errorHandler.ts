@@ -1,20 +1,13 @@
-import type { NextFunction, Request, Response } from 'express'
+import type { ErrorRequestHandler, NextFunction, Request, Response } from 'express'
+import type { HttpError } from 'http-errors'
 import type { HTTPError } from 'superagent'
-import { SanitisedError } from '@ministryofjustice/hmpps-rest-client'
+import type { SanitisedError } from '@ministryofjustice/hmpps-rest-client'
 import logger from '../logger'
-import NotFoundError from './utils/notFoundError'
-import ServerError from './utils/serverError'
-import RoleError from './utils/roleError'
 import { errorHasStatus, getErrorStatus } from './utils/errorHelpers'
 
-export default function createErrorHandler(production: boolean) {
-  return (
-    error: HTTPError | NotFoundError | ServerError | RoleError | SanitisedError,
-    req: Request,
-    res: Response,
-    _next: NextFunction,
-  ): void => {
-    if (error instanceof NotFoundError) {
+export default function createErrorHandler(production: boolean): ErrorRequestHandler {
+  return (error: HTTPError | HttpError | SanitisedError, req: Request, res: Response, _next: NextFunction): void => {
+    if (errorHasStatus(error, 404)) {
       logger.warn(`Error handling request for '${req.originalUrl}', user '${res.locals.user?.username}'`, error.message)
     } else {
       logger.error(`Error handling request for '${req.originalUrl}', user '${res.locals.user?.username}'`, error)
