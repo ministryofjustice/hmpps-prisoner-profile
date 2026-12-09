@@ -46,6 +46,8 @@ jobs:
     uses: ministryofjustice/hmpps-github-actions/.github/workflows/node_unit_tests.yml@v2 # WORKFLOW_VERSION
     needs: [node_build]
     secrets: inherit
+    with:
+      test-report-continue-on-error: true # publishing report with dorny/test-reporter fails with transient 404s
   # generic node integration tests using wiremock - feel free to override with local tests if required
   node_integration_tests:
     strategy:
@@ -62,6 +64,7 @@ jobs:
     needs: [node_build]
     secrets: inherit
     with:
+      test-report-continue-on-error: true # publishing report with dorny/test-reporter fails with transient 404s
       redis_tag: '7'
       npm_script: ${{ matrix.test_batch }}
       test_results_artifact_name: ${{ matrix.test_batch }}
