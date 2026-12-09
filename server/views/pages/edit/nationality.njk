@@ -40,6 +40,9 @@
         conditional: { html: autocompleteHtml },
         checked: autocompleteSelected or autocompleteOptions | containsSelected
       }) %}
+      {% if radioOptionsAfterAutocomplete %}
+        {% set radioOptions = radioOptions.concat(radioOptionsAfterAutocomplete) %}
+      {% endif %}
       {{ govukRadios({
         idPrefix: "radio",
         name: "radioField",
