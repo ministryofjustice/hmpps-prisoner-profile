@@ -74,17 +74,28 @@ export default class NationalityController extends PersonalEditController {
           justification: req.session.justifiedHighProfilePrisonerAccess?.[prisonerNumber] ?? null,
         })
 
+        const nonNationalityCodes = ['REF', 'STATE', 'UNKNOWN']
+
+        const typeaheadNationalities = nationalitiesAsAutocompleteOptions.filter(
+          option => !nonNationalityCodes.includes(option.code),
+        )
+
+        const nonNationalityRadioOptions = nonNationalityCodes
+          .map(code => nationalitiesAsAutocompleteOptions.find(option => option.code === code))
+          .filter(Boolean)
+          .map(option => ({
+            value: option.code,
+            text: option.description,
+            checked: fieldValue === option.code,
+          }))
+
         res.render('pages/edit/nationality', {
           pageTitle: `${nationalityFieldData.pageTitle} - Prisoner personal details`,
           formTitle: `What is ${naturalPrisonerName}'s nationality?`,
           errors,
           radioOptions: britishRadioOption,
-          autocompleteOptions: objectToSelectOptions(
-            nationalitiesAsAutocompleteOptions,
-            'code',
-            'description',
-            fieldValue,
-          ),
+          autocompleteOptions: objectToSelectOptions(typeaheadNationalities, 'code', 'description', fieldValue),
+          radioOptionsAfterAutocomplete: [{ divider: 'or' }, ...nonNationalityRadioOptions],
           additionalNationalitiesValue,
           autocompleteSelected: fieldValue === 'OTHER',
           autocompleteOptionTitle: 'A different nationality',
