@@ -87,6 +87,7 @@ describe('NationalityController', () => {
             expect.objectContaining({ text: 'French', value: 'FREN' }),
             expect.objectContaining({ text: 'German', value: 'GERM' }),
           ]),
+          radioOptionsAfterAutocomplete: [{ divider: 'or' }],
           additionalNationalitiesValue: 'Some other nationality',
           autocompleteSelected: false,
           autocompleteOptionTitle: 'A different nationality',
@@ -214,6 +215,40 @@ describe('NationalityController', () => {
           justification: null,
         })
         expect(justifiedHighProfilePrisonerAccess).toHaveBeenCalledWith(prisonerNumber)
+      })
+
+      it('shows Refused, Stateless and Unknown as Radios, not in the typeahead', async () => {
+        personalPageService.getReferenceDataCodes.mockResolvedValue([
+          { id: 'NAT_FREN', code: 'FREN', description: 'French', listSequence: 1, isActive: true },
+          { id: 'NAT_REF', code: 'REF', description: 'Refused', listSequence: 2, isActive: true },
+          { id: 'NAT_STATE', code: 'STATE', description: 'Stateless', listSequence: 3, isActive: true },
+          { id: 'NAT_UNKNOWN', code: 'UNKNOWN', description: 'Unknown', listSequence: 4, isActive: true },
+        ])
+
+        const req = {
+          params: { prisonerNumber },
+          flash: (): string[] => [],
+          middleware,
+          session: { justifiedHighProfilePrisonerAccess },
+        } as unknown as Request
+        await action(req, res, next)
+
+        expect(res.render).toHaveBeenCalledWith(
+          'pages/edit/nationality',
+          expect.objectContaining({
+            radioOptionsAfterAutocomplete: [
+              { divider: 'or' },
+              { value: 'REF', text: 'Refused', checked: false },
+              { value: 'STATE', text: 'Stateless', checked: false },
+              { value: 'UNKNOWN', text: 'Unknown', checked: false },
+            ],
+            autocompleteOptions: expect.not.arrayContaining([
+              expect.objectContaining({ value: 'REF' }),
+              expect.objectContaining({ value: 'STATE' }),
+              expect.objectContaining({ value: 'UNKNOWN' }),
+            ]),
+          }),
+        )
       })
     })
 
