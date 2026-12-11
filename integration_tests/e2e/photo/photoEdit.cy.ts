@@ -1,10 +1,10 @@
+import type CaseLoad from '@ministryofjustice/hmpps-connect-dps-components/dist/types/CaseLoad'
 import { Role } from '../../../server/data/enums/role'
 import Page from '../../pages/page'
 import ConfirmFacialImagePage from '../../pages/photoPages/confirmFacialImagePage'
 import EditPhotoPage from '../../pages/photoPages/editPhotoPage'
 import PrisonerPhotoPage from '../../pages/photoPages/photoPage'
 import NotFoundPage from '../../pages/notFoundPage'
-import CaseLoad from '../../../server/data/interfaces/prisonApi/CaseLoad'
 import NewWebcamImagePage from '../../pages/photoPages/newWebcamImagePage'
 import ConfirmWebcamFacialImagePage from '../../pages/photoPages/confirmWebcamFacialImagePage'
 

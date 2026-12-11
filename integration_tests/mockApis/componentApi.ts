@@ -1,5 +1,6 @@
-import type Service from '@ministryofjustice/hmpps-connect-dps-components/dist/types/Service'
+import type CaseLoad from '@ministryofjustice/hmpps-connect-dps-components/dist/types/CaseLoad'
 import type Component from '@ministryofjustice/hmpps-connect-dps-components/dist/types/Component'
+import type Service from '@ministryofjustice/hmpps-connect-dps-components/dist/types/Service'
 import { stubFor } from './wiremock'
 import {
   componentsCaseLoadMock,
@@ -7,7 +8,6 @@ import {
   componentsHeaderMock,
   componentsServicesMock,
 } from '../../server/data/localMockData/componentApi/componentsMock'
-import CaseLoad from '../../server/data/interfaces/prisonApi/CaseLoad'
 
 export default {
   stubComponentsData: (

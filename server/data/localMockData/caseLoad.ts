@@ -1,4 +1,4 @@
-import type CaseLoad from '../interfaces/prisonApi/CaseLoad'
+import type CaseLoad from '@ministryofjustice/hmpps-connect-dps-components/dist/types/CaseLoad'
 
 export const CaseLoadsDummyDataA: CaseLoad[] = [
   {

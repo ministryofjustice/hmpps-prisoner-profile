@@ -31,8 +31,6 @@ import {
   CourtDateResultsUnsentencedMockA,
 } from '../../server/data/localMockData/courtDateResultsMock'
 import { prisonerSentenceDetailsMock } from '../../server/data/localMockData/prisonerSentenceDetails'
-import { CaseLoadsDummyDataA } from '../../server/data/localMockData/caseLoad'
-import CaseLoad from '../../server/data/interfaces/prisonApi/CaseLoad'
 
 import {
   fullStatusMock,
@@ -715,22 +713,6 @@ export default {
           'Content-Type': 'application/json;charset=UTF-8',
         },
         jsonBody: CourtDateResultsUnsentencedMockA,
-      },
-    })
-  },
-
-  stubUserCaseLoads: (caseLoads: CaseLoad[] = []) => {
-    return stubFor({
-      request: {
-        method: 'GET',
-        urlPattern: `/prison/api/users/me/caseLoads\\?allCaseloads=true`,
-      },
-      response: {
-        status: 200,
-        headers: {
-          'Content-Type': 'application/json;charset=UTF-8',
-        },
-        jsonBody: caseLoads.length > 0 ? caseLoads : CaseLoadsDummyDataA,
       },
     })
   },

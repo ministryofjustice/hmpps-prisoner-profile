@@ -1,4 +1,6 @@
 import type { Locals, Request, Response } from 'express'
+import type CaseLoad from '@ministryofjustice/hmpps-connect-dps-components/dist/types/CaseLoad'
+import Service from '@ministryofjustice/hmpps-connect-dps-components/dist/types/Service'
 import {
   PersonalRelationshipsPermission,
   PersonPrisonCategoryPermission,
@@ -10,7 +12,6 @@ import {
   PrisonerVisitsAndVisitorsPermission,
   XRayBodyScansPermission,
 } from '@ministryofjustice/hmpps-prison-permissions-lib'
-import Service from '@ministryofjustice/hmpps-connect-dps-components/dist/types/Service'
 import config from '../config'
 import type { HmppsUser } from '../interfaces/HmppsUser'
 import { PrisonerMockDataA } from '../data/localMockData/prisoner'
@@ -38,7 +39,6 @@ import AdjudicationsService from '../services/adjudicationsService'
 import { adjudicationsServiceMock } from '../../tests/mocks/adjudicationsServiceMock'
 import { VisitsService } from '../services/visitsService'
 import { visitsServiceMock } from '../../tests/mocks/visitsServiceMock'
-import CaseLoad from '../data/interfaces/prisonApi/CaseLoad'
 import { Role } from '../data/enums/role'
 import { prisonerScheduleServiceMock } from '../../tests/mocks/prisonerScheduleServiceMock'
 import PrisonerScheduleService from '../services/prisonerScheduleService'

@@ -1,7 +1,7 @@
 import type { UUID } from 'node:crypto'
 
-import CaseLoad from '../data/interfaces/prisonApi/CaseLoad'
-import { Role } from '../data/enums/role'
+import type CaseLoad from '@ministryofjustice/hmpps-connect-dps-components/dist/types/CaseLoad'
+import type { Role } from '../data/enums/role'
 
 export type AuthSource = 'nomis' | 'delius' | 'external' | 'azuread'
 
