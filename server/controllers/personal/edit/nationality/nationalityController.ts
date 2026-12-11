@@ -62,7 +62,7 @@ export default class NationalityController extends PersonalEditController {
           val => !britishNationality.includes(val),
         )
         const britishRadioOption = objectToRadioOptions(britishNationality, 'code', 'description', fieldValue).map(
-          option => ({ ...option, hint: { text: 'Including English, Welsh, Scottish and Northern Irish' } }),
+          option => ({ ...option, hint: { text: 'Including English, Welsh, Scottish and Northern Irish.' } }),
         )
 
         await this.auditService.sendPageView({
