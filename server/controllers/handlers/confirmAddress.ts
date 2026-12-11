@@ -1,8 +1,8 @@
 import type { UUID } from 'node:crypto'
 import type { RequestHandler } from 'express'
+import { NotFound } from 'http-errors'
 import logger from '../../../logger'
 import { AddressRequestDto } from '../../data/interfaces/personIntegrationApi/personIntegrationApiClient'
-import NotFoundError from '../../utils/notFoundError'
 import type { AuditService } from '../../services/interfaces/auditService'
 import { Page } from '../../services/interfaces/auditService/page'
 import AddressService from '../../services/addressService'
@@ -40,7 +40,7 @@ export function displayConfirmAddressHandler(
     )
 
     if (!addressCache?.value?.address) {
-      throw new NotFoundError('Could not find cached address')
+      throw new NotFound('Could not find cached address')
     }
 
     const { address, route } = addressCache.value

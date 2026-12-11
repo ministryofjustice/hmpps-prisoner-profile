@@ -1,11 +1,11 @@
-import { RequestHandler } from 'express'
+import type { RequestHandler } from 'express'
+import { NotFound } from 'http-errors'
 import AddressService from '../services/addressService'
 import type { AuditService } from '../services/interfaces/auditService'
 import { Page } from '../services/interfaces/auditService/page'
 import { PostAction } from '../services/interfaces/auditService/actions'
 import { addressPhoneNumberFormValues, addressToLines } from '../utils/utils'
 import getCommonRequestData from '../utils/getCommonRequestData'
-import NotFoundError from '../utils/notFoundError'
 import { requestBodyFromFlash } from '../utils/requestBodyFromFlash'
 import logger from '../../logger'
 import {
@@ -45,13 +45,13 @@ export default class AddressPhoneNumberController {
         candidate => candidate.addressId === addressId,
       )
 
-      if (!address) throw new NotFoundError('Could not find address')
+      if (!address) throw new NotFound('Could not find address')
 
       const phoneId = req.params.phoneId === undefined ? undefined : Number(req.params.phoneId)
       const isChanging = phoneId !== undefined
       const phone = isChanging ? address.phones?.find(candidate => candidate.phoneId === phoneId) : undefined
 
-      if (isChanging && !phone) throw new NotFoundError('Could not find phone number')
+      if (isChanging && !phone) throw new NotFound('Could not find phone number')
 
       const formValues = requestBodyFromFlash<Record<string, unknown>>(req)
       const initialFormValues = phone

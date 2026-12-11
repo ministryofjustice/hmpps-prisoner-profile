@@ -1,3 +1,4 @@
+import { BadRequest } from 'http-errors'
 import { RestClientBuilder } from '../data'
 import MetricsService from './metrics/metricsService'
 import {
@@ -7,7 +8,6 @@ import {
 } from '../data/interfaces/personIntegrationApi/personIntegrationApiClient'
 import ReferenceDataService from './referenceData/referenceDataService'
 import { PrisonUser } from '../interfaces/HmppsUser'
-import BadRequestError from '../utils/badRequestError'
 import { ReferenceDataCodeDto } from '../data/interfaces/referenceData'
 
 export default class MilitaryRecordsService {
@@ -50,7 +50,7 @@ export default class MilitaryRecordsService {
         record => record.militarySeq === militarySeq,
       ) ??
       (() => {
-        throw new BadRequestError(`Military record not found for ${prisonerNumber} with seq ${militarySeq}`)
+        throw new BadRequest(`Military record not found for ${prisonerNumber} with seq ${militarySeq}`)
       })()
 
     const response = await personIntegrationApiClient.updateMilitaryRecord(prisonerNumber, militarySeq, {

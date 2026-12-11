@@ -1,5 +1,6 @@
 import type { UUID } from 'node:crypto'
 import type { RequestHandler } from 'express'
+import { NotFound } from 'http-errors'
 import logger from '../../../../../logger'
 import { apostrophe, blankStringsToNull } from '../../../../utils/utils'
 import AddressService from '../../../../services/addressService'
@@ -7,7 +8,6 @@ import type { AuditService } from '../../../../services/interfaces/auditService'
 import { Page } from '../../../../services/interfaces/auditService/page'
 import { PostAction } from '../../../../services/interfaces/auditService/actions'
 import EphemeralDataService from '../../../../services/ephemeralDataService'
-import NotFoundError from '../../../../utils/notFoundError'
 import { AddressRequestDto } from '../../../../data/interfaces/personIntegrationApi/personIntegrationApiClient'
 import { AddressLocation } from '../../../../services/mappers/addressMapper'
 import { PrisonUser } from '../../../../interfaces/HmppsUser'
@@ -104,7 +104,7 @@ export default class AddressEditController {
       }
 
       if (!addressCache?.value?.address) {
-        throw new NotFoundError('Could not find cached address')
+        throw new NotFound('Could not find cached address')
       }
 
       const errors = req.flash('errors')
@@ -160,7 +160,7 @@ export default class AddressEditController {
       )
 
       if (!addressCache?.value?.address) {
-        throw new NotFoundError('Could not find cached address')
+        throw new NotFound('Could not find cached address')
       }
 
       const primaryOrPostal = Array.isArray(primaryOrPostalResponse)

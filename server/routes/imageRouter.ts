@@ -1,4 +1,5 @@
 import { RequestHandler, Router } from 'express'
+import { NotFound } from 'http-errors'
 import { getFrontendComponents } from '@ministryofjustice/hmpps-connect-dps-components'
 import { CorePersonRecordPermission, prisonerPermissionsGuard } from '@ministryofjustice/hmpps-prison-permissions-lib'
 import { Services } from '../services'
@@ -9,7 +10,6 @@ import { mapHeaderData } from '../mappers/headerMappers'
 import { formatName } from '../utils/utils'
 import { NameFormatStyle } from '../data/enums/nameFormatStyle'
 import { formatDateTime } from '../utils/dateHelpers'
-import NotFoundError from '../utils/notFoundError'
 import config from '../config'
 import logger from '../../logger'
 import validationMiddleware from '../middleware/validationMiddleware'
@@ -119,7 +119,7 @@ export default function imageRouter(services: Services): Router {
 
       // Do not display this page for prisoners with their photos withheld or with no image
       if (photoStatus.withheld || photoStatus.placeholder) {
-        return next(new NotFoundError())
+        return next(new NotFound())
       }
 
       const facialImages = await services.photoService.getAllFacialPhotos(

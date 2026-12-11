@@ -1,3 +1,4 @@
+import { BadRequest } from 'http-errors'
 import {
   isGranted,
   PrisonerPermissions,
@@ -58,7 +59,6 @@ import {
   ValueWithMetadata,
 } from '../data/interfaces/healthAndMedicationApi/healthAndMedicationApiClient'
 import { ReferenceDataDomain } from '../data/interfaces/referenceData'
-import BadRequestError from '../utils/badRequestError'
 import { CuriousApiToken } from '../data/hmppsAuthClient'
 import { CorePersonPhysicalAttributes } from './interfaces/corePerson/corePersonPhysicalAttributes'
 import PrisonService from './prisonService'
@@ -230,7 +230,7 @@ export default class PersonalPageService {
     const existingPhysicalAttributes =
       (await this.getPhysicalAttributes(token, prisonerNumber)) ??
       (() => {
-        throw new BadRequestError(`Physical attributes not found for ${prisonerNumber}`)
+        throw new BadRequest(`Physical attributes not found for ${prisonerNumber}`)
       })()
 
     await apiClient.updatePhysicalAttributes(prisonerNumber, {

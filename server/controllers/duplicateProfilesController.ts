@@ -1,11 +1,11 @@
 import type { NextFunction, Request, Response } from 'express'
+import { NotFound } from 'http-errors'
 import type { PermissionsServiceInterface } from '@ministryofjustice/hmpps-prison-permissions-lib'
 import type { HmppsUser } from '@ministryofjustice/hmpps-prison-permissions-lib/dist/types/internal/user/HmppsUser'
 import logger from '../../logger'
 import type { AuditService } from '../services/interfaces/auditService'
 import { Page } from '../services/interfaces/auditService/page'
 import getCommonRequestData from '../utils/getCommonRequestData'
-import NotFoundError from '../utils/notFoundError'
 
 export default class DuplicateProfilesController {
   constructor(
@@ -19,7 +19,7 @@ export default class DuplicateProfilesController {
     const { miniBannerData } = getCommonRequestData(req, res)
 
     if (!duplicatePrisonerData?.length && !res.locals.duplicateRecordApiFailure) {
-      return next(new NotFoundError())
+      return next(new NotFound())
     }
 
     const prisonerPermissionsMap = Object.fromEntries(

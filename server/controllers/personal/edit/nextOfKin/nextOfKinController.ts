@@ -1,5 +1,6 @@
 import type { UUID } from 'node:crypto'
 import type { Request, RequestHandler } from 'express'
+import { NotFound } from 'http-errors'
 import {
   apostrophe,
   formatName,
@@ -28,7 +29,6 @@ import AddressService from '../../../../services/addressService'
 import EphemeralDataService from '../../../../services/ephemeralDataService'
 import { displayConfirmAddressHandler } from '../../../handlers/confirmAddress'
 import { displayFindUkAddressHandler, submitFindUkAddressHandler } from '../../../handlers/findUkAddress'
-import NotFoundError from '../../../../utils/notFoundError'
 import { AddressRequestDto } from '../../../../data/interfaces/personIntegrationApi/personIntegrationApiClient'
 import { PhoneNumberTypeMappings } from '../../../../data/constants/phoneNumberMappings'
 import getCommonRequestData from '../../../../utils/getCommonRequestData'
@@ -369,10 +369,10 @@ export default class NextOfKinController {
       ])
 
       if (!addressCache?.value?.address) {
-        throw new NotFoundError('Could not find cached address')
+        throw new NotFound('Could not find cached address')
       }
       if (!contactCache?.value?.id) {
-        throw new NotFoundError('Could not find cached contact id')
+        throw new NotFound('Could not find cached contact id')
       }
 
       const { id: contactId } = contactCache.value
@@ -504,7 +504,7 @@ export default class NextOfKinController {
     )
 
     if (!contactNameCache?.value?.name) {
-      throw new NotFoundError('Could not find cached contact name')
+      throw new NotFound('Could not find cached contact name')
     }
 
     return contactNameCache.value

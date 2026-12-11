@@ -1,13 +1,13 @@
 import type { RequestHandler } from 'express'
+import { NotFound } from 'http-errors'
 import { highProfilePrisonerGuard as ungatedHighProfilePrisonerGuard } from '@ministryofjustice/hmpps-prison-permissions-lib'
 import config from '../config'
-import NotFoundError from '../utils/notFoundError'
 
 // eslint-disable-next-line import/prefer-default-export
 export function highProfilePrisonerGuard(forbid: 'outside-caseloads' | 'any'): RequestHandler {
   const guard = ungatedHighProfilePrisonerGuard(forbid, {
     errorHandler: (_err, _req, _res, next) => {
-      next(new NotFoundError('User is not allowed to access this page'))
+      next(new NotFound('User is not allowed to access this page'))
     },
   })
 

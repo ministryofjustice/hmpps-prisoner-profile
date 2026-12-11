@@ -1,5 +1,5 @@
 import { parseISO } from 'date-fns'
-import createError from 'http-errors'
+import { NotFound } from 'http-errors'
 import { aValidGetGoalsResponse } from '../data/localMockData/getGoalsResponse'
 import aValidGetEmployabilitySkillResponses from '../data/localMockData/getEmployabilitySkillResponses'
 import personalLearningPlanActionPlanMapper from './mappers/personalLearningPlanActionPlanMapper'
@@ -75,7 +75,7 @@ describe('EducationAndWorkPlanApiPersonalLearningPlanService', () => {
 
     it('should get empty prisoner action plan given prisoner does not have a PLP action plan (service returns 404)', async () => {
       // Given
-      educationAndWorkPlanApiClientMock.getAllGoals.mockRejectedValue(createError(404, 'Not found'))
+      educationAndWorkPlanApiClientMock.getAllGoals.mockRejectedValue(new NotFound())
 
       const expectedActionPlan = aValidPersonalLearningPlanActionPlan({
         activeGoals: [],
@@ -151,7 +151,7 @@ describe('EducationAndWorkPlanApiPersonalLearningPlanService', () => {
 
     it('should get empty employability skills given prisoner does not have any employability skills (service returns 404)', async () => {
       // Given
-      educationAndWorkPlanApiClientMock.getEmployabilitySkills.mockRejectedValue(createError(404, 'Not found'))
+      educationAndWorkPlanApiClientMock.getEmployabilitySkills.mockRejectedValue(new NotFound())
 
       const expectedEmployabilitySkills = [] as Array<PersonalLearningPlanEmployabilitySkill>
 
