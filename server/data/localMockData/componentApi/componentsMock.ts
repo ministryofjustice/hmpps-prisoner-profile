@@ -1,6 +1,6 @@
+import type CaseLoad from '@ministryofjustice/hmpps-connect-dps-components/dist/types/CaseLoad'
 import type Component from '@ministryofjustice/hmpps-connect-dps-components/dist/types/Component'
 import type Service from '@ministryofjustice/hmpps-connect-dps-components/dist/types/Service'
-import type CaseLoad from '../../interfaces/prisonApi/CaseLoad'
 
 export const componentsHeaderMock: Component = {
   html: '',
