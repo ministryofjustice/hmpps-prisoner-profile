@@ -89,10 +89,12 @@ describe('Metrics Service', () => {
   })
 
   describe('trackNomisLockedWarning', () => {
-    it('should send correct telemetry event', () => {
+    it.each([
+      { scenario: 'known API endpoint', apiUrlCalled: '/someApiUrl' },
+      { scenario: 'missing API endpoint', apiUrlCalled: undefined },
+    ])('should send correct telemetry event with $scenario', ({ apiUrlCalled }) => {
       const prisonerNumber = 'A1234BC'
       const pageUrl = '/somePage'
-      const apiUrlCalled = '/someApiUrl'
       const user = { username: 'USER1', activeCaseLoadId: 'MDI' } as PrisonUser
 
       metricsService.trackNomisLockedWarning(prisonerNumber, pageUrl, apiUrlCalled, user)

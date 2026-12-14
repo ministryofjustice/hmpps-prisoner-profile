@@ -1,6 +1,6 @@
-import { NextFunction, Request, Response } from 'express'
+import type { NextFunction, Request, Response } from 'express'
+import { NotFound } from 'http-errors'
 import { PrisonerMockDataA } from '../data/localMockData/prisoner'
-import NotFoundError from '../utils/notFoundError'
 import { prisonerNumberGuard } from './prisonerNumberGuard'
 
 describe('Prisoner number guard middleware', () => {
@@ -38,7 +38,7 @@ describe('Prisoner number guard middleware', () => {
       await prisonerNumberGuard()(invalidReq, res, next)
 
       expect(next).toHaveBeenCalledTimes(1)
-      expect(next).toHaveBeenCalledWith(new NotFoundError(`Value ${prisonerNumber} is not a valid prisoner number`))
+      expect(next).toHaveBeenCalledWith(new NotFound(`Value ${prisonerNumber} is not a valid prisoner number`))
     },
   )
 })

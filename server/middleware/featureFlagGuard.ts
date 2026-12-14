@@ -1,5 +1,5 @@
 import type { RequestHandler } from 'express'
-import NotFoundError from '../utils/notFoundError'
+import { NotFound } from 'http-errors'
 import { PrisonUser } from '../interfaces/HmppsUser'
 
 export type FeatureFlagMethod = (activeCaseLoadId?: string) => boolean
@@ -11,6 +11,6 @@ export function featureFlagGuard(featureName: string, featureFlagMethod: Feature
       return next()
     }
 
-    return next(new NotFoundError(`Feature ${featureName} is not enabled`))
+    return next(new NotFound(`Feature ${featureName} is not enabled`))
   }
 }

@@ -1,7 +1,9 @@
 import type { NextFunction, Request, RequestHandler, Response } from 'express'
 import { addDays, isToday, subDays } from 'date-fns'
 import { HttpError } from 'http-errors'
+import type { HTTPError } from 'superagent'
 import { isGranted, PrisonerAlertsPermission } from '@ministryofjustice/hmpps-prison-permissions-lib'
+import type { SanitisedError } from '@ministryofjustice/hmpps-rest-client'
 import logger from '../../logger'
 import AlertsService from '../services/alertsService'
 import { mapHeaderData } from '../mappers/headerMappers'
@@ -605,7 +607,7 @@ export default class AlertsController {
       .sort((a, b) => a.text.localeCompare(b.text))
   }
 
-  private handleUpdateErrors(error: HttpError): HmppsError {
+  private handleUpdateErrors(error: HTTPError | HttpError | SanitisedError): HmppsError {
     if (errorHasStatus(error, 400)) {
       return { text: error.message }
     }
