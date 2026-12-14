@@ -1,5 +1,6 @@
 import { Request, Response } from 'express'
 import { format } from 'date-fns'
+import type CaseLoad from '@ministryofjustice/hmpps-connect-dps-components/dist/types/CaseLoad'
 import Prisoner from '../data/interfaces/prisonerSearchApi/Prisoner'
 import PrisonerLocationHistoryService from '../services/prisonerLocationHistoryService'
 import { extractLocation, formatName, hasLength, sortByDateTime } from '../utils/utils'
@@ -7,7 +8,6 @@ import { NameFormatStyle } from '../data/enums/nameFormatStyle'
 import HistoryForLocationItem from '../data/interfaces/prisonApi/HistoryForLocationItem'
 import CellMoveReasonType from '../data/interfaces/prisonApi/CellMoveReasonTypes'
 import { PrisonUser } from '../interfaces/HmppsUser'
-import CaseLoad from '../data/interfaces/prisonApi/CaseLoad'
 
 export default class PrisonerLocationHistoryController {
   constructor(private readonly prisonerLocationHistoryService: PrisonerLocationHistoryService) {}
