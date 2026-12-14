@@ -155,6 +155,7 @@ Cypress.Commands.add('setupOffencesPageUnsentencedStubs', ({ prisonerNumber, boo
 
 Cypress.Commands.add('setupUserAuth', (options = {}) => {
   cy.task('stubSignIn', options)
+  cy.task('stubCheckHighProfilePrisoners')
 })
 
 Cypress.Commands.add('seedRedisEntry', ({ key, value }) => {
