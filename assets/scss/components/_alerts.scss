@@ -33,6 +33,10 @@
 
 .moj-alert.hmpps-retired-fields-alert-december-2026 {
   margin-bottom: 20px;
+
+  .moj-alert__content a {
+    @include govuk.govuk-link-style-default;
+  }
 }
 
 .cat-a-status {
