@@ -1,6 +1,1 @@
-export default class CaseNoteNotSavedError extends Error {
-  constructor(message: string) {
-    super(message)
-    this.name = 'CaseNoteNotSavedError'
-  }
-}
+export default class CaseNoteNotSavedError extends Error {}

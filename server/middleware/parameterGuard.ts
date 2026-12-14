@@ -1,5 +1,5 @@
 import type { RequestHandler } from 'express'
-import NotFoundError from '../utils/notFoundError'
+import { NotFound } from 'http-errors'
 
 export function parameterGuard(parameterName: string, acceptedValues: readonly string[]): RequestHandler {
   return (req, _res, next) => {
@@ -8,7 +8,7 @@ export function parameterGuard(parameterName: string, acceptedValues: readonly s
       return next()
     }
 
-    return next(new NotFoundError(`Value ${inputParameter} is not supported for parameter ${parameterName}`))
+    return next(new NotFound(`Value ${inputParameter} is not supported for parameter ${parameterName}`))
   }
 }
 

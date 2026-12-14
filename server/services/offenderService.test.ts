@@ -1,10 +1,10 @@
+import { InternalServerError } from 'http-errors'
 import { NonAssociationsApiClient } from '../data/interfaces/nonAssociationsApi/nonAssociationsApiClient'
 import { nonAssociationsApiClientMock } from '../../tests/mocks/nonAssociationsApiClientMock'
 import { prisonerNonAssociationsMock } from '../data/localMockData/prisonerNonAssociationsMock'
 import OffenderService from './offenderService'
 import { PrisonApiClient } from '../data/interfaces/prisonApi/prisonApiClient'
 import { prisonApiClientMock } from '../../tests/mocks/prisonApiClientMock'
-import ServerError from '../utils/serverError'
 
 describe('offenderService', () => {
   let nonAssociationsApi: NonAssociationsApiClient
@@ -70,7 +70,7 @@ describe('offenderService', () => {
     })
 
     it('should get return error flag if API call fails', async () => {
-      nonAssociationsApi.getPrisonerNonAssociations = jest.fn().mockRejectedValue(new ServerError())
+      nonAssociationsApi.getPrisonerNonAssociations = jest.fn().mockRejectedValue(new InternalServerError())
 
       const offenderService = new OffenderService(
         () => prisonApi,
@@ -78,7 +78,7 @@ describe('offenderService', () => {
       )
 
       await expect(offenderService.getPrisonerNonAssociationOverview('token', 'prisonerNumber')).rejects.toThrow(
-        'Server Error',
+        'Internal Server Error',
       )
     })
   })

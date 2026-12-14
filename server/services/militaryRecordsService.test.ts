@@ -1,3 +1,4 @@
+import { BadRequest } from 'http-errors'
 import MilitaryRecordsService from './militaryRecordsService'
 import { RestClientBuilder } from '../data'
 import {
@@ -7,7 +8,6 @@ import {
 import ReferenceDataService from './referenceData/referenceDataService'
 import MetricsService from './metrics/metricsService'
 import { PrisonUser } from '../interfaces/HmppsUser'
-import BadRequestError from '../utils/badRequestError'
 import {
   MilitaryBranchRefDataMock,
   MilitaryRankRefDataMock,
@@ -126,7 +126,7 @@ describe('MilitaryRecordsService', () => {
           militarySeq,
           MilitaryRecordsMock[0],
         ),
-      ).rejects.toThrow(BadRequestError)
+      ).rejects.toThrow(BadRequest)
     })
   })
 

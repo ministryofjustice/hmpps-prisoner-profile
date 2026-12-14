@@ -1,5 +1,6 @@
 import { NextFunction, Request, Response } from 'express'
 import { startOfToday, subDays } from 'date-fns'
+import { NotFound } from 'http-errors'
 import { Role } from '../data/enums/role'
 import { CaseLoadsDummyDataA } from '../data/localMockData/caseLoad'
 import { PrisonApiClient } from '../data/interfaces/prisonApi/prisonApiClient'
@@ -12,7 +13,6 @@ import { Services } from '../services'
 import { alertsApiClientMock } from '../../tests/mocks/alertsApiClientMock'
 import { prisonApiClientMock } from '../../tests/mocks/prisonApiClientMock'
 import { prisonerSearchClientMock } from '../../tests/mocks/prisonerSearchClientMock'
-import NotFoundError from '../utils/notFoundError'
 import { AlertsApiClient } from '../data/interfaces/alertsApi/alertsApiClient'
 import { pagedActiveAlertsMock } from '../data/localMockData/pagedAlertsMock'
 import FeatureToggleService from '../services/featureToggleService'
@@ -93,7 +93,7 @@ describe('GetPrisonerDataMiddleware', () => {
   })
 
   it.each([undefined, null, '', 'ABC123', 'G6123VUT'])(
-    'should return NotFoundError if a valid prisonerNumber is not provided: %s',
+    'should return NotFound if a valid prisonerNumber is not provided: %s',
     async prisonerNumber => {
       req = {
         ...req,
@@ -102,14 +102,14 @@ describe('GetPrisonerDataMiddleware', () => {
 
       await getPrisonerData(services)(req, res, next)
 
-      expect(next).toHaveBeenCalledWith(new NotFoundError())
+      expect(next).toHaveBeenCalledWith(new NotFound())
       expect(prisonerSearchApiClient.getPrisonerDetails).not.toHaveBeenCalled()
       expect(prisonApiClient.getInmateDetail).not.toHaveBeenCalled()
       expect(prisonApiClient.getAssessments).not.toHaveBeenCalled()
     },
   )
 
-  it('should return NotFoundError if prisonerData.prisonerNumber is undefined', async () => {
+  it('should return NotFound if prisonerData.prisonerNumber is undefined', async () => {
     prisonerSearchApiClient.getPrisonerDetails.mockResolvedValue({
       ...PrisonerMockDataA,
       prisonerNumber: undefined,
@@ -118,7 +118,7 @@ describe('GetPrisonerDataMiddleware', () => {
     await getPrisonerData(services)(req, res, next)
 
     expect(prisonerSearchApiClient.getPrisonerDetails).toHaveBeenCalledWith('G6123VU')
-    expect(next).toHaveBeenCalledWith(new NotFoundError())
+    expect(next).toHaveBeenCalledWith(new NotFound())
     expect(prisonApiClient.getInmateDetail).not.toHaveBeenCalled()
     expect(prisonApiClient.getAssessments).not.toHaveBeenCalled()
     expect(req.middleware.prisonerData).toBeUndefined()

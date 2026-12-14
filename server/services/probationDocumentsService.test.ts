@@ -1,7 +1,7 @@
+import { InternalServerError } from 'http-errors'
 import { PrisonerProfileDeliusApiClient } from '../data/interfaces/deliusApi/prisonerProfileDeliusApiClient'
 import ProbationDocumentsService from './probationDocumentsService'
 import { mockProbationDocumentsResponse } from '../data/localMockData/deliusApi/probationDocuments'
-import ServerError from '../utils/serverError'
 import ProbationDocuments from '../data/interfaces/deliusApi/ProbationDocuments'
 
 describe('probationDocumentsService', () => {
@@ -62,13 +62,13 @@ describe('probationDocumentsService', () => {
     })
 
     it('Handles API errors', async () => {
-      deliusApiClient.getProbationDocuments = jest.fn().mockRejectedValue(new ServerError())
+      deliusApiClient.getProbationDocuments = jest.fn().mockRejectedValue(new InternalServerError())
 
       const response = await service.getDocuments('token', 'ABC')
       expect(response).toEqual(
         expect.objectContaining({
           status: 'rejected',
-          reason: new ServerError(),
+          reason: new InternalServerError(),
         }),
       )
     })
