@@ -68,7 +68,7 @@ import groupDistinguishingMarks, {
 } from '../views/dataUtils/groupDistinguishingMarksForView'
 import getDistinguishingFeatureDetailsFormData from '../views/dataUtils/getDistinguishingMarkDetailsFormConfig'
 import { bodyPartLabels } from '../controllers/interfaces/distinguishingMarks/selectionTypes'
-import { appInsightsWebAnalyticsEnabled, offencesMoved } from './featureFlags'
+import { appInsightsWebAnalyticsEnabled, offencesMoved, retiredFieldsAlertsDecember2026Enabled } from './featureFlags'
 import appendRefererToUrl from './appendRefererToUrl'
 import { mapSexualOrientationText } from './referenceDataMapping'
 import logger from '../../logger'
@@ -139,6 +139,7 @@ export default function nunjucksSetup(app: express.Express, applicationInfo: App
   njkEnv.addGlobal('bodyPartLabels', bodyPartLabels)
   njkEnv.addGlobal('generateContactChangeLink', generateContactChangeLink)
   njkEnv.addGlobal('offencesMoved', offencesMoved)
+  njkEnv.addGlobal('retiredFieldsAlertsDecember2026Enabled', retiredFieldsAlertsDecember2026Enabled)
   njkEnv.addGlobal('courtCaseReleaseDatesUrl', config.serviceUrls.courtCaseReleaseDates)
 
   njkEnv.addFilter('assetMap', (url: string) => assetManifest[url] || url)
