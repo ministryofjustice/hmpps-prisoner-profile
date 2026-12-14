@@ -1,8 +1,8 @@
+import type CaseLoad from '@ministryofjustice/hmpps-connect-dps-components/dist/types/CaseLoad'
 import type Component from '@ministryofjustice/hmpps-connect-dps-components/dist/types/Component'
 import type Service from '@ministryofjustice/hmpps-connect-dps-components/dist/types/Service'
 import type { UserToken } from './mockApis/auth'
 import type { ReferenceDataCode } from '../server/data/interfaces/healthAndMedicationApi/healthAndMedicationApiClient'
-import type CaseLoad from '../server/data/interfaces/prisonApi/CaseLoad'
 import type VisitWithVisitors from '../server/data/interfaces/prisonApi/VisitWithVisitors'
 import type Prisoner from '../server/data/interfaces/prisonerSearchApi/Prisoner'
 
