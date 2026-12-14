@@ -16,10 +16,11 @@ import {
   PersonalRelationshipsNumberOfChildrenMock,
 } from '../../server/data/localMockData/personalRelationshipsApiMock'
 
-Cypress.Commands.add('signIn', (options = { failOnStatusCode: true, redirectPath: '/' }) => {
-  const { failOnStatusCode, redirectPath } = options
+Cypress.Commands.add('signIn', ({ failOnStatusCode = true, redirectPath = '/' } = {}) => {
   cy.request(redirectPath)
-  return cy.task('getSignInUrl').then((url: string) => cy.visit(url, { failOnStatusCode }))
+  cy.task('getSignInUrl').then(url => {
+    cy.visit(url as string, { failOnStatusCode })
+  })
 })
 
 Cypress.Commands.add('setupBannerStubs', ({ prisonerNumber, prisonerDataOverrides, bookingId = 1102484 }) => {
@@ -248,7 +249,7 @@ Cypress.Commands.add(
   },
 )
 
-Cypress.Commands.add('setupMoneyStubs', ({ bookingId, prisonerNumber, prisonId = {} }) => {
+Cypress.Commands.add('setupMoneyStubs', ({ bookingId, prisonerNumber, prisonId }) => {
   cy.task('stubPrisonerData', { prisonerNumber })
   cy.task('stubInmateDetail', { bookingId })
   cy.task('stubAssessments', bookingId)

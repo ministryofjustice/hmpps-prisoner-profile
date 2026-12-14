@@ -19,7 +19,7 @@ declare global {
         prisonerNumber: string
         prisonerDataOverrides?: Partial<Prisoner>
         bookingId?: number
-      }): Chainable<AUTWindow>
+      }): Chainable<void>
 
       setupOverviewPageStubs(options: {
         prisonerNumber: string
@@ -34,61 +34,55 @@ declare global {
         nextReviewDate?: string
         daysOverdue?: number
         reviewOverdueDays?: number
-      }): Chainable<AUTWindow>
+      }): Chainable<void>
 
       setupAlertsPageStubs(options: {
         prisonerNumber: string
         bookingId: number
         prisonerDataOverrides?: Partial<Prisoner>
-      }): Chainable<AUTWindow>
-
-      setupPrisonApiAlertsPageStubs(options: {
-        prisonerNumber: string
-        bookingId: number
-        prisonerDataOverrides?: Partial<Prisoner>
-      }): Chainable<AUTWindow>
+      }): Chainable<void>
 
       setupPersonalPageStubs(options: {
         prisonerNumber: string
         bookingId: number
         prisonerDataOverrides?: Partial<Prisoner>
-      }): Chainable<AUTWindow>
+      }): Chainable<void>
 
       setupPermissionsCheckStubs(options: {
         prisonerNumber: string
         keyworker?: boolean
         restrictedPatient?: boolean
         prisonerDataOverrides?: Partial<Prisoner>
-      }): Chainable<AUTWindow>
+      }): Chainable<void>
 
-      setupWorkAndSkillsPageStubs(options: { prisonerNumber: string; emptyStates?: boolean }): Chainable<AUTWindow>
+      setupWorkAndSkillsPageStubs(options: { prisonerNumber: string; emptyStates?: boolean }): Chainable<void>
 
-      setupOffencesPageSentencedStubs(options: { prisonerNumber: string; bookingId: number }): Chainable<AUTWindow>
+      setupOffencesPageSentencedStubs(options: { prisonerNumber: string; bookingId: number }): Chainable<void>
 
-      setupOffencesPageUnsentencedStubs(options: { prisonerNumber: string; bookingId: number }): Chainable<AUTWindow>
+      setupOffencesPageUnsentencedStubs(options: { prisonerNumber: string; bookingId: number }): Chainable<void>
 
-      setupUserAuth(options?: UserToken): Chainable<AUTWindow>
+      setupUserAuth(options?: UserToken): Chainable<void>
 
-      seedRedisEntry(options: { key: string; value: unknown }): Chainable<AUTWindow>
+      seedRedisEntry(options: { key: string; value: unknown }): Chainable<void>
 
-      refreshReferenceData(domain: string): Chainable<AUTWindow>
+      refreshReferenceData(domain: string): Chainable<void>
 
       setupComponentsData(options?: {
         header?: Component
         footer?: Component
         caseLoads?: CaseLoad[]
         services?: Service[]
-      }): Chainable<AUTWindow>
+      }): Chainable<void>
 
       getDataQa<Element = HTMLElement>(id: string): Chainable<JQuery<Element>>
 
       findDataQa<Element = HTMLElement>(id: string): Chainable<JQuery<Element>>
 
-      setupPrisonerSchedulePageStubs(options: { prisonerNumber: string; bookingId: number }): Chainable<AUTWindow>
+      setupPrisonerSchedulePageStubs(options: { prisonerNumber: string; bookingId: number }): Chainable<void>
 
-      setupMoneyStubs(options: { prisonerNumber: string; bookingId: number; prisonId: string }): Chainable<AUTWindow>
+      setupMoneyStubs(options: { prisonerNumber: string; bookingId: number; prisonId: string }): Chainable<void>
 
-      setupSpecificLocationHistoryPageStubs(options?: {
+      setupSpecificLocationHistoryPageStubs(options: {
         prisonerNumber?: string
         bookingId?: number
         nomisLocationId?: number
@@ -104,20 +98,20 @@ declare global {
           firstName: string
           lastName: string
         }[]
-      }): Chainable<AUTWindow>
+      }): Chainable<void>
 
       setupVisitsDetailsPageStubs(options: {
         prisonerNumber: string
         bookingId: number
         visitsOverrides?: VisitWithVisitors[]
-      }): Chainable<AUTWindow>
+      }): Chainable<void>
 
       setupHealthAndMedicationRefDataStubs(options: {
         foodAllergies?: ReferenceDataCode[]
         medicalDiets?: ReferenceDataCode[]
         personalisedDiets?: ReferenceDataCode[]
         smokerCodes?: ReferenceDataCode[]
-      }): Chainable<AUTWindow>
+      }): Chainable<void>
     }
   }
 }

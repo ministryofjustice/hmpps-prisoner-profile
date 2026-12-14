@@ -10,7 +10,7 @@ export default class PersonalPage extends Page {
   sidebarLinks = (): PageElement => cy.get('.app-sidebar li > a')
 
   personalDetails = () => {
-    const cardData = dataQa => cy.get('[data-qa=personal-details]').find(`[data-qa=${dataQa}]`)
+    const cardData = (dataQa: string) => cy.get('[data-qa=personal-details]').find(`[data-qa=${dataQa}]`)
     return {
       fullName: (): PageElement => cardData('full-name'),
       aliases: () => ({
@@ -66,7 +66,7 @@ export default class PersonalPage extends Page {
   }
 
   identityNumbers = () => {
-    const cardData = dataQa => cy.get('[data-qa=identity-numbers]').find(`[data-qa=${dataQa}]`)
+    const cardData = (dataQa: string) => cy.get('[data-qa=identity-numbers]').find(`[data-qa=${dataQa}]`)
     return {
       justiceNumbersHeading: () => cardData('justice-numbers-heading'),
       personalNumbersHeading: () => cardData('personal-numbers-heading'),
@@ -82,10 +82,10 @@ export default class PersonalPage extends Page {
   }
 
   property = () => {
-    const cardData = dataQa => cy.get('[data-qa=property]').find(`[data-qa=${dataQa}]`)
-    const propertyItem = itemNumber => cardData('property-item').eq(itemNumber)
+    const cardData = (dataQa: string) => cy.get('[data-qa=property]').find(`[data-qa=${dataQa}]`)
+    const propertyItem = (itemNumber: number) => cardData('property-item').eq(itemNumber)
     return {
-      item: itemNumber => ({
+      item: (itemNumber: number) => ({
         containerType: () => propertyItem(itemNumber).find('[data-qa=container-type]'),
         sealMark: () => propertyItem(itemNumber).find('.govuk-summary-list__value').eq(0),
         location: () => propertyItem(itemNumber).find('.govuk-summary-list__value').eq(1),
@@ -114,7 +114,7 @@ export default class PersonalPage extends Page {
     return {
       apiErrorMessage: () => cardData().find('[data-qa=next-of-kin-api-error]'),
 
-      contact: contactNumber => {
+      contact: (contactNumber: number) => {
         const contactData = () => cardData().find('[data-qa=contact-item]').eq(contactNumber)
 
         return {

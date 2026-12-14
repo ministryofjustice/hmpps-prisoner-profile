@@ -7,19 +7,6 @@ export default class WorkAndSkillsPage extends Page {
 
   activeTab = (): PageElement => cy.get('[data-qa=active-tab]')
 
-  headerUserName = (): PageElement => cy.get('[data-qa=header-user-name]')
-
-  headerChangeLocation = (): PageElement => cy.get('[data-qa=header-change-location]')
-
-  // Common
-  header1 = (): PageElement => cy.get('h1')
-
-  header2 = (): PageElement => cy.get('h2')
-
-  header3 = (): PageElement => cy.get('h3')
-
-  prisonerPhotoLink = (): PageElement => cy.get('[data-qa=prisoner-photo-link]')
-
   sidebar = (): PageElement => cy.get('.hmpps-sidebar')
 
   main = (): PageElement => cy.get('#main-content > :nth-child(3)')
@@ -46,7 +33,7 @@ export default class WorkAndSkillsPage extends Page {
 
   // WAA = Work and activities card
   workAndActivities = () => {
-    const cardData = dataQa => cy.get('[data-qa=work-and-activities]').findDataQa(dataQa)
+    const cardData = (dataQa: string) => cy.get('[data-qa=work-and-activities]').findDataQa(dataQa)
     return {
       currentActivities: (activityNumber: number) => ({
         activity: () =>

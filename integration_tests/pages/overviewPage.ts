@@ -8,17 +8,7 @@ export default class OverviewPage extends Page {
 
   activeTab = (): PageElement => cy.get('[data-qa=active-tab]')
 
-  headerUserName = (): PageElement => cy.get('[data-qa=header-user-name]')
-
   headerChangeLocation = (): PageElement => cy.get('[data-qa=header-change-location]')
-
-  // Common
-
-  header1 = (): PageElement => cy.get('h1')
-
-  header2 = (): PageElement => cy.get('h2')
-
-  header3 = (): PageElement => cy.get('h3')
 
   // Mini Summary
 
