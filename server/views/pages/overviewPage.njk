@@ -15,6 +15,9 @@
   {% endset %}
 
   {% set content %}
+    {% if retiredFieldsAlertsDecember2026Enabled() %}
+      {% include "partials/overviewPage/listenerInformationChangesDecember2026Banner.njk" %}
+    {% endif %}
     {% include "partials/overviewPage/mainBody.njk" %}
   {% endset %}
 

@@ -1,6 +1,10 @@
 import { addMinutes, formatISO, subMinutes } from 'date-fns'
 import config from '../config'
-import { editAddressSpecificPhoneNumbersEnabled, offencesMoved } from './featureFlags'
+import {
+  editAddressSpecificPhoneNumbersEnabled,
+  offencesMoved,
+  retiredFieldsAlertsDecember2026Enabled,
+} from './featureFlags'
 
 describe('featureToggles', () => {
   describe('editAddressSpecificPhoneNumbersEnabled', () => {
@@ -86,6 +90,24 @@ describe('featureToggles', () => {
       config.featureToggles.offencesMoved.enabledPrisonsFrom = formatISO(subMinutes(Date.now(), 1))
 
       expect(offencesMoved('MDI')).toBeTruthy()
+    })
+  })
+
+  describe('retiredFieldsAlertsDecember2026Enabled', () => {
+    afterEach(() => {
+      config.featureToggles.retiredFieldsAlerts.enabledFrom = '2099-01-01T00:00:00'
+    })
+
+    it('is not enabled when the date has not passed', () => {
+      config.featureToggles.retiredFieldsAlerts.enabledFrom = formatISO(addMinutes(Date.now(), 1))
+
+      expect(retiredFieldsAlertsDecember2026Enabled('MDI')).toBeFalsy()
+    })
+
+    it('is enabled when the date has passed', () => {
+      config.featureToggles.retiredFieldsAlerts.enabledFrom = formatISO(subMinutes(Date.now(), 1))
+
+      expect(retiredFieldsAlertsDecember2026Enabled('MDI')).toBeTruthy()
     })
   })
 })

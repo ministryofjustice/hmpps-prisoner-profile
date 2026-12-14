@@ -1,0 +1,40 @@
+{% from "moj/components/alert/macro.njk" import mojAlert %}
+{% from "govuk/components/details/macro.njk" import govukDetails %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+    {% set whatIsChangingHtml %}
+      <h2 class="govuk-heading-s govuk-!-margin-bottom-1">Information moving to alerts</h2>
+      <p class="govuk-body govuk-!-margin-bottom-1">Domestic abuse information will no longer appear on the Personal page and will instead be managed in the following alerts:</p>
+      <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-3">
+        <li>Domestic Abuse Perpetrator alert (alert type: risk)</li>
+        <li>Domestic Abuse Victim alert (alert type: vulnerability)</li>
+      </ul>
+      <h2 class="govuk-heading-s govuk-!-margin-bottom-1">Information being removed</h2>
+      <p class="govuk-body govuk-!-margin-bottom-1">The following fields will be permanently removed from DPS and NOMIS:</p>
+      <ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-0">
+        <li>Youth offender</li>
+        <li>Warned about tattooing</li>
+        <li>Warned not to change appearance</li>
+        <li>Interest to immigration</li>
+        <li>Travel restrictions</li>
+      </ul>
+    {% endset %}
+    {% set personalInformationChangesHtml %}
+      <p class="govuk-body">From 11 January 2027, some information will be permanently removed from the DPS Prisoner Profile and NOMIS. Domestic abuse information will still be available, but will move to alerts in DPS.</p>
+      {{ govukDetails({
+        summaryText: "What is changing",
+        classes: "govuk-!-margin-bottom-3",
+        html: whatIsChangingHtml
+      }) }}
+      <p class="govuk-body">To raise a concern or find out more, <a href="https://justiceuk.sharepoint.com/sites/prisons-digital/SitePages/Prisoner%20Profile%20-%20Retired%20Fields.aspx" class="govuk-link">read the guidance on changes to prisoner information.</a></p>
+    {% endset %}
+    {{ mojAlert({
+      variant: "warning",
+      title: "Changes to personal information in DPS and NOMIS",
+      showTitleAsHeading: true,
+      dismissible: false,
+      html: personalInformationChangesHtml
+    }) }}
+  </div>
+</div>

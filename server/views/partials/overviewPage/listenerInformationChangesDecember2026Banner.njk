@@ -1,0 +1,18 @@
+{% from "moj/components/alert/macro.njk" import mojAlert %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+    {% set listenerInformationHtml %}
+      <p class="govuk-body govuk-!-margin-bottom-2">From 11 January 2027, you will no longer be able to record or view Suitable listener or Recognised listener information in DPS or NOMIS.</p>
+      <p class="govuk-body govuk-!-margin-bottom-2">Follow your establishment's local processes for recording and accessing this information.</p>
+      <p class="govuk-body govuk-!-margin-bottom-2">To raise a concern or find out more, <a href="https://justiceuk.sharepoint.com/sites/prisons-digital/SitePages/Prisoner%20Profile%20-%20Retired%20Fields.aspx" class="govuk-link">read the guidance on changes to prisoner information.</a></p>
+    {% endset %}
+    {{ mojAlert({
+      variant: "warning",
+      title: "Listener information is being removed",
+      showTitleAsHeading: true,
+      dismissible: false,
+      html: listenerInformationHtml
+    }) }}
+  </div>
+</div>

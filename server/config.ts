@@ -451,6 +451,10 @@ export default {
 
     propertySummaryTileEnabled: toBoolean(get('PROPERTY_SUMMARY_TILE_ENABLED', 'false')),
     csraServiceEnabled: toBoolean(get('CSRA_SERVICE_ENABLED', 'false')),
+
+    retiredFieldsAlerts: {
+      enabledFrom: get('RETIRED_FIELDS_ALERTS_DECEMBER_2026_ENABLED_FROM', '2099-01-01T00:00:00'),
+    },
   },
   sentry: {
     dsn: get('SENTRY_DSN', null, requiredInProduction),
