@@ -1,10 +1,20 @@
 context('Healthcheck', () => {
-  context('All healthy', () => {
-    beforeEach(() => {
-      cy.task('reset')
-      cy.setupHealthPings({ httpStatus: 200 })
-    })
+  beforeEach(() => {
+    cy.task('reset')
+    cy.task('stubAuthPing')
+    cy.task('stubCellMovementsApiPing')
+    cy.task('stubLocationsInsidePrisonApiPing')
+    cy.task('stubManageUsersApiPing')
+    cy.task('stubNomisSyncPrisonerMappingApiPing')
+    cy.task('stubPermissionsApiPing')
+    cy.task('stubPersonApiPing')
+    cy.task('stubPrisonApiPing')
+    cy.task('stubPrisonerSearchPing')
+    cy.task('stubTokenVerificationPing')
+    cy.task('stubXRayBodyScanPing')
+  })
 
+  context('All healthy', () => {
     it('Health check page is visible and UP', () => {
       cy.request('/health').its('body.status').should('equal', 'UP')
     })
@@ -20,8 +30,7 @@ context('Healthcheck', () => {
 
   context('Some unhealthy', () => {
     beforeEach(() => {
-      cy.task('reset')
-      cy.setupHealthPings({ httpStatus: 500 })
+      cy.task('stubTokenVerificationPing', 500)
     })
 
     it('Reports correctly when token verification down', () => {

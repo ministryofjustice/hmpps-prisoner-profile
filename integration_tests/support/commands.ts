@@ -316,20 +316,6 @@ Cypress.Commands.add('setupVisitsDetailsPageStubs', ({ prisonerNumber, bookingId
   cy.task('stubVisitPrisons', { bookingId })
 })
 
-Cypress.Commands.add('setupHealthPings', ({ httpStatus }) => {
-  cy.task('stubAuthPing')
-  cy.task('stubTokenVerificationPing', httpStatus)
-  cy.task('stubPrisonApiPing', httpStatus)
-  cy.task('stubPrisonerSearchPing', httpStatus)
-  cy.task('stubLocationsInsidePrisonApiPing', httpStatus)
-  cy.task('stubNomisSyncPrisonerMappingApiPing', httpStatus)
-  cy.task('stubPersonApiPing', httpStatus)
-  cy.task('stubXRayBodyScanPing', httpStatus)
-  cy.task('stubCellMovementsApiPing', httpStatus)
-  cy.task('stubManageUsersApiPing', httpStatus)
-  cy.task('stubPermissionsApiPing', httpStatus)
-})
-
 Cypress.Commands.add(
   'setupHealthAndMedicationRefDataStubs',
   ({ foodAllergies, medicalDiets, personalisedDiets, smokerCodes }) => {

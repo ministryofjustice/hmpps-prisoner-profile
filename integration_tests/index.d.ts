@@ -112,8 +112,6 @@ declare global {
         visitsOverrides?: VisitWithVisitors[]
       }): Chainable<AUTWindow>
 
-      setupHealthPings(options: { httpStatus: number }): Chainable<AUTWindow>
-
       setupHealthAndMedicationRefDataStubs(options: {
         foodAllergies?: ReferenceDataCode[]
         medicalDiets?: ReferenceDataCode[]
