@@ -1,9 +1,9 @@
 import Page from '../pages/page'
+import NotFoundPage from '../pages/notFoundPage'
 import OverviewPage from '../pages/overviewPage'
 import { Role } from '../../server/data/enums/role'
-import { permissionsTests } from './permissionsTests'
-import NotFoundPage from '../pages/notFoundPage'
 import type { ErrorResponse } from '../../server/data/interfaces/xRayBodyScansApi'
+import { componentsServicesMock } from '../../server/data/localMockData/componentApi/componentsMock'
 import {
   mockContactDetailStaffContacts,
   mockContactDetailYouthEstate,
@@ -15,8 +15,7 @@ import {
   mockScanResponse,
   mockScanSummaryResponse,
 } from '../../server/data/localMockData/xRayBodyScansMock'
-import IndexPage from '../pages'
-import { componentsServicesMock } from '../../server/data/localMockData/componentApi/componentsMock'
+import { permissionsTests } from './permissionsTests'
 
 const visitOverviewPage = ({ failOnStatusCode = true } = {}) => {
   cy.signIn({ failOnStatusCode, redirectPath: '/prisoner/G6123VU' })
@@ -1500,8 +1499,8 @@ context('Court cases and release dates', () => {
     })
 
     it('Displays the feedback banner', () => {
-      const indexPage = new IndexPage()
-      indexPage.banner().should('contain.text', 'Banner')
+      const overviewPage = Page.verifyOnPage(OverviewPage)
+      overviewPage.banner.should('contain.text', 'Banner')
     })
   })
 

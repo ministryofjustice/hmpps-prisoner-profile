@@ -1,7 +1,6 @@
 import { subDays } from 'date-fns'
 import Page from '../pages/page'
 import OverviewPage from '../pages/overviewPage'
-import IndexPage from '../pages'
 import { Role } from '../../server/data/enums/role'
 
 const visitOverviewPage = (): OverviewPage => {
@@ -36,8 +35,7 @@ context('Profile banner', () => {
       })
 
       it('Displays CSRA info without the link', () => {
-        visitOverviewPage()
-        const overviewPage = new OverviewPage()
+        const overviewPage = visitOverviewPage()
         overviewPage.csraWithoutLink().should('exist')
       })
     })
@@ -184,9 +182,10 @@ context('Profile banner', () => {
 
     context('Hide the incorrect banners', () => {
       it('Hide the TRN banner', () => {
-        visitOverviewPage()
-        cy.getDataQa('TRN-establishment-banner').should('not.exist')
+        const overviewPage = visitOverviewPage()
+        overviewPage.prisonerTRNBanner.should('not.exist')
       })
+
       it('Hide the outside your establishment banner', () => {
         visitOverviewPage()
         cy.getDataQa('outside-establishment-banner').should('not.exist')
@@ -194,10 +193,8 @@ context('Profile banner', () => {
     })
 
     it('Display the prisoner is released banner', () => {
-      visitOverviewPage()
-      cy.getDataQa('OUT-establishment-banner').should('exist')
-      const indexPage = new IndexPage()
-      indexPage.prisonerOUTBanner().should('exist')
+      const overviewPage = visitOverviewPage()
+      overviewPage.prisonerOUTBanner.should('exist')
     })
   })
 
@@ -214,9 +211,10 @@ context('Profile banner', () => {
 
     context('Hide the incorrect banners', () => {
       it('Hide the OUT banner', () => {
-        visitOverviewPage()
-        cy.getDataQa('OUT-establishment-banner').should('not.exist')
+        const overviewPage = visitOverviewPage()
+        overviewPage.prisonerOUTBanner.should('not.exist')
       })
+
       it('Hide the outside your establishment banner', () => {
         visitOverviewPage()
         cy.getDataQa('outside-establishment-banner').should('not.exist')
@@ -224,15 +222,12 @@ context('Profile banner', () => {
     })
 
     it('Display the prisoner TRN banner', () => {
-      visitOverviewPage()
-      cy.getDataQa('TRN-establishment-banner').should('exist')
-      const indexPage = new IndexPage()
-      indexPage.prisonerTRNBanner().should('exist')
+      const overviewPage = visitOverviewPage()
+      overviewPage.prisonerTRNBanner.should('exist')
     })
 
     it('Displays CSRA info with the link', () => {
-      visitOverviewPage()
-      const overviewPage = new OverviewPage()
+      const overviewPage = visitOverviewPage()
       overviewPage.csraWithLink().should('exist')
     })
   })
@@ -246,8 +241,7 @@ context('Profile banner', () => {
     })
 
     it('Shows clickable alert flags', () => {
-      visitOverviewPage()
-      const overviewPage = new OverviewPage()
+      const overviewPage = visitOverviewPage()
       overviewPage.alertFlags().children().should('have.length', '8')
       overviewPage.alertFlags().find(':nth-child(1)').should('contain', 'Cat A')
       overviewPage.alertFlags().find(':nth-child(2)').should('contain', 'Arsonist')
@@ -260,8 +254,7 @@ context('Profile banner', () => {
     })
 
     it('Shows modal when clicking alert flag', () => {
-      visitOverviewPage()
-      const overviewPage = new OverviewPage()
+      const overviewPage = visitOverviewPage()
       overviewPage.alertModal().should('not.be.visible')
       overviewPage.alertFlags().children().eq(1).click()
       overviewPage.alertModal().should('not.have.a.property', 'hidden')

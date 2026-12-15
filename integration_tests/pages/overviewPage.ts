@@ -6,6 +6,18 @@ export default class OverviewPage extends Page {
     super('Overview')
   }
 
+  get banner(): PageElement<HTMLDivElement> {
+    return cy.get('.dps-banner')
+  }
+
+  get prisonerOUTBanner(): PageElement<HTMLDivElement> {
+    return cy.getDataQa('OUT-establishment-banner')
+  }
+
+  get prisonerTRNBanner(): PageElement<HTMLDivElement> {
+    return cy.getDataQa('TRN-establishment-banner')
+  }
+
   activeTab = (): PageElement => cy.get('[data-qa=active-tab]')
 
   headerChangeLocation = (): PageElement => cy.get('[data-qa=header-change-location]')
@@ -64,7 +76,7 @@ export default class OverviewPage extends Page {
   miniSummaryGroupD = (): PageElement => cy.get('[data-qa=overview-mini-summary-group-d]').first()
 
   miniSummaryCard = (group: string, id: string): PageElement =>
-    cy.get(`[data-qa=overview-mini-summary-group-${group}]`).find(`#${id}`)
+    cy.get(`[data-qa="overview-mini-summary-group-${group}"]`).find(`#${id}`)
 
   adjudicationsSummary = (): PageElement => this.miniSummaryCard('c', 'adjudications')
 
