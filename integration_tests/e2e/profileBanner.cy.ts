@@ -10,18 +10,21 @@ const visitOverviewPage = (): OverviewPage => {
 }
 
 context('Profile banner', () => {
-  context('Given the prisoner is not within the users caseload', () => {
-    context('Given the user has the GLOBAL_SEARCH role', () => {
-      beforeEach(() => {
-        cy.task('reset')
-        cy.setupUserAuth({ roles: ['ROLE_PRISON', 'ROLE_GLOBAL_SEARCH'] })
-        cy.setupOverviewPageStubs({
-          prisonerNumber: 'G6123VU',
-          bookingId: 1102484,
-          caseLoads: [mockCaseLoad('ZZZ')],
-        })
-      })
+  beforeEach(() => {
+    cy.task('reset')
+  })
 
+  context('Given the prisoner is not within the users caseload', () => {
+    beforeEach(() => {
+      cy.setupUserAuth({ roles: [Role.PrisonUser, Role.GlobalSearch] })
+      cy.setupOverviewPageStubs({
+        prisonerNumber: 'G6123VU',
+        bookingId: 1102484,
+        caseLoads: [mockCaseLoad('ZZZ')],
+      })
+    })
+
+    context('Given the user has the GLOBAL_SEARCH role', () => {
       it('Displays the banner', () => {
         visitOverviewPage()
         cy.getDataQa('visible-outside-establishment-banner').should('exist')
@@ -35,13 +38,6 @@ context('Profile banner', () => {
 
     context('Given the prisoner arrived today', () => {
       beforeEach(() => {
-        cy.task('reset')
-        cy.setupUserAuth({ roles: ['ROLE_PRISON', 'ROLE_GLOBAL_SEARCH'] })
-        cy.setupOverviewPageStubs({
-          prisonerNumber: 'G6123VU',
-          bookingId: 1102484,
-          caseLoads: [mockCaseLoad('ZZZ')],
-        })
         cy.task('stubGetLatestArrivalDate', new Date())
       })
 
@@ -53,13 +49,6 @@ context('Profile banner', () => {
 
     context('Given the prisoner arrived 2 days ago', () => {
       beforeEach(() => {
-        cy.task('reset')
-        cy.setupUserAuth({ roles: ['ROLE_PRISON', 'ROLE_GLOBAL_SEARCH'] })
-        cy.setupOverviewPageStubs({
-          prisonerNumber: 'G6123VU',
-          bookingId: 1102484,
-          caseLoads: [mockCaseLoad('ZZZ')],
-        })
         cy.task('stubGetLatestArrivalDate', subDays(new Date(), 2))
       })
 
@@ -71,14 +60,16 @@ context('Profile banner', () => {
   })
 
   context('Given the prisoner is within the users caseload', () => {
+    beforeEach(() => {
+      cy.setupUserAuth({ roles: [Role.PrisonUser] })
+      cy.setupOverviewPageStubs({
+        prisonerNumber: 'G6123VU',
+        bookingId: 1102484,
+      })
+    })
+
     context('Given the prisoner arrived over 2 days ago', () => {
       beforeEach(() => {
-        cy.task('reset')
-        cy.setupUserAuth({ roles: ['ROLE_PRISON'] })
-        cy.setupOverviewPageStubs({
-          prisonerNumber: 'G6123VU',
-          bookingId: 1102484,
-        })
         cy.task('stubGetLatestArrivalDate', subDays(new Date(), 3))
       })
 
@@ -100,12 +91,6 @@ context('Profile banner', () => {
 
     context('Given the prisoner arrived 2 days ago', () => {
       beforeEach(() => {
-        cy.task('reset')
-        cy.setupUserAuth({ roles: ['ROLE_PRISON'] })
-        cy.setupOverviewPageStubs({
-          prisonerNumber: 'G6123VU',
-          bookingId: 1102484,
-        })
         cy.task('stubGetLatestArrivalDate', subDays(new Date(), 2))
       })
 
@@ -127,12 +112,6 @@ context('Profile banner', () => {
 
     context('Given the prisoner arrived today', () => {
       beforeEach(() => {
-        cy.task('reset')
-        cy.setupUserAuth({ roles: ['ROLE_PRISON'] })
-        cy.setupOverviewPageStubs({
-          prisonerNumber: 'G6123VU',
-          bookingId: 1102484,
-        })
         cy.task('stubGetLatestArrivalDate', new Date())
       })
 
@@ -155,9 +134,7 @@ context('Profile banner', () => {
 
   context('Given the prisoner is released from prison', () => {
     beforeEach(() => {
-      cy.task('reset')
       cy.setupUserAuth({ roles: [Role.PrisonUser, Role.GlobalSearch, Role.InactiveBookings] })
-      cy.setupComponentsData()
       cy.setupOverviewPageStubs({
         prisonerNumber: 'G6123VU',
         bookingId: 1102484,
@@ -185,7 +162,6 @@ context('Profile banner', () => {
 
   context('Given the prisoner is being transferred', () => {
     beforeEach(() => {
-      cy.task('reset')
       cy.setupUserAuth({ roles: [Role.PrisonUser, Role.GlobalSearch, Role.InactiveBookings] })
       cy.setupOverviewPageStubs({
         prisonerNumber: 'G6123VU',
@@ -219,8 +195,7 @@ context('Profile banner', () => {
 
   context('Given the prisoner has alerts', () => {
     beforeEach(() => {
-      cy.task('reset')
-      cy.setupUserAuth({ roles: ['ROLE_PRISON'] })
+      cy.setupUserAuth({ roles: [Role.PrisonUser] })
       cy.setupOverviewPageStubs({ prisonerNumber: 'G6123VU', bookingId: 1102484 })
       cy.task('stubAlertDetails')
     })
