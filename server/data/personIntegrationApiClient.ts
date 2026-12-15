@@ -39,16 +39,10 @@ export default class PersonIntegrationApiRestClient extends RestClient implement
   }
 
   updateNationality(prisonerNumber: string, nationality: string, otherNationalities: string): Promise<void> {
-    const request = config.featureToggles.personEndpointsEnabled
-      ? {
-          path: `/v2/person/${prisonerNumber}/nationality`,
-          data: { nationality, otherNationalities },
-        }
-      : {
-          path: '/v1/core-person-record/nationality',
-          query: { prisonerNumber },
-          data: { nationality, otherNationalities },
-        }
+    const request = {
+      path: `/v2/person/${prisonerNumber}/nationality`,
+      data: { nationality, otherNationalities },
+    }
 
     return handleNomisLockedError(() => this.put(request, this.token))
   }
@@ -58,16 +52,10 @@ export default class PersonIntegrationApiRestClient extends RestClient implement
   }
 
   updateReligion(prisonerNumber: string, religionCode: string, reasonForChange?: string): Promise<void> {
-    const request = config.featureToggles.personEndpointsEnabled
-      ? {
-          path: `/v2/person/${prisonerNumber}/religion`,
-          data: { religionCode, reasonForChange },
-        }
-      : {
-          path: '/v1/person-protected-characteristics/religion',
-          query: { prisonerNumber },
-          data: { religionCode, reasonForChange },
-        }
+    const request = {
+      path: `/v2/person/${prisonerNumber}/religion`,
+      data: { religionCode, reasonForChange },
+    }
 
     return handleNomisLockedError(() => this.put(request, this.token))
   }
@@ -79,48 +67,32 @@ export default class PersonIntegrationApiRestClient extends RestClient implement
   }
 
   getReferenceDataCodes(domain: CorePersonRecordReferenceDataDomain): Promise<CorePersonRecordReferenceDataCodeDto[]> {
-    const request = config.featureToggles.personEndpointsEnabled
-      ? { path: `/v2/reference-data/domain/${domain}/codes` }
-      : { path: `/v1/core-person-record/reference-data/domain/${domain}/codes` }
+    const request = { path: `/v2/reference-data/domain/${domain}/codes` }
 
     return this.get(request, this.token)
   }
 
   getMilitaryRecords(prisonerNumber: string): Promise<MilitaryRecord[]> {
-    const request = config.featureToggles.personEndpointsEnabled
-      ? { path: `/v2/person/${prisonerNumber}/military-records` }
-      : { path: `/v1/core-person-record/military-records`, query: { prisonerNumber } }
+    const request = { path: `/v2/person/${prisonerNumber}/military-records` }
 
     return this.get(request, this.token)
   }
 
   updateMilitaryRecord(prisonerNumber: string, militarySeq: number, militaryRecord: MilitaryRecord): Promise<void> {
-    const request = config.featureToggles.personEndpointsEnabled
-      ? {
-          path: `/v2/person/${prisonerNumber}/military-records`,
-          query: { militarySeq },
-          data: militaryRecord,
-        }
-      : {
-          path: '/v1/core-person-record/military-records',
-          query: { prisonerNumber, militarySeq },
-          data: militaryRecord,
-        }
+    const request = {
+      path: `/v2/person/${prisonerNumber}/military-records`,
+      query: { militarySeq },
+      data: militaryRecord,
+    }
 
     return handleNomisLockedError(() => this.put(request, this.token))
   }
 
   createMilitaryRecord(prisonerNumber: string, militaryRecord: MilitaryRecord): Promise<void> {
-    const request = config.featureToggles.personEndpointsEnabled
-      ? {
-          path: `/v2/person/${prisonerNumber}/military-records`,
-          data: militaryRecord,
-        }
-      : {
-          path: '/v1/core-person-record/military-records',
-          query: { prisonerNumber },
-          data: militaryRecord,
-        }
+    const request = {
+      path: `/v2/person/${prisonerNumber}/military-records`,
+      data: militaryRecord,
+    }
 
     return handleNomisLockedError(() => this.post(request, this.token))
   }
@@ -129,27 +101,17 @@ export default class PersonIntegrationApiRestClient extends RestClient implement
     prisonerNumber: string,
     sequenceId: string,
   ): Promise<PersonIntegrationDistinguishingMark> {
-    const request = config.featureToggles.personEndpointsEnabled
-      ? {
-          path: `/v2/person/${prisonerNumber}/distinguishing-mark/${prisonerNumber}-${sequenceId}`,
-        }
-      : {
-          path: `/v1/distinguishing-mark/${prisonerNumber}-${sequenceId}`,
-          query: { sourceSystem: 'NOMIS' },
-        }
+    const request = {
+      path: `/v2/person/${prisonerNumber}/distinguishing-mark/${prisonerNumber}-${sequenceId}`,
+    }
 
     return this.get(request, this.token)
   }
 
   async getDistinguishingMarks(prisonerNumber: string): Promise<PersonIntegrationDistinguishingMark[]> {
-    const request = config.featureToggles.personEndpointsEnabled
-      ? {
-          path: `/v2/person/${prisonerNumber}/distinguishing-marks`,
-        }
-      : {
-          path: `/v1/distinguishing-marks`,
-          query: { prisonerNumber, sourceSystem: 'NOMIS' },
-        }
+    const request = {
+      path: `/v2/person/${prisonerNumber}/distinguishing-marks`,
+    }
 
     return this.get(request, this.token)
   }
@@ -159,16 +121,10 @@ export default class PersonIntegrationApiRestClient extends RestClient implement
     sequenceId: string,
     distinguishingMarkRequest: DistinguishingMarkRequest,
   ): Promise<PersonIntegrationDistinguishingMark> {
-    const request = config.featureToggles.personEndpointsEnabled
-      ? {
-          path: `/v2/person/${prisonerNumber}/distinguishing-mark/${prisonerNumber}-${sequenceId}`,
-          data: distinguishingMarkRequest,
-        }
-      : {
-          path: `/v1/distinguishing-mark/${prisonerNumber}-${sequenceId}`,
-          query: { sourceSystem: 'NOMIS' },
-          data: distinguishingMarkRequest,
-        }
+    const request = {
+      path: `/v2/person/${prisonerNumber}/distinguishing-mark/${prisonerNumber}-${sequenceId}`,
+      data: distinguishingMarkRequest,
+    }
 
     return handleNomisLockedError(() => this.put(request, this.token))
   }
@@ -178,34 +134,21 @@ export default class PersonIntegrationApiRestClient extends RestClient implement
     distinguishingMarkRequest: DistinguishingMarkRequest,
     image?: MulterFile,
   ): Promise<PersonIntegrationDistinguishingMark> {
-    const request = config.featureToggles.personEndpointsEnabled
-      ? {
-          path: `/v2/person/${prisonerNumber}/distinguishing-mark`,
-          data: distinguishingMarkRequest,
-          files: image ? { file: image } : null,
-        }
-      : {
-          path: '/v1/distinguishing-mark',
-          query: { prisonerNumber, sourceSystem: 'NOMIS' },
-          data: distinguishingMarkRequest,
-          files: image ? { file: image } : null,
-        }
+    const request = {
+      path: `/v2/person/${prisonerNumber}/distinguishing-mark`,
+      data: distinguishingMarkRequest,
+      files: image ? { file: image } : null,
+    }
 
     return handleNomisLockedError(() => this.postMultipart<PersonIntegrationDistinguishingMark>(request))
   }
 
   updateDistinguishingMarkImage(photoId: string, image: MulterFile): Promise<PersonIntegrationDistinguishingMark> {
     const placeHolderPrisonNumber = 'AB123CD' // Use real when possible
-    const request = config.featureToggles.personEndpointsEnabled
-      ? {
-          path: `/v2/person/${placeHolderPrisonNumber}/distinguishing-mark/image/${photoId}`,
-          files: { file: image },
-        }
-      : {
-          path: `/v1/distinguishing-mark/image/${photoId}`,
-          query: { sourceSystem: 'NOMIS' },
-          files: { file: image },
-        }
+    const request = {
+      path: `/v2/person/${placeHolderPrisonNumber}/distinguishing-mark/image/${photoId}`,
+      files: { file: image },
+    }
 
     return handleNomisLockedError(() => this.putMultipart<PersonIntegrationDistinguishingMark>(request))
   }
@@ -215,36 +158,25 @@ export default class PersonIntegrationApiRestClient extends RestClient implement
     sequenceId: string,
     image: MulterFile,
   ): Promise<PersonIntegrationDistinguishingMark> {
-    const request = config.featureToggles.personEndpointsEnabled
-      ? {
-          path: `/v2/person/${prisonerNumber}/distinguishing-mark/${prisonerNumber}-${sequenceId}/image`,
-          files: { file: image },
-        }
-      : {
-          path: `/v1/distinguishing-mark/${prisonerNumber}-${sequenceId}/image`,
-          query: { sourceSystem: 'NOMIS' },
-          files: { file: image },
-        }
+    const request = {
+      path: `/v2/person/${prisonerNumber}/distinguishing-mark/${prisonerNumber}-${sequenceId}/image`,
+      files: { file: image },
+    }
 
     return handleNomisLockedError(() => this.postMultipart<PersonIntegrationDistinguishingMark>(request))
   }
 
   async getDistinguishingMarkImage(imageId: string): Promise<Readable> {
     const placeHolderPrisonNumber = 'AB123CD' // Use real when possible
-    const request = config.featureToggles.personEndpointsEnabled
-      ? {
-          path: `/v2/person/${placeHolderPrisonNumber}/distinguishing-mark/image/${imageId}`,
-        }
-      : {
-          path: `/v1/distinguishing-mark/image/${imageId}?sourceSystem=NOMIS`,
-        }
+    const request = {
+      path: `/v2/person/${placeHolderPrisonNumber}/distinguishing-mark/image/${imageId}`,
+    }
+
     return this.stream(request, this.token)
   }
 
   getPhysicalAttributes(prisonerNumber: string): Promise<CorePersonPhysicalAttributesDto> {
-    const request = config.featureToggles.personEndpointsEnabled
-      ? { path: `/v2/person/${prisonerNumber}/physical-attributes` }
-      : { path: `/v1/core-person-record/physical-attributes`, query: { prisonerNumber } }
+    const request = { path: `/v2/person/${prisonerNumber}/physical-attributes` }
     return this.get(request, this.token)
   }
 
@@ -252,102 +184,64 @@ export default class PersonIntegrationApiRestClient extends RestClient implement
     prisonerNumber: string,
     physicalAttributes: CorePersonPhysicalAttributesRequest,
   ): Promise<void> {
-    const request = config.featureToggles.personEndpointsEnabled
-      ? {
-          path: `/v2/person/${prisonerNumber}/physical-attributes`,
-          data: physicalAttributes,
-        }
-      : {
-          path: '/v1/core-person-record/physical-attributes',
-          query: { prisonerNumber },
-          data: physicalAttributes,
-        }
+    const request = {
+      path: `/v2/person/${prisonerNumber}/physical-attributes`,
+      data: physicalAttributes,
+    }
 
     return handleNomisLockedError(() => this.put(request, this.token))
   }
 
   getPseudonyms(prisonerNumber: string): Promise<PseudonymResponseDto[]> {
-    const request = config.featureToggles.personEndpointsEnabled
-      ? { path: `/v2/person/${prisonerNumber}/pseudonyms` }
-      : { path: `/v1/pseudonyms`, query: { prisonerNumber, sourceSystem: 'NOMIS' } }
+    const request = { path: `/v2/person/${prisonerNumber}/pseudonyms` }
 
     return this.get(request, this.token)
   }
 
   updatePseudonym(pseudonymId: number, pseudonym: PseudonymRequestDto): Promise<PseudonymResponseDto> {
     const placeHolderPrisonNumber = 'AB123CD' // Use real when possible
-    const request = config.featureToggles.personEndpointsEnabled
-      ? {
-          path: `/v2/person/${placeHolderPrisonNumber}/pseudonym/${pseudonymId}`,
-          data: pseudonym,
-        }
-      : {
-          path: `/v1/pseudonym/${pseudonymId}`,
-          query: { sourceSystem: 'NOMIS' },
-          data: pseudonym,
-        }
+    const request = {
+      path: `/v2/person/${placeHolderPrisonNumber}/pseudonym/${pseudonymId}`,
+      data: pseudonym,
+    }
 
     return handleNomisLockedError(() => this.put(request, this.token))
   }
 
   createPseudonym(prisonerNumber: string, pseudonym: PseudonymRequestDto): Promise<PseudonymResponseDto> {
-    const request = config.featureToggles.personEndpointsEnabled
-      ? {
-          path: `/v2/person/${prisonerNumber}/pseudonym`,
-          data: pseudonym,
-        }
-      : {
-          path: `/v1/pseudonym`,
-          query: { prisonerNumber, sourceSystem: 'NOMIS' },
-          data: pseudonym,
-        }
+    const request = {
+      path: `/v2/person/${prisonerNumber}/pseudonym`,
+      data: pseudonym,
+    }
 
     return handleNomisLockedError(() => this.post(request, this.token))
   }
 
   updateIdentityNumber(offenderId: number, seqId: number, requestDto: UpdateIdentifierRequestDto): Promise<void> {
     const placeHolderPrisonNumber = 'AB123CD' // Use real when possible
-    const request = config.featureToggles.personEndpointsEnabled
-      ? {
-          path: `/v2/person/${placeHolderPrisonNumber}/identifiers`,
-          query: { offenderId, seqId },
-          data: requestDto,
-        }
-      : {
-          path: `/v1/core-person-record/identifiers`,
-          query: { offenderId, seqId, sourceSystem: 'NOMIS' },
-          data: requestDto,
-        }
+    const request = {
+      path: `/v2/person/${placeHolderPrisonNumber}/identifiers`,
+      query: { offenderId, seqId },
+      data: requestDto,
+    }
 
     return handleNomisLockedError(() => this.put(request, this.token))
   }
 
   addIdentityNumbers(prisonerNumber: string, requestDto: AddIdentifierRequestDto[]): Promise<void> {
-    const request = config.featureToggles.personEndpointsEnabled
-      ? {
-          path: `/v2/person/${prisonerNumber}/identifiers`,
-          data: requestDto,
-        }
-      : {
-          path: `/v1/core-person-record/identifiers`,
-          query: { prisonerNumber, sourceSystem: 'NOMIS' },
-          data: requestDto,
-        }
+    const request = {
+      path: `/v2/person/${prisonerNumber}/identifiers`,
+      data: requestDto,
+    }
 
     return handleNomisLockedError(() => this.post(request, this.token))
   }
 
   private updateCorePersonRecord(prisonerNumber: string, fieldName: string, value: string): Promise<void> {
-    const request = config.featureToggles.personEndpointsEnabled
-      ? {
-          path: `/v2/person/${prisonerNumber}`,
-          data: { fieldName, value },
-        }
-      : {
-          path: '/v1/core-person-record',
-          query: { prisonerNumber },
-          data: { fieldName, value },
-        }
+    const request = {
+      path: `/v2/person/${prisonerNumber}`,
+      data: { fieldName, value },
+    }
 
     return handleNomisLockedError(() => this.patch(request, this.token))
   }
@@ -357,77 +251,51 @@ export default class PersonIntegrationApiRestClient extends RestClient implement
     image: { buffer: Buffer<ArrayBufferLike>; originalname: string },
     imageSource: ImageSource,
   ): Promise<void> {
-    const request = config.featureToggles.personEndpointsEnabled
-      ? {
-          path: `/v2/person/${prisonerNumber}/profile-image`,
-          data: { imageSource },
-          files: { imageFile: image },
-        }
-      : {
-          path: `/v1/core-person-record/profile-image`,
-          data: { imageSource },
-          query: { prisonerNumber },
-          files: { imageFile: image },
-        }
+    const request = {
+      path: `/v2/person/${prisonerNumber}/profile-image`,
+      data: { imageSource },
+      files: { imageFile: image },
+    }
 
     return handleNomisLockedError(() => this.putMultipart<void>(request))
   }
 
   getAddresses(prisonerNumber: string): Promise<AddressResponseDto[]> {
-    const request = config.featureToggles.personEndpointsEnabled
-      ? { path: `/v2/person/${prisonerNumber}/addresses` }
-      : { path: `/v1/person/${prisonerNumber}/addresses` }
+    const request = { path: `/v2/person/${prisonerNumber}/addresses` }
 
     return this.get(request, this.token)
   }
 
   createAddress(prisonerNumber: string, address: AddressRequestDto): Promise<AddressResponseDto> {
-    const request = config.featureToggles.personEndpointsEnabled
-      ? {
-          path: `/v2/person/${prisonerNumber}/addresses`,
-          data: address,
-        }
-      : {
-          path: `/v1/person/${prisonerNumber}/addresses`,
-          data: address,
-        }
+    const request = {
+      path: `/v2/person/${prisonerNumber}/addresses`,
+      data: address,
+    }
 
     return handleNomisLockedError(() => this.post(request, this.token))
   }
 
   // Global phones/addresses (contacts)
   getContacts(prisonerNumber: string): Promise<ContactsResponseDto[]> {
-    const request = config.featureToggles.personEndpointsEnabled
-      ? { path: `/v2/person/${prisonerNumber}/contacts` }
-      : { path: `/v1/person/${prisonerNumber}/contacts` }
+    const request = { path: `/v2/person/${prisonerNumber}/contacts` }
 
     return this.get(request, this.token)
   }
 
   createContact(prisonerNumber: string, request: ContactsRequestDto): Promise<ContactsResponseDto> {
-    const requestPayload = config.featureToggles.personEndpointsEnabled
-      ? {
-          path: `/v2/person/${prisonerNumber}/contacts`,
-          data: request,
-        }
-      : {
-          path: `/v1/person/${prisonerNumber}/contacts`,
-          data: request,
-        }
+    const requestPayload = {
+      path: `/v2/person/${prisonerNumber}/contacts`,
+      data: request,
+    }
 
     return handleNomisLockedError(() => this.post(requestPayload, this.token))
   }
 
   updateContact(prisonerNumber: string, contactId: string, request: ContactsRequestDto): Promise<ContactsResponseDto> {
-    const requestPayload = config.featureToggles.personEndpointsEnabled
-      ? {
-          path: `/v2/person/${prisonerNumber}/contacts/${contactId}`,
-          data: request,
-        }
-      : {
-          path: `/v1/person/${prisonerNumber}/contacts/${contactId}`,
-          data: request,
-        }
+    const requestPayload = {
+      path: `/v2/person/${prisonerNumber}/contacts/${contactId}`,
+      data: request,
+    }
 
     return handleNomisLockedError(() => this.put(requestPayload, this.token))
   }

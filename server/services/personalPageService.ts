@@ -7,7 +7,6 @@ import {
 import config from '../config'
 import { PrisonApiClient } from '../data/interfaces/prisonApi/prisonApiClient'
 import PersonalPage, {
-  AddressForDisplay,
   GlobalEmail,
   GlobalNumbersAndEmails,
   IdentityNumbers,
@@ -44,7 +43,6 @@ import {
   CorePersonPhysicalAttributesDto,
   CorePersonPhysicalAttributesRequest,
   CorePersonRecordReferenceDataDomain,
-  MilitaryRecord,
   PersonIntegrationApiClient,
   PersonIntegrationDistinguishingMark,
 } from '../data/interfaces/personIntegrationApi/personIntegrationApiClient'
@@ -76,7 +74,6 @@ import { OffenderIdentifierType } from '../data/interfaces/prisonApi/OffenderIde
 import AddressService from './addressService'
 
 interface PersonalPageGetOptions {
-  personEndpointsEnabled: boolean
   prisonerPropertyServiceEnabled: boolean
   apiErrorCallback: (error: Error) => void
 }
@@ -252,7 +249,6 @@ export default class PersonalPageService {
     options: Partial<PersonalPageGetOptions> = {},
   ): Promise<PersonalPage> {
     const defaultOptions: PersonalPageGetOptions = {
-      personEndpointsEnabled: false,
       prisonerPropertyServiceEnabled: false,
       apiErrorCallback: () => null,
     }
@@ -293,36 +289,20 @@ export default class PersonalPageService {
       ),
     ])
 
-    let addresses: Result<AddressForDisplay[], Error>
-    let distinguishingMarks: Result<PersonIntegrationDistinguishingMark[], Error>
-    let militaryRecords: Result<MilitaryRecord[], Error>
-    let globalNumbersAndEmails: Result<GlobalNumbersAndEmails, Error>
-    let physicalAttributes: Result<CorePersonPhysicalAttributes, Error>
-    if (getOptions.personEndpointsEnabled) {
-      const profileSummary = await Result.wrap(
-        personIntegrationApiClient.getPrisonerProfileSummary(prisonerData.prisonerNumber),
-        getOptions.apiErrorCallback,
-      )
-      ;[addresses, globalNumbersAndEmails, distinguishingMarks, militaryRecords, physicalAttributes] =
-        await Promise.all([
-          Result.wrap(this.addressService.getAddressesForDisplay(token, prisonerNumber), getOptions.apiErrorCallback),
-          profileSummary.mapAsync(summary =>
-            this.globalPhoneNumberAndEmailAddressesService.transformContacts(token, summary.contacts),
-          ),
-          profileSummary.map(summary => summary.distinguishingMarks),
-          profileSummary.map(summary => summary.militaryRecords),
-          profileSummary.map(summary => this.transformPhysicalAttributes(summary.physicalAttributes)),
-        ])
-    } else {
-      ;[addresses, distinguishingMarks, militaryRecords, physicalAttributes, globalNumbersAndEmails] =
-        await Promise.all([
-          Result.wrap(this.addressService.getAddressesForDisplay(token, prisonerNumber), getOptions.apiErrorCallback),
-          Result.wrap(this.getDistinguishingMarks(token, prisonerNumber), getOptions.apiErrorCallback),
-          Result.wrap(this.getMilitaryRecords(token, prisonerNumber), getOptions.apiErrorCallback),
-          Result.wrap(this.getPhysicalAttributes(token, prisonerNumber), getOptions.apiErrorCallback),
-          Result.wrap(this.getGlobalPhonesAndEmails(token, prisonerNumber), getOptions.apiErrorCallback),
-        ])
-    }
+    const profileSummary = await Result.wrap(
+      personIntegrationApiClient.getPrisonerProfileSummary(prisonerData.prisonerNumber),
+      getOptions.apiErrorCallback,
+    )
+    const [addresses, globalNumbersAndEmails, distinguishingMarks, militaryRecords, physicalAttributes] =
+      await Promise.all([
+        Result.wrap(this.addressService.getAddressesForDisplay(token, prisonerNumber), getOptions.apiErrorCallback),
+        profileSummary.mapAsync(summary =>
+          this.globalPhoneNumberAndEmailAddressesService.transformContacts(token, summary.contacts),
+        ),
+        profileSummary.map(summary => summary.distinguishingMarks),
+        profileSummary.map(summary => summary.militaryRecords),
+        profileSummary.map(summary => this.transformPhysicalAttributes(summary.physicalAttributes)),
+      ])
 
     const addressResponseResult: Result<SummarisedAddresses, Error> = addresses.map(addressesForDisplay => {
       return {

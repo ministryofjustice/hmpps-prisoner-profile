@@ -123,11 +123,13 @@ describe('PersonalPageService', () => {
     personApiClient = personApiClientMock()
     personIntegrationApiClient = personIntegrationApiClientMock()
     personIntegrationApiClient.getPseudonyms.mockResolvedValue([])
+    personIntegrationApiClient.getPrisonerProfileSummary.mockResolvedValue(PrisonerProfileSummaryMock)
 
     healthAndMedicationApiClient = {
       getReferenceDataCodes: jest.fn(),
       getHealthAndMedication: jest.fn(async () => {
         const responseWithOtherComments = structuredClone(healthAndMedicationMock)
+        personIntegrationApiClient.getPrisonerProfileSummary.mockResolvedValue(PrisonerProfileSummaryMock)
         responseWithOtherComments.dietAndAllergy.foodAllergies.value = [
           { value: foodAllergyCodesMock[0] },
           { value: foodAllergyCodesMock[1], comment: 'Other food allergy' },
@@ -236,81 +238,71 @@ describe('PersonalPageService', () => {
 
     describe('Aliases', () => {
       describe('Aliases from Person Integration API', () => {
-        const getResponseWithPseudonyms = async (
-          pseudonyms: PseudonymResponseDto[],
-          personEndpointsEnabled: boolean,
-        ) => {
+        const getResponseWithPseudonyms = async (pseudonyms: PseudonymResponseDto[]) => {
           personIntegrationApiClient.getPseudonyms.mockResolvedValue(pseudonyms)
           personIntegrationApiClient.getPrisonerProfileSummary.mockResolvedValue(
             createPrisonerProfileSummary({ pseudonyms }),
           )
           const service = constructService()
           return service.get('token', PrisonerMockDataA, permissions, {
-            personEndpointsEnabled,
             apiErrorCallback: null,
           })
         }
-        describe.each([false, true])('personEndpointsEnabled=%s', personEndpointsEnabled => {
-          it('Handles no pseudonyms', async () => {
-            const response = await getResponseWithPseudonyms([], personEndpointsEnabled)
-            expect(response.personalDetails.aliases).toEqual([])
+        it('Handles no pseudonyms', async () => {
+          const response = await getResponseWithPseudonyms([])
+          expect(response.personalDetails.aliases).toEqual([])
+        })
+
+        it('Handles only working name pseudonym', async () => {
+          const response = await getResponseWithPseudonyms([
+            { firstName: 'Ignore Working Name', isWorkingName: true } as PseudonymResponseDto,
+          ])
+          expect(response.personalDetails.aliases).toEqual([])
+        })
+
+        it('Maps multiple pseudonyms', async () => {
+          const male = { description: 'Male' } as ReferenceDataValue
+          const female = { description: 'Female' } as ReferenceDataValue
+
+          const response = await getResponseWithPseudonyms([
+            { firstName: 'Ignore Working Name', isWorkingName: true } as PseudonymResponseDto,
+            {
+              dateOfBirth: '2022-01-01',
+              firstName: 'First name',
+              lastName: 'Last name',
+              sex: male,
+            } as PseudonymResponseDto,
+            {
+              dateOfBirth: '2023-01-01',
+              firstName: 'First',
+              middleName1: 'Middleone',
+              lastName: 'Last',
+              sex: female,
+            } as PseudonymResponseDto,
+            {
+              dateOfBirth: '2023-01-01',
+              firstName: 'First',
+              middleName1: 'Middleone',
+              middleName2: 'Middletwo',
+              lastName: 'Last',
+              sex: female,
+            } as PseudonymResponseDto,
+          ])
+
+          expect(response.personalDetails.aliases[0]).toEqual({
+            alias: 'First Name Last Name',
+            dateOfBirth: '01/01/2022',
+            sex: 'Male',
           })
-
-          it('Handles only working name pseudonym', async () => {
-            const response = await getResponseWithPseudonyms(
-              [{ firstName: 'Ignore Working Name', isWorkingName: true } as PseudonymResponseDto],
-              personEndpointsEnabled,
-            )
-            expect(response.personalDetails.aliases).toEqual([])
+          expect(response.personalDetails.aliases[1]).toEqual({
+            alias: 'First Middleone Last',
+            dateOfBirth: '01/01/2023',
+            sex: 'Female',
           })
-
-          it('Maps multiple pseudonyms', async () => {
-            const male = { description: 'Male' } as ReferenceDataValue
-            const female = { description: 'Female' } as ReferenceDataValue
-
-            const response = await getResponseWithPseudonyms(
-              [
-                { firstName: 'Ignore Working Name', isWorkingName: true } as PseudonymResponseDto,
-                {
-                  dateOfBirth: '2022-01-01',
-                  firstName: 'First name',
-                  lastName: 'Last name',
-                  sex: male,
-                } as PseudonymResponseDto,
-                {
-                  dateOfBirth: '2023-01-01',
-                  firstName: 'First',
-                  middleName1: 'Middleone',
-                  lastName: 'Last',
-                  sex: female,
-                } as PseudonymResponseDto,
-                {
-                  dateOfBirth: '2023-01-01',
-                  firstName: 'First',
-                  middleName1: 'Middleone',
-                  middleName2: 'Middletwo',
-                  lastName: 'Last',
-                  sex: female,
-                } as PseudonymResponseDto,
-              ],
-              personEndpointsEnabled,
-            )
-
-            expect(response.personalDetails.aliases[0]).toEqual({
-              alias: 'First Name Last Name',
-              dateOfBirth: '01/01/2022',
-              sex: 'Male',
-            })
-            expect(response.personalDetails.aliases[1]).toEqual({
-              alias: 'First Middleone Last',
-              dateOfBirth: '01/01/2023',
-              sex: 'Female',
-            })
-            expect(response.personalDetails.aliases[2]).toEqual({
-              alias: 'First Middleone Middletwo Last',
-              dateOfBirth: '01/01/2023',
-              sex: 'Female',
-            })
+          expect(response.personalDetails.aliases[2]).toEqual({
+            alias: 'First Middleone Middletwo Last',
+            dateOfBirth: '01/01/2023',
+            sex: 'Female',
           })
         })
       })
@@ -671,9 +663,7 @@ describe('PersonalPageService', () => {
       addressService.getAddressesForDisplay = jest.fn().mockResolvedValue([mockAddressResponseDto])
       personIntegrationApiClient.getPrisonerProfileSummary.mockResolvedValue(PrisonerProfileSummaryMock)
 
-      await constructService().get('token', PrisonerMockDataA, permissions, {
-        personEndpointsEnabled: true,
-      })
+      await constructService().get('token', PrisonerMockDataA, permissions)
 
       expect(addressService.getAddressesForDisplay).toHaveBeenCalledWith('token', PrisonerMockDataA.prisonerNumber)
       expect(addressService.transformAddresses).not.toHaveBeenCalled()
@@ -1096,15 +1086,11 @@ describe('PersonalPageService', () => {
 
   describe('Phone numbers and email addresses', () => {
     describe('Get', () => {
-      describe.each([false, true])('personEndpointsEnabled=%s', personEndpointsEnabled => {
-        it('Gets the phones and emails from the service', async () => {
-          const service = constructService()
-          personIntegrationApiClient.getPrisonerProfileSummary.mockResolvedValue(PrisonerProfileSummaryMock)
-          const result = await service.get('token', PrisonerMockDataA, permissions, {
-            personEndpointsEnabled,
-          })
-          expect(result.globalNumbersAndEmails.getOrNull()).toEqual(globalPhonesAndEmailsMock)
-        })
+      it('Gets the phones and emails from the service', async () => {
+        const service = constructService()
+        personIntegrationApiClient.getPrisonerProfileSummary.mockResolvedValue(PrisonerProfileSummaryMock)
+        const result = await service.get('token', PrisonerMockDataA, permissions)
+        expect(result.globalNumbersAndEmails.getOrNull()).toEqual(globalPhonesAndEmailsMock)
       })
     })
 
