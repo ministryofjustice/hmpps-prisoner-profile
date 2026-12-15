@@ -1,7 +1,8 @@
-import Prisoner from '../../server/data/interfaces/prisonerSearchApi/Prisoner'
-import { Role } from '../../server/data/enums/role'
-import NotFoundPage from '../pages/notFoundPage'
 import Page from '../pages/page'
+import NotFoundPage from '../pages/notFoundPage'
+import { Role } from '../../server/data/enums/role'
+import Prisoner from '../../server/data/interfaces/prisonerSearchApi/Prisoner'
+import { mockCaseLoad } from '../../server/data/localMockData/caseLoad'
 
 export function permissionsTests<TPage extends Page>({
   prisonerNumber,
@@ -43,17 +44,7 @@ export function permissionsTests<TPage extends Page>({
 
       beforeEach(() => {
         cy.setupUserAuth({ roles: [Role.PrisonUser, ...options.additionalRoles] })
-        cy.setupComponentsData({
-          caseLoads: [
-            {
-              caseloadFunction: '',
-              caseLoadId: 'ZZZ',
-              currentlyActive: true,
-              description: '',
-              type: '',
-            },
-          ],
-        })
+        cy.setupComponentsData({ caseLoads: [mockCaseLoad('ZZZ')] })
         cy.task('stubPrisonerData', { prisonerNumber, overrides })
       })
 
@@ -67,17 +58,7 @@ export function permissionsTests<TPage extends Page>({
       const overrides: Partial<Prisoner> = { prisonId: 'ABC' }
       beforeEach(() => {
         cy.setupUserAuth({ roles: [Role.PrisonUser, Role.GlobalSearch, ...options.additionalRoles] })
-        cy.setupComponentsData({
-          caseLoads: [
-            {
-              caseloadFunction: '',
-              caseLoadId: 'ZZZ',
-              currentlyActive: true,
-              description: '',
-              type: '',
-            },
-          ],
-        })
+        cy.setupComponentsData({ caseLoads: [mockCaseLoad('ZZZ')] })
         cy.task('stubPrisonerData', { prisonerNumber, overrides })
       })
 

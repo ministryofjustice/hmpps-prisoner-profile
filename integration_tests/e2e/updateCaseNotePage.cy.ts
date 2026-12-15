@@ -1,8 +1,9 @@
 import Page from '../pages/page'
 import CaseNotesPage from '../pages/caseNotesPage'
 import NotFoundPage from '../pages/notFoundPage'
-import { Role } from '../../server/data/enums/role'
 import UpdateCaseNotePage from '../pages/updateCaseNotePage'
+import { Role } from '../../server/data/enums/role'
+import { mockCaseLoad } from '../../server/data/localMockData/caseLoad'
 
 const visitCaseNotesPage = (): CaseNotesPage => {
   cy.signIn({ redirectPath: '/prisoner/G6123VU/case-notes' })
@@ -103,17 +104,7 @@ context('Update Case Note Page', () => {
     beforeEach(() => {
       cy.task('reset')
       cy.setupUserAuth({ roles: [Role.PrisonUser, Role.GlobalSearch] })
-      cy.setupComponentsData({
-        caseLoads: [
-          {
-            caseloadFunction: '',
-            caseLoadId: 'ZZZ',
-            currentlyActive: true,
-            description: '',
-            type: '',
-          },
-        ],
-      })
+      cy.setupComponentsData({ caseLoads: [mockCaseLoad('ZZZ')] })
       cy.task('stubGetCaseNoteTypes')
     })
 

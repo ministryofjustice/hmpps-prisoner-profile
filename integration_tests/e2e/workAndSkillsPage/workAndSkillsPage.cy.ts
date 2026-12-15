@@ -3,6 +3,7 @@ import WorkAndSkillsPage from '../../pages/workAndSkillsPage'
 import Page from '../../pages/page'
 import { permissionsTests } from '../permissionsTests'
 import NotFoundPage from '../../pages/notFoundPage'
+import { mockCaseLoad } from '../../../server/data/localMockData/caseLoad'
 
 const visitWorkAndSkillsPage = ({ failOnStatusCode = true } = {}) => {
   cy.signIn({ failOnStatusCode, redirectPath: '/prisoner/G6123VU/work-and-skills' })
@@ -25,17 +26,7 @@ context('Work and skills page', () => {
       const prisonerNumber = 'G6123VU'
       cy.task('reset')
       cy.setupUserAuth({ roles: ['ROLE_PRISON', 'ROLE_GLOBAL_SEARCH'] })
-      cy.setupComponentsData({
-        caseLoads: [
-          {
-            caseloadFunction: '',
-            caseLoadId: 'ZZZ',
-            currentlyActive: true,
-            description: '',
-            type: '',
-          },
-        ],
-      })
+      cy.setupComponentsData({ caseLoads: [mockCaseLoad('ZZZ')] })
       cy.setupBannerStubs({ prisonerNumber })
       cy.setupWorkAndSkillsPageStubs({ prisonerNumber })
     })

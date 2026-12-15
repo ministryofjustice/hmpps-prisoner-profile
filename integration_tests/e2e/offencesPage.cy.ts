@@ -3,6 +3,7 @@ import Page from '../pages/page'
 import OffencesPage from '../pages/offencesPage'
 import NotFoundPage from '../pages/notFoundPage'
 import { permissionsTests } from './permissionsTests'
+import { mockCaseLoad } from '../../server/data/localMockData/caseLoad'
 
 const prisonerNumber = 'G6123VU'
 
@@ -253,11 +254,9 @@ context('Offences Page Sentenced', () => {
     function visitWhenOffencesMoved() {
       cy.task('stubPrisonerData', { prisonerNumber, overrides: { prisonId: 'HLI' } })
       cy.task('stubComponentsData', {
-        caseLoads: [{ caseLoadId: 'HLI', currentlyActive: true, description: '', type: '', caseloadFunction: '' }],
+        caseLoads: [mockCaseLoad('HLI')],
       })
-      cy.task('stubUserCaseLoads', [
-        { caseLoadId: 'HLI', currentlyActive: true, description: '', type: '', caseloadFunction: '' },
-      ])
+      cy.task('stubUserCaseLoads', [mockCaseLoad('HLI')])
       visitOffencesPage()
     }
 

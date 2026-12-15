@@ -2,6 +2,7 @@ import { subDays } from 'date-fns'
 import Page from '../pages/page'
 import OverviewPage from '../pages/overviewPage'
 import { Role } from '../../server/data/enums/role'
+import { mockCaseLoad } from '../../server/data/localMockData/caseLoad'
 
 const visitOverviewPage = (): OverviewPage => {
   cy.signIn({ redirectPath: '/prisoner/G6123VU' })
@@ -17,15 +18,7 @@ context('Profile banner', () => {
         cy.setupOverviewPageStubs({
           prisonerNumber: 'G6123VU',
           bookingId: 1102484,
-          caseLoads: [
-            {
-              caseloadFunction: '',
-              caseLoadId: 'ZZZ',
-              currentlyActive: true,
-              description: '',
-              type: '',
-            },
-          ],
+          caseLoads: [mockCaseLoad('ZZZ')],
         })
       })
 
@@ -47,7 +40,7 @@ context('Profile banner', () => {
         cy.setupOverviewPageStubs({
           prisonerNumber: 'G6123VU',
           bookingId: 1102484,
-          caseLoads: [{ caseloadFunction: '', caseLoadId: 'ZZZ', currentlyActive: true, description: '', type: '' }],
+          caseLoads: [mockCaseLoad('ZZZ')],
         })
         cy.task('stubGetLatestArrivalDate', new Date())
       })
@@ -65,15 +58,7 @@ context('Profile banner', () => {
         cy.setupOverviewPageStubs({
           prisonerNumber: 'G6123VU',
           bookingId: 1102484,
-          caseLoads: [
-            {
-              caseloadFunction: '',
-              caseLoadId: 'ZZZ',
-              currentlyActive: true,
-              description: '',
-              type: '',
-            },
-          ],
+          caseLoads: [mockCaseLoad('ZZZ')],
         })
         cy.task('stubGetLatestArrivalDate', subDays(new Date(), 2))
       })

@@ -2,6 +2,7 @@ import 'cypress-file-upload'
 import HistoryForLocationItem from '../../server/data/interfaces/prisonApi/HistoryForLocationItem'
 import InmateDetail from '../../server/data/interfaces/prisonApi/InmateDetail'
 import { ReferenceCodeDomain } from '../../server/data/interfaces/prisonApi/ReferenceCode'
+import { CaseLoadsDummyDataA } from '../../server/data/localMockData/caseLoad'
 import {
   CountryReferenceDataCodesMock,
   MilitaryRecordsMock,
@@ -39,15 +40,7 @@ Cypress.Commands.add(
   ({
     bookingId,
     prisonerNumber,
-    caseLoads = [
-      {
-        caseLoadId: 'MDI',
-        currentlyActive: true,
-        description: '',
-        type: '',
-        caseloadFunction: '',
-      },
-    ],
+    caseLoads = CaseLoadsDummyDataA,
     services = undefined,
     restrictedPatient = false,
     prisonerDataOverrides = {},

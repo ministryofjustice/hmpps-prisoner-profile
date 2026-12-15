@@ -1,6 +1,7 @@
 import { startOfYear } from 'date-fns'
 import { Role } from '../../../server/data/enums/role'
 import { addressesPrimaryAndMailMock } from '../../../server/data/localMockData/addresses'
+import { mockCaseLoad } from '../../../server/data/localMockData/caseLoad'
 import {
   componentsCaseLoadMock,
   componentsServicesMock,
@@ -46,17 +47,7 @@ context('When signed in', () => {
     beforeEach(() => {
       cy.task('reset')
       cy.setupUserAuth({ roles: [Role.PrisonUser, Role.GlobalSearch] })
-      cy.setupComponentsData({
-        caseLoads: [
-          {
-            caseloadFunction: '',
-            caseLoadId: 'ZZZ',
-            currentlyActive: true,
-            description: '',
-            type: '',
-          },
-        ],
-      })
+      cy.setupComponentsData({ caseLoads: [mockCaseLoad('ZZZ')] })
       cy.setupBannerStubs({ prisonerNumber: 'G6123VU' })
       cy.task('stubInmateDetail', { bookingId: 1102484 })
       cy.task('stubPersonApiGetRecord', { prisonerNumber })
