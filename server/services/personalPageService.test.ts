@@ -129,7 +129,6 @@ describe('PersonalPageService', () => {
       getReferenceDataCodes: jest.fn(),
       getHealthAndMedication: jest.fn(async () => {
         const responseWithOtherComments = structuredClone(healthAndMedicationMock)
-        personIntegrationApiClient.getPrisonerProfileSummary.mockResolvedValue(PrisonerProfileSummaryMock)
         responseWithOtherComments.dietAndAllergy.foodAllergies.value = [
           { value: foodAllergyCodesMock[0] },
           { value: foodAllergyCodesMock[1], comment: 'Other food allergy' },
