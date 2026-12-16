@@ -58,7 +58,7 @@ context('Change distinguishing mark description', () => {
       cy.task('stubGetDistinguishingMark', { prisonerNumber, response: tattooMock })
       visitChangeDescriptionTattooPage()
       const page = Page.verifyOnPageWithTitle(ChangeDescription, 'Change the description of the tattoo')
-      page.miniBanner.shouldShowFor(prisonerName, prisonerNumber)
+      page.miniProfileBanner.shouldShowFor(prisonerName, prisonerNumber)
 
       page.h1().should('contain.text', 'Change the description of the tattoo')
       page.descriptionField().should('contain.text', 'Hand sewn mickey mouse stormtrooper')

@@ -42,7 +42,8 @@ context('X-ray body scans', () => {
     page.mixedScansNote.should('not.exist')
     page.bodyScansTable.should('not.exist')
 
-    page.miniBanner.shouldNotExist()
+    page.miniProfileBanner.shouldNotExist()
+    page.mainProfileBanner.shouldNotExist()
   })
 
   it('Displays the body scans history from DPS and NOMIS', () => {
@@ -77,7 +78,8 @@ context('X-ray body scans', () => {
       expect(bodyScansHistory[2].comments).to.equal('Intelligence - negative')
     })
 
-    page.miniBanner.shouldNotExist()
+    page.miniProfileBanner.shouldNotExist()
+    page.mainProfileBanner.shouldNotExist()
   })
 
   it('Shows an error message if body scans history did not load', () => {

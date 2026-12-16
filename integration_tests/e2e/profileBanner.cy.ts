@@ -57,15 +57,37 @@ context('Profile banner', () => {
           })
         })
 
+        it('Displays the profile banner', () => {
+          const overviewPage = visitOverviewPage(expectAccessJustification)
+          overviewPage.mainProfileBanner.shouldShowFor('Saunders, John', prisonerNumber)
+
+          overviewPage.mainProfileBanner.infoLinks.should(infoLinks => {
+            if (isHighProfilePrisoner) {
+              expect(infoLinks).to.have.length(2)
+              expect(infoLinks.map(({ heading, info }) => ({ heading, info }))).to.deep.equal([
+                { heading: 'Category', info: 'A category' },
+                { heading: 'CSRA', info: 'Standard CSRA' },
+              ])
+              expect(infoLinks[0].url).to.match(/\/offendercategory\/1102484$/)
+              expect(infoLinks[1].url).to.equal(null)
+            } else {
+              expect(infoLinks).to.have.length(3)
+              expect(infoLinks.map(({ heading, info }) => ({ heading, info }))).to.deep.equal([
+                { heading: 'Category', info: 'A category' },
+                { heading: 'CSRA', info: 'Standard CSRA' },
+                { heading: 'Incentive level', info: 'Standard incentive level' },
+              ])
+              expect(infoLinks[0].url).to.match(/\/offendercategory\/1102484$/)
+              expect(infoLinks[1].url).to.equal(null)
+              expect(infoLinks[2].url).to.equal(null)
+            }
+          })
+        })
+
         context('Given the user has the GLOBAL_SEARCH role', () => {
-          it('Displays the banner', () => {
+          it('Displays the not-in-caseloads banner', () => {
             visitOverviewPage(expectAccessJustification)
             cy.getDataQa('visible-outside-establishment-banner').should('exist')
-          })
-
-          it('Displays CSRA info without the link', () => {
-            const overviewPage = visitOverviewPage(expectAccessJustification)
-            overviewPage.csraWithoutLink().should('exist')
           })
         })
 
@@ -109,12 +131,31 @@ context('Profile banner', () => {
           setup({ roles: [Role.PrisonUser] })
         })
 
+        it('Displays the profile banner', () => {
+          const overviewPage = visitOverviewPage()
+          overviewPage.mainProfileBanner.shouldShowFor('Saunders, John', prisonerNumber)
+
+          overviewPage.mainProfileBanner.infoLinks.should(infoLinks => {
+            expect(infoLinks).to.have.length(4)
+            expect(infoLinks.map(({ heading, info }) => ({ heading, info }))).to.deep.equal([
+              { heading: 'Location', info: '1-1-035 location' },
+              { heading: 'Category', info: 'A category' },
+              { heading: 'CSRA', info: 'Standard CSRA' },
+              { heading: 'Incentive level', info: 'Standard incentive level' },
+            ])
+            expect(infoLinks[0].url).to.match(/\/prisoner\/G6123VU\/location-details$/)
+            expect(infoLinks[1].url).to.match(/\/offendercategory\/1102484$/)
+            expect(infoLinks[2].url).to.match(/\/prisoner\/G6123VU\/csra-history$/)
+            expect(infoLinks[3].url).to.match(/\/incentive-reviews\/prisoner\/G6123VU$/)
+          })
+        })
+
         context('Given the prisoner arrived over 2 days ago', () => {
           beforeEach(() => {
             cy.task('stubGetLatestArrivalDate', subDays(new Date(), 3))
           })
 
-          it('Hides the banner', () => {
+          it('Hides the not-in-caseloads banner', () => {
             visitOverviewPage()
             cy.getDataQa('hidden-outside-establishment-banner').should('exist')
           })
@@ -135,7 +176,7 @@ context('Profile banner', () => {
             cy.task('stubGetLatestArrivalDate', subDays(new Date(), 2))
           })
 
-          it('Hides the banner', () => {
+          it('Hides the not-in-caseloads banner', () => {
             visitOverviewPage()
             cy.getDataQa('hidden-outside-establishment-banner').should('exist')
           })
@@ -156,7 +197,7 @@ context('Profile banner', () => {
             cy.task('stubGetLatestArrivalDate', new Date())
           })
 
-          it('Hides the banner', () => {
+          it('Hides the not-in-caseloads banner', () => {
             visitOverviewPage()
             cy.getDataQa('hidden-outside-establishment-banner').should('exist')
           })
@@ -185,6 +226,25 @@ context('Profile banner', () => {
           setup({
             roles: [Role.PrisonUser, Role.GlobalSearch, Role.InactiveBookings],
             prisonerDataOverrides: { prisonId: 'OUT' },
+          })
+        })
+
+        it('Displays the profile banner', () => {
+          const overviewPage = visitOverviewPage()
+          overviewPage.mainProfileBanner.shouldShowFor('Saunders, John', prisonerNumber)
+
+          overviewPage.mainProfileBanner.infoLinks.should(infoLinks => {
+            expect(infoLinks).to.have.length(4)
+            expect(infoLinks.map(({ heading, info }) => ({ heading, info }))).to.deep.equal([
+              { heading: 'Location', info: 'Released location' },
+              { heading: 'Category', info: 'A category' },
+              { heading: 'CSRA', info: 'Standard CSRA' },
+              { heading: 'Incentive level', info: 'Standard incentive level' },
+            ])
+            expect(infoLinks[0].url).to.match(/\/prisoner\/G6123VU\/location-details$/)
+            expect(infoLinks[1].url).to.match(/\/offendercategory\/1102484$/)
+            expect(infoLinks[2].url).to.equal(null)
+            expect(infoLinks[3].url).to.match(/\/incentive-reviews\/prisoner\/G6123VU$/)
           })
         })
 
@@ -221,6 +281,25 @@ context('Profile banner', () => {
           })
         })
 
+        it('Displays the profile banner', () => {
+          const overviewPage = visitOverviewPage()
+          overviewPage.mainProfileBanner.shouldShowFor('Saunders, John', prisonerNumber)
+
+          overviewPage.mainProfileBanner.infoLinks.should(infoLinks => {
+            expect(infoLinks).to.have.length(4)
+            expect(infoLinks.map(({ heading, info }) => ({ heading, info }))).to.deep.equal([
+              { heading: 'Location', info: 'Transfer location' },
+              { heading: 'Category', info: 'A category' },
+              { heading: 'CSRA', info: 'Standard CSRA' },
+              { heading: 'Incentive level', info: 'Standard incentive level' },
+            ])
+            expect(infoLinks[0].url).to.match(/\/prisoner\/G6123VU\/location-details$/)
+            expect(infoLinks[1].url).to.match(/\/offendercategory\/1102484$/)
+            expect(infoLinks[2].url).to.match(/\/prisoner\/G6123VU\/csra-history$/)
+            expect(infoLinks[3].url).to.match(/\/incentive-reviews\/prisoner\/G6123VU$/)
+          })
+        })
+
         context('Hide the incorrect banners', () => {
           it('Hide the OUT banner', () => {
             const overviewPage = visitOverviewPage()
@@ -236,11 +315,6 @@ context('Profile banner', () => {
         it('Display the prisoner TRN banner', () => {
           const overviewPage = visitOverviewPage()
           overviewPage.prisonerTRNBanner.should('exist')
-        })
-
-        it('Displays CSRA info with the link', () => {
-          const overviewPage = visitOverviewPage()
-          overviewPage.csraWithLink().should('exist')
         })
 
         if (isHighProfilePrisoner) {

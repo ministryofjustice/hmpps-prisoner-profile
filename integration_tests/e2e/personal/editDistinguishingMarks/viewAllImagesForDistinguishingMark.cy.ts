@@ -33,7 +33,7 @@ context('View all images for a distinguishing mark', () => {
       )
 
       // TODO: unlike all other pages, the mini banner here does not show surname first
-      page.miniBanner.shouldShowFor('John Saunders', prisonerNumber)
+      page.miniProfileBanner.shouldShowFor('John Saunders', prisonerNumber)
     })
 
     it('Displays the distinguishing mark details', () => {

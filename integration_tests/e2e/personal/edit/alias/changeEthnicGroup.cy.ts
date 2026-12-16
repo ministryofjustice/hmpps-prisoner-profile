@@ -60,7 +60,7 @@ context('Change ethnic group', () => {
     })
 
     it('should display the mini banner with prisoner details', () => {
-      page.miniBanner.shouldShowFor('Saunders, John', prisonerNumber)
+      page.miniProfileBanner.shouldShowFor('Saunders, John', prisonerNumber)
     })
 
     ;['white', 'mixed', 'asian', 'black', 'other'].forEach(group => {

@@ -123,7 +123,7 @@ export function editPageTests<TPage extends EditPage>(options: {
 
         it('Can load the edit page', () => {
           page = getPage()
-          page.miniBanner.shouldShowFor(prisonerName, prisonerNumber)
+          page.miniProfileBanner.shouldShowFor(prisonerName, prisonerNumber)
         })
 
         validInputs.forEach((validInput, index) => {

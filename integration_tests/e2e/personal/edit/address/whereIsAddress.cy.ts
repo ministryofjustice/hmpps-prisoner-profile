@@ -37,7 +37,7 @@ context('Where is Address Page', () => {
     })
 
     it('should display the mini banner with prisoner details', () => {
-      page.miniBanner.shouldShowFor('Saunders, John', prisonerNumber)
+      page.miniProfileBanner.shouldShowFor('Saunders, John', prisonerNumber)
     })
 
     it('should redirect to /find-uk-address', () => {

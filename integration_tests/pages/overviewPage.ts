@@ -6,7 +6,7 @@ export default class OverviewPage extends Page {
     super('Overview')
   }
 
-  get banner(): PageElement<HTMLDivElement> {
+  get dpsBanner(): PageElement<HTMLDivElement> {
     return cy.get('.dps-banner')
   }
 
@@ -188,11 +188,6 @@ export default class OverviewPage extends Page {
 
   // On remand
   nextAppearanceDate = (): PageElement => cy.get('[data-qa="overview-next-court-appearance"]')
-
-  // CSRA
-  csraWithoutLink = (): PageElement => cy.get('[data-qa="prisoner-csra-info-without-link"]')
-
-  csraWithLink = (): PageElement => cy.get(':nth-child(3) > [data-qa="prisoner-csra-info-with-link"]')
 
   // Alert Flags
   alertFlags = (): PageElement => cy.get('[data-qa="alert-flags"]')

@@ -1469,7 +1469,7 @@ context('Court cases and release dates', () => {
 
     it('Displays the feedback banner', () => {
       const overviewPage = Page.verifyOnPage(OverviewPage)
-      overviewPage.banner.should('contain.text', 'Banner')
+      overviewPage.dpsBanner.should('contain.text', 'Banner')
     })
   })
 

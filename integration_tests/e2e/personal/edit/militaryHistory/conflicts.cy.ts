@@ -31,7 +31,7 @@ describe('Military Records - Conflicts Page', () => {
   })
 
   it('should display the mini banner with prisoner details', () => {
-    conflictsPage.miniBanner.shouldShowFor('Saunders, John', 'G6123VU')
+    conflictsPage.miniProfileBanner.shouldShowFor('Saunders, John', 'G6123VU')
   })
 
   it('should display the war zone options', () => {

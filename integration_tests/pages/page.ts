@@ -1,4 +1,5 @@
-import miniBanner from './pageElements/miniBanner'
+import MainProfileBanner from './pageElements/mainProfileBanner'
+import MiniProfileBanner from './pageElements/miniProfileBanner'
 
 export type PageElement<Element = HTMLElement> = Cypress.Chainable<JQuery<Element>>
 
@@ -35,5 +36,11 @@ export default abstract class Page {
 
   errorMessage = (): PageElement<HTMLDivElement> => cy.get('.govuk-error-summary')
 
-  miniBanner = miniBanner
+  get miniProfileBanner() {
+    return new MiniProfileBanner()
+  }
+
+  get mainProfileBanner() {
+    return new MainProfileBanner()
+  }
 }

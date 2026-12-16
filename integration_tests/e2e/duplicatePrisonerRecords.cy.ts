@@ -57,7 +57,7 @@ const visitDuplicateProfilesPage = ({ failOnStatusCode = true } = {}) =>
 const visitAndVerifyDuplicateProfilesPage = ({ failOnStatusCode = true } = {}) => {
   visitDuplicateProfilesPage({ failOnStatusCode })
   const page = Page.verifyOnPage(DuplicateProfilesPage, 'John Saunders')
-  page.miniBanner.shouldShowFor('Saunders, John', 'G6123VU')
+  page.miniProfileBanner.shouldShowFor('Saunders, John', 'G6123VU')
   page.h1().should('contain.text', 'Possible duplicate profiles for John Saunders')
   cy.get('[data-qa="back-link"]').should('have.attr', 'href').should('include', `/prisoner/G6123VU`)
   return page

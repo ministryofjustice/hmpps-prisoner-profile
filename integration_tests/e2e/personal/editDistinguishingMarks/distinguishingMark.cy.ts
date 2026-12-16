@@ -46,7 +46,7 @@ context('New distinguishing feature', () => {
     it('User can access the new tattoo page', () => {
       visitNewTattooPage()
       const page = Page.verifyOnPageWithTitle(NewDistinguishingMark, 'Select where the tattoo is')
-      page.miniBanner.shouldShowFor(prisonerName, prisonerNumber)
+      page.miniProfileBanner.shouldShowFor(prisonerName, prisonerNumber)
 
       page.h1.should('contain.text', 'Select where the tattoo is')
       page.explanationText.should(
