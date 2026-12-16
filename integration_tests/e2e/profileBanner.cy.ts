@@ -99,7 +99,10 @@ context('Profile banner', () => {
         context('Given the user has the GLOBAL_SEARCH role', () => {
           it('Displays the not-in-caseloads banner', () => {
             visitOverviewPage(expectAccessJustification)
-            cy.getDataQa('visible-outside-establishment-banner').should('exist')
+            cy.getDataQa('visible-outside-establishment-banner').should(
+              'contain.text',
+              'This prisoner is not in your establishment',
+            )
           })
         })
 
@@ -297,7 +300,7 @@ context('Profile banner', () => {
         context('Hide the incorrect banners', () => {
           it('Hide the TRN banner', () => {
             const overviewPage = visitOverviewPage()
-            overviewPage.prisonerTRNBanner.should('not.exist')
+            overviewPage.mainProfileBanner.prisonerIsBeingTransferredBanner.should('not.exist')
           })
 
           it('Hide the outside your establishment banner', () => {
@@ -308,7 +311,10 @@ context('Profile banner', () => {
 
         it('Display the prisoner is released banner', () => {
           const overviewPage = visitOverviewPage()
-          overviewPage.prisonerOUTBanner.should('exist')
+          overviewPage.mainProfileBanner.prisonerIsReleasedBanner.should(
+            'contain.text',
+            'This person has been released',
+          )
         })
 
         if (isHighProfilePrisoner) {
@@ -366,7 +372,7 @@ context('Profile banner', () => {
         context('Hide the incorrect banners', () => {
           it('Hide the OUT banner', () => {
             const overviewPage = visitOverviewPage()
-            overviewPage.prisonerOUTBanner.should('not.exist')
+            overviewPage.mainProfileBanner.prisonerIsReleasedBanner.should('not.exist')
           })
 
           it('Hide the outside your establishment banner', () => {
@@ -377,7 +383,10 @@ context('Profile banner', () => {
 
         it('Display the prisoner TRN banner', () => {
           const overviewPage = visitOverviewPage()
-          overviewPage.prisonerTRNBanner.should('exist')
+          overviewPage.mainProfileBanner.prisonerIsBeingTransferredBanner.should(
+            'contain.text',
+            'This prisoner is being transferred',
+          )
         })
 
         if (isHighProfilePrisoner) {

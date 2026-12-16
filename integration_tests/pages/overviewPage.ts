@@ -10,14 +10,6 @@ export default class OverviewPage extends Page {
     return cy.get('.dps-banner')
   }
 
-  get prisonerOUTBanner(): PageElement<HTMLDivElement> {
-    return cy.getDataQa('OUT-establishment-banner')
-  }
-
-  get prisonerTRNBanner(): PageElement<HTMLDivElement> {
-    return cy.getDataQa('TRN-establishment-banner')
-  }
-
   headerChangeLocation = (): PageElement => cy.get('[data-qa=header-change-location]')
 
   // Mini Summary

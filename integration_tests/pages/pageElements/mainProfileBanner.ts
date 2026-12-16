@@ -9,6 +9,14 @@ export default class {
     return this.container.should('not.exist')
   }
 
+  get prisonerIsReleasedBanner(): PageElement<HTMLDivElement> {
+    return cy.getDataQa('OUT-establishment-banner')
+  }
+
+  get prisonerIsBeingTransferredBanner(): PageElement<HTMLDivElement> {
+    return cy.getDataQa('TRN-establishment-banner')
+  }
+
   get prisonerName(): Cypress.Chainable<string> {
     return this.container
       .find<HTMLHeadingElement>('.hmpps-profile-prisoner-name')
