@@ -1,4 +1,4 @@
-import Page, { PageElement } from '../page'
+import Page from '../page'
 
 export type CheckboxValue =
   string | { value: string; subValues?: string[]; conditionals?: { textInputs: { [key: string]: string } } }
@@ -9,11 +9,6 @@ export default class EditPage extends Page {
   constructor(pageTitle: string) {
     super(pageTitle)
   }
-
-  miniBanner = () => ({
-    card: (): PageElement => cy.get('.hmpps-mini-banner'),
-    name: (): PageElement => this.miniBanner().card().find('.hmpps-mini-banner__name'),
-  })
 
   fillInTextFields = (fields: { [key: string]: string }) => {
     Object.entries(fields).forEach(([key, value]) => {

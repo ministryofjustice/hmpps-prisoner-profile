@@ -59,9 +59,7 @@ context('Add distinguishing mark photo', () => {
         cy.task('stubPostDistinguishingMarkPhoto', { prisonerNumber, response: tattooMock })
         visitAddPhotoTattooPage()
         const page = Page.verifyOnPageWithTitle(AddPhoto, 'Add the photo of the tattoo')
-        page.miniBanner().card().should('be.visible')
-        page.miniBanner().name().should('contain.text', prisonerName)
-        page.miniBanner().name().should('contain.text', prisonerNumber)
+        page.miniBanner.shouldShowFor(prisonerName, prisonerNumber)
 
         page.fileUploadButton().should('be.visible')
         page.imagePreview().should('not.exist')
@@ -95,9 +93,7 @@ context('Add distinguishing mark photo', () => {
         cy.task('stubPostDistinguishingMarkPhoto', { prisonerNumber, response: scarMock })
         visitAddPhotoScarPage()
         const page = Page.verifyOnPageWithTitle(AddPhoto, 'Add the photo of the scar')
-        page.miniBanner().card().should('be.visible')
-        page.miniBanner().name().should('contain.text', prisonerName)
-        page.miniBanner().name().should('contain.text', prisonerNumber)
+        page.miniBanner.shouldShowFor(prisonerName, prisonerNumber)
 
         page.fileUploadButton().should('be.visible')
         page.imagePreview().should('not.exist')
@@ -131,9 +127,7 @@ context('Add distinguishing mark photo', () => {
         cy.task('stubPostDistinguishingMarkPhoto', { prisonerNumber, response: markMock })
         visitAddPhotoMarkPage()
         const page = Page.verifyOnPageWithTitle(AddPhoto, 'Add the photo of the mark')
-        page.miniBanner().card().should('be.visible')
-        page.miniBanner().name().should('contain.text', prisonerName)
-        page.miniBanner().name().should('contain.text', prisonerNumber)
+        page.miniBanner.shouldShowFor(prisonerName, prisonerNumber)
 
         page.fileUploadButton().should('be.visible')
         page.imagePreview().should('not.exist')

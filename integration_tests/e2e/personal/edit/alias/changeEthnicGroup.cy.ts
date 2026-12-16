@@ -60,9 +60,9 @@ context('Change ethnic group', () => {
     })
 
     it('should display the mini banner with prisoner details', () => {
-      page.miniBanner().card().should('exist')
-      page.miniBanner().name().should('contain.text', 'Saunders, John')
+      page.miniBanner.shouldShowFor('Saunders, John', prisonerNumber)
     })
+
     ;['white', 'mixed', 'asian', 'black', 'other'].forEach(group => {
       it(`should redirect to background page: ${group}`, () => {
         cy.get(`input[name=radioField][value=${group}]`).click()

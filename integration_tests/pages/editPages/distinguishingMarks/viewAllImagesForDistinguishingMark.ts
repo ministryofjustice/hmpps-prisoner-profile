@@ -1,14 +1,9 @@
-import Page, { PageElement } from '../../page'
+import Page, { type PageElement } from '../../page'
 
 export default class ViewAllImagesForDistinguishingMark extends Page {
   constructor(pageTitle: string) {
     super(pageTitle)
   }
-
-  miniBanner = () => ({
-    card: (): PageElement => cy.get('.hmpps-mini-banner'),
-    name: (): PageElement => this.miniBanner().card().find('.hmpps-mini-banner__name'),
-  })
 
   summary = (): PageElement => cy.get('.mark-images__summary')
 

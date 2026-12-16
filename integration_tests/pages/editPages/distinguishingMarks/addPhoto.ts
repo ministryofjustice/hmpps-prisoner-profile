@@ -1,4 +1,4 @@
-import Page, { PageElement } from '../../page'
+import Page, { type PageElement } from '../../page'
 
 export default class ChangePhoto extends Page {
   constructor(pageTitle: string) {
@@ -6,11 +6,6 @@ export default class ChangePhoto extends Page {
   }
 
   h1 = (): PageElement => cy.get('h1')
-
-  miniBanner = () => ({
-    card: (): PageElement => cy.get('.hmpps-mini-banner'),
-    name: (): PageElement => this.miniBanner().card().find('.hmpps-mini-banner__name'),
-  })
 
   imagePreview = (): PageElement => cy.get('.hmpps-file-upload-with-preview__photo')
 

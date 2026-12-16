@@ -94,8 +94,7 @@ context('Primary or Postal Address Page', () => {
     })
 
     it('should display the mini banner with prisoner details', () => {
-      page.miniBanner().card().should('exist')
-      page.miniBanner().name().should('contain.text', 'Saunders, John')
+      page.miniBanner.shouldShowFor('Saunders, John', prisonerNumber)
     })
 
     it('should display the address', () => {
