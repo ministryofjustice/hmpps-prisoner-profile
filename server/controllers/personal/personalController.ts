@@ -1,5 +1,4 @@
 import type { RequestHandler } from 'express'
-import config from '../../config'
 import type { PrisonUser } from '../../interfaces/HmppsUser'
 import { mapHeaderData } from '../../mappers/headerMappers'
 import { editAddressSpecificPhoneNumbersEnabled, propertySummaryTileEnabled } from '../../utils/featureFlags'
@@ -27,7 +26,6 @@ export default class PersonalController {
 
       const prisonerPropertyServiceEnabled =
         propertySummaryTileEnabled() && isServiceEnabled('prisoner-property', res.locals.feComponents?.sharedData)
-      const { personEndpointsEnabled } = config.featureToggles
       const xrayBodyScansMoved = await this.xRayBodyScansAvailabilityService
         .getAvailability(req, res)
         .then(this.xRayBodyScansAvailabilityService.showOverviewCard)
@@ -35,7 +33,6 @@ export default class PersonalController {
       const [personalPageData, careNeeds, xrays] = await Promise.all([
         this.personalPageService.get(clientToken, prisonerData, prisonerPermissions, {
           apiErrorCallback,
-          personEndpointsEnabled,
           prisonerPropertyServiceEnabled,
         }),
         this.careNeedsService.getCareNeedsAndAdjustments(clientToken, bookingId),
