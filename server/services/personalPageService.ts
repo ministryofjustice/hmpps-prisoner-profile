@@ -28,7 +28,6 @@ import {
 } from '../utils/utils'
 import { getProfileInformationValue, ProfileInformationType } from '../data/interfaces/prisonApi/ProfileInformation'
 import OffenderIdentifier, { getOffenderIdentifierValue } from '../data/interfaces/prisonApi/OffenderIdentifier'
-import Address from '../data/interfaces/prisonApi/Address'
 import InmateDetail from '../data/interfaces/prisonApi/InmateDetail'
 import SecondaryLanguage from '../data/interfaces/prisonApi/SecondaryLanguage'
 import PropertyContainer from '../data/interfaces/prisonApi/PropertyContainer'
