@@ -189,14 +189,17 @@ export default class OverviewPage extends Page {
   // On remand
   nextAppearanceDate = (): PageElement => cy.get('[data-qa="overview-next-court-appearance"]')
 
-  // Alert Flags
-  alertFlags = (): PageElement => cy.get('[data-qa="alert-flags"]')
+  get alertModal(): PageElement<HTMLDivElement> {
+    return cy.get('[data-module="hmpps-modal"]')
+  }
 
-  alertModal = (): PageElement => cy.get('[data-module="hmpps-modal"]')
+  get alertModalBody(): PageElement<HTMLDivElement> {
+    return this.alertModal.get('.hmpps-modal__content')
+  }
 
-  alertModalBody = (): PageElement => this.alertModal().get('.hmpps-modal__content')
-
-  alertModalClose = (): PageElement => this.alertModal().get('.hmpps-modal__trigger-hide')
+  get alertModalCloseTriggers(): PageElement<HTMLButtonElement | HTMLAnchorElement> {
+    return this.alertModal.get('.hmpps-modal__trigger-hide')
+  }
 
   get xrayBodyScansCard(): XrayBodyScansCard {
     return new XrayBodyScansCard('#xray-body-scan-card')

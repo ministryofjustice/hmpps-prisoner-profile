@@ -39,4 +39,8 @@ export default class {
         .toArray()
     })
   }
+
+  get alerts(): PageElement<HTMLUListElement> {
+    return this.container.getDataQa('alert-flags')
+  }
 }

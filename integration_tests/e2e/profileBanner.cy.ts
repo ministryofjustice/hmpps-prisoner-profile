@@ -124,6 +124,8 @@ context('Profile banner', () => {
             expectNoHighProfilePrisonerBanner()
           })
         }
+
+        testAlerts(!isHighProfilePrisoner, expectAccessJustification)
       })
 
       context('Given the prisoner is within the user’s caseload', () => {
@@ -219,6 +221,8 @@ context('Profile banner', () => {
             expectNoHighProfilePrisonerBanner()
           })
         }
+
+        testAlerts()
       })
 
       context('Given the prisoner is released from prison', () => {
@@ -271,6 +275,8 @@ context('Profile banner', () => {
             expectNoHighProfilePrisonerBanner()
           })
         }
+
+        testAlerts()
       })
 
       context('Given the prisoner is being transferred', () => {
@@ -323,45 +329,14 @@ context('Profile banner', () => {
             expectNoHighProfilePrisonerBanner()
           })
         }
-      })
 
-      context('Given the prisoner has alerts', () => {
-        beforeEach(() => {
-          setup({ roles: [Role.PrisonUser] })
-          cy.task('stubAlertDetails')
-        })
-
-        it('Shows clickable alert flags', () => {
-          const overviewPage = visitOverviewPage()
-          overviewPage.alertFlags().children().should('have.length', '8')
-          overviewPage.alertFlags().find(':nth-child(1)').should('contain', 'Cat A')
-          overviewPage.alertFlags().find(':nth-child(2)').should('contain', 'Arsonist')
-          overviewPage.alertFlags().find(':nth-child(3)').should('contain', 'Concerted indiscipline')
-          overviewPage.alertFlags().find(':nth-child(4)').should('contain', 'Controlled unlock')
-          overviewPage.alertFlags().find(':nth-child(5)').should('contain', 'Gang member')
-          overviewPage.alertFlags().find(':nth-child(6)').should('contain', 'Hidden disability')
-          overviewPage.alertFlags().find(':nth-child(7)').should('contain', 'Veteran')
-          overviewPage.alertFlags().find(':nth-child(8)').should('contain', '+74 active alerts')
-        })
-
-        it('Shows modal when clicking alert flag', () => {
-          const overviewPage = visitOverviewPage()
-          overviewPage.alertModal().should('not.be.visible')
-          overviewPage.alertFlags().children().eq(1).click()
-          overviewPage.alertModal().should('not.have.a.property', 'hidden')
-          overviewPage.alertModal().should('not.have.css', 'display', 'none')
-          overviewPage.alertModal().should('be.visible')
-          overviewPage.alertModalBody().contains('h2', 'Arsonist')
-          overviewPage.alertModalClose().eq(1).click()
-          overviewPage.alertModal().should('have.css', 'display', 'none')
-          overviewPage.alertModal().should('not.be.visible')
-        })
+        testAlerts()
       })
     })
   }
 })
 
-function expectHighProfilePrisonerBanner() {
+function expectHighProfilePrisonerBanner(): void {
   cy.get('.hmpps-tag--high-profile').should('contain.text', 'High-profile prisoner')
   cy.getDataQa('visible-outside-establishment-banner').should(
     'contain.text',
@@ -369,6 +344,66 @@ function expectHighProfilePrisonerBanner() {
   )
 }
 
-function expectNoHighProfilePrisonerBanner() {
+function expectNoHighProfilePrisonerBanner(): void {
   cy.get('.hmpps-tag--high-profile').should('not.exist')
+}
+
+function testAlerts(expectClickable = true, expectAccessJustification = false): void {
+  context('Given the prisoner has alerts', () => {
+    beforeEach(() => {
+      cy.task('stubAlertDetails')
+    })
+
+    if (!expectClickable) {
+      it('Shows non-clickable alert flags', () => {
+        const overviewPage = visitOverviewPage(expectAccessJustification)
+        const { mainProfileBanner } = overviewPage
+        mainProfileBanner.alerts.children().should('have.length', '8')
+        mainProfileBanner.alerts.find(':nth-child(1)').should('contain.text', 'Cat A')
+        mainProfileBanner.alerts.find(':nth-child(2)').should('contain.text', 'Arsonist')
+        mainProfileBanner.alerts.find(':nth-child(3)').should('contain.text', 'Concerted indiscipline')
+        mainProfileBanner.alerts.find(':nth-child(4)').should('contain.text', 'Controlled unlock')
+        mainProfileBanner.alerts.find(':nth-child(5)').should('contain.text', 'Gang member')
+        mainProfileBanner.alerts.find(':nth-child(6)').should('contain.text', 'Hidden disability')
+        mainProfileBanner.alerts.find(':nth-child(7)').should('contain.text', 'Veteran')
+        mainProfileBanner.alerts.find(':nth-child(8)').should('contain.text', '+74 active alerts')
+        mainProfileBanner.alerts.find('a.dps-alert-status').should('not.exist')
+      })
+
+      it('Doesn’t show a modal when clicking alert flag', () => {
+        const overviewPage = visitOverviewPage(expectAccessJustification)
+        overviewPage.alertModal.should('not.exist')
+        overviewPage.mainProfileBanner.alerts.children().eq(1).click()
+        overviewPage.alertModal.should('not.exist')
+      })
+    } else {
+      it('Shows clickable alert flags', () => {
+        const overviewPage = visitOverviewPage(expectAccessJustification)
+        const { mainProfileBanner } = overviewPage
+        mainProfileBanner.alerts.children().should('have.length', '8')
+        mainProfileBanner.alerts.find(':nth-child(1)').should('contain.text', 'Cat A')
+        mainProfileBanner.alerts.find(':nth-child(2)').should('contain.text', 'Arsonist')
+        mainProfileBanner.alerts.find(':nth-child(3)').should('contain.text', 'Concerted indiscipline')
+        mainProfileBanner.alerts.find(':nth-child(4)').should('contain.text', 'Controlled unlock')
+        mainProfileBanner.alerts.find(':nth-child(5)').should('contain.text', 'Gang member')
+        mainProfileBanner.alerts.find(':nth-child(6)').should('contain.text', 'Hidden disability')
+        mainProfileBanner.alerts.find(':nth-child(7)').should('contain.text', 'Veteran')
+        mainProfileBanner.alerts.find(':nth-child(8)').should('contain.text', '+74 active alerts')
+        mainProfileBanner.alerts.find('a.dps-alert-status').should('have.length', '6')
+      })
+
+      it('Shows modal when clicking alert flag', () => {
+        const overviewPage = visitOverviewPage(expectAccessJustification)
+        overviewPage.alertModal.should('not.be.visible')
+        overviewPage.mainProfileBanner.alerts.children().eq(1).click()
+        overviewPage.alertModal.should('not.have.a.property', 'hidden')
+        overviewPage.alertModal.should('not.have.css', 'display', 'none')
+        overviewPage.alertModal.should('be.visible')
+        overviewPage.alertModalBody.contains('h2', 'Arsonist')
+        overviewPage.alertModalCloseTriggers.eq(1).click()
+        overviewPage.alertModal.should('have.css', 'display', 'none')
+        overviewPage.alertModal.should('not.be.visible')
+      })
+    }
+  })
 }
