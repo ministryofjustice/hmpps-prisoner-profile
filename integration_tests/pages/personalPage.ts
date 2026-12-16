@@ -5,8 +5,6 @@ export default class PersonalPage extends Page {
     super('Personal')
   }
 
-  activeTab = (): PageElement => cy.get('[data-qa=active-tab]')
-
   sidebarLinks = (): PageElement => cy.get('.app-sidebar li > a')
 
   personalDetails = () => {

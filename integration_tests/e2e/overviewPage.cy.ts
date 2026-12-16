@@ -125,7 +125,7 @@ context('Overview Page', () => {
 
     it('Displays the overview tab as active', () => {
       const overviewPage = Page.verifyOnPage(OverviewPage)
-      overviewPage.activeTab().should('contain', 'Overview')
+      overviewPage.mainProfileBanner.activeTab.should('contain.text', 'Overview')
     })
 
     context('Mini Summary A', () => {

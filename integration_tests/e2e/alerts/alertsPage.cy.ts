@@ -53,6 +53,10 @@ context('Alerts API enabled prison', () => {
         alertsPage = Page.verifyOnPageWithTitle(AlertsPage, 'Active alerts')
       })
 
+      it('should show Case notes tab as active', () => {
+        alertsPage.mainProfileBanner.activeTab.should('contain.text', 'Alerts')
+      })
+
       it('should contain elements with CSS classes linked to Google Analytics', () => {
         cy.get('.info__links').should('exist')
         cy.get('.hmpps-profile-tab-links').should('exist')
@@ -98,6 +102,10 @@ context('Alerts API enabled prison', () => {
         cy.task('stubInactiveAlerts')
         visitInactiveAlertsPage()
         alertsPage = Page.verifyOnPageWithTitle(AlertsPage, 'Inactive alerts')
+      })
+
+      it('should show Case notes tab as active', () => {
+        alertsPage.mainProfileBanner.activeTab.should('contain.text', 'Alerts')
       })
 
       it('Displays the inactive alerts tab selected with correct count', () => {

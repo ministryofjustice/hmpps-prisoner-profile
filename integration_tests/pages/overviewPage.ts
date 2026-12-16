@@ -18,8 +18,6 @@ export default class OverviewPage extends Page {
     return cy.getDataQa('TRN-establishment-banner')
   }
 
-  activeTab = (): PageElement => cy.get('[data-qa=active-tab]')
-
   headerChangeLocation = (): PageElement => cy.get('[data-qa=header-change-location]')
 
   // Mini Summary

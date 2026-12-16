@@ -64,7 +64,7 @@ context('Work and skills page', () => {
 
       it('Displays the Work and skills tab as active', () => {
         const workAndSkillsPage = Page.verifyOnPage(WorkAndSkillsPage)
-        workAndSkillsPage.activeTab().should('contain', 'Work and skills')
+        workAndSkillsPage.mainProfileBanner.activeTab.should('contain.text', 'Work and skills')
       })
 
       context('404 page', () => {

@@ -5,8 +5,6 @@ export default class WorkAndSkillsPage extends Page {
     super('Work and skills')
   }
 
-  activeTab = (): PageElement => cy.get('[data-qa=active-tab]')
-
   sidebar = (): PageElement => cy.get('.hmpps-sidebar')
 
   main = (): PageElement => cy.get('#main-content > :nth-child(3)')

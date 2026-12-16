@@ -84,6 +84,18 @@ context('Profile banner', () => {
           })
         })
 
+        it('Displays the main tabs', () => {
+          const overviewPage = visitOverviewPage(expectAccessJustification)
+          overviewPage.mainProfileBanner.tabs.find<HTMLLIElement>('li').should($tabs => {
+            const tabLabels = $tabs.map((_, tab) => tab.textContent.trim()).toArray()
+            expect(tabLabels).to.deep.equal(
+              isHighProfilePrisoner
+                ? ['Overview', 'Personal', 'Alerts']
+                : ['Overview', 'Personal', 'Alerts', 'Offences', 'Work and skills'],
+            )
+          })
+        })
+
         context('Given the user has the GLOBAL_SEARCH role', () => {
           it('Displays the not-in-caseloads banner', () => {
             visitOverviewPage(expectAccessJustification)
@@ -149,6 +161,21 @@ context('Profile banner', () => {
             expect(infoLinks[1].url).to.match(/\/offendercategory\/1102484$/)
             expect(infoLinks[2].url).to.match(/\/prisoner\/G6123VU\/csra-history$/)
             expect(infoLinks[3].url).to.match(/\/incentive-reviews\/prisoner\/G6123VU$/)
+          })
+        })
+
+        it('Displays the main tabs', () => {
+          const overviewPage = visitOverviewPage()
+          overviewPage.mainProfileBanner.tabs.find<HTMLLIElement>('li').should($tabs => {
+            const tabLabels = $tabs.map((_, tab) => tab.textContent.trim()).toArray()
+            expect(tabLabels).to.deep.equal([
+              'Overview',
+              'Personal',
+              'Case notes',
+              'Alerts',
+              'Offences',
+              'Work and skills',
+            ])
           })
         })
 
@@ -252,6 +279,21 @@ context('Profile banner', () => {
           })
         })
 
+        it('Displays the main tabs', () => {
+          const overviewPage = visitOverviewPage()
+          overviewPage.mainProfileBanner.tabs.find<HTMLLIElement>('li').should($tabs => {
+            const tabLabels = $tabs.map((_, tab) => tab.textContent.trim()).toArray()
+            expect(tabLabels).to.deep.equal([
+              'Overview',
+              'Personal',
+              'Case notes',
+              'Alerts',
+              'Offences',
+              'Work and skills',
+            ])
+          })
+        })
+
         context('Hide the incorrect banners', () => {
           it('Hide the TRN banner', () => {
             const overviewPage = visitOverviewPage()
@@ -303,6 +345,21 @@ context('Profile banner', () => {
             expect(infoLinks[1].url).to.match(/\/offendercategory\/1102484$/)
             expect(infoLinks[2].url).to.match(/\/prisoner\/G6123VU\/csra-history$/)
             expect(infoLinks[3].url).to.match(/\/incentive-reviews\/prisoner\/G6123VU$/)
+          })
+        })
+
+        it('Displays the main tabs', () => {
+          const overviewPage = visitOverviewPage()
+          overviewPage.mainProfileBanner.tabs.find<HTMLLIElement>('li').should($tabs => {
+            const tabLabels = $tabs.map((_, tab) => tab.textContent.trim()).toArray()
+            expect(tabLabels).to.deep.equal([
+              'Overview',
+              'Personal',
+              'Case notes',
+              'Alerts',
+              'Offences',
+              'Work and skills',
+            ])
           })
         })
 

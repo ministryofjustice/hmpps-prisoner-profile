@@ -46,7 +46,7 @@ context('Offences Page Sentenced', () => {
   it('Displays the Offences tab as active', () => {
     visitOffencesPage()
     const offencesPage = Page.verifyOnPage(OffencesPage)
-    offencesPage.activeTab().should('contain', 'Offences')
+    offencesPage.mainProfileBanner.activeTab.should('contain.text', 'Offences')
   })
 
   context('Sidebar', () => {

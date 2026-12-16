@@ -43,4 +43,12 @@ export default class {
   get alerts(): PageElement<HTMLUListElement> {
     return this.container.getDataQa('alert-flags')
   }
+
+  get tabs(): PageElement<HTMLUListElement> {
+    return this.container.find('.hmpps-profile-tab-links')
+  }
+
+  get activeTab(): PageElement<HTMLLIElement> {
+    return this.tabs.getDataQa('active-tab')
+  }
 }

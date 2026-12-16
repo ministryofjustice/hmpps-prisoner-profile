@@ -33,6 +33,10 @@ context('Case Notes Page', () => {
       caseNotesPage = visitCaseNotesPage()
     })
 
+    it('should show Case notes tab as active', () => {
+      caseNotesPage.mainProfileBanner.activeTab.should('contain.text', 'Case notes')
+    })
+
     it('should contain elements with CSS classes linked to Google Analytics', () => {
       cy.get('.info__links').should('exist')
       cy.get('.hmpps-profile-tab-links').should('exist')
