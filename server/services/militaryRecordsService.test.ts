@@ -63,15 +63,6 @@ describe('MilitaryRecordsService', () => {
     jest.resetAllMocks()
   })
 
-  describe('getMilitaryRecords', () => {
-    it('should return military records', async () => {
-      const result = await militaryRecordsService.getMilitaryRecords(clientToken, prisonerNumber)
-
-      expect(personIntegrationApiClient.getMilitaryRecords).toHaveBeenCalledWith(prisonerNumber)
-      expect(result).toEqual(MilitaryRecordsMock)
-    })
-  })
-
   describe('getReferenceData', () => {
     it('should return reference data codes', async () => {
       const domains = [

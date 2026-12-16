@@ -44,7 +44,6 @@ import {
   CorePersonPhysicalAttributesRequest,
   CorePersonRecordReferenceDataDomain,
   PersonIntegrationApiClient,
-  PersonIntegrationDistinguishingMark,
 } from '../data/interfaces/personIntegrationApi/personIntegrationApiClient'
 import LearnerNeurodivergence from '../data/interfaces/curiousApi/LearnerNeurodivergence'
 import ReferenceDataService from './referenceData/referenceDataService'
@@ -181,11 +180,6 @@ export default class PersonalPageService {
     })
 
     return response
-  }
-
-  async getDistinguishingMarks(token: string, prisonerNumber: string): Promise<PersonIntegrationDistinguishingMark[]> {
-    const apiClient = this.personIntegrationApiClientBuilder(token)
-    return apiClient.getDistinguishingMarks(prisonerNumber)
   }
 
   private transformPhysicalAttributes(
@@ -619,14 +613,6 @@ export default class PersonalPageService {
     }))
   }
 
-  private async addressForPerson(
-    personId: number,
-    prisonApiClient: PrisonApiClient,
-  ): Promise<{ personId: number; addresses: Address[] }> {
-    const addresses = await prisonApiClient.getAddressesForPerson(personId)
-    return { personId, addresses }
-  }
-
   private physicalCharacteristics(
     inmateDetail: InmateDetail,
     physicalAttributesResult: Result<CorePersonPhysicalAttributes>,
@@ -811,11 +797,6 @@ export default class PersonalPageService {
     })
 
     return response
-  }
-
-  async getMilitaryRecords(clientToken: string, prisonerNumber: string) {
-    const personIntegrationApiClient = this.personIntegrationApiClientBuilder(clientToken)
-    return personIntegrationApiClient.getMilitaryRecords(prisonerNumber)
   }
 
   async getNextOfKinAndEmergencyContacts(clientToken: string, prisonerNumber: string) {

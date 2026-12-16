@@ -92,14 +92,6 @@ describe('personIntegrationApiClient (v2)', () => {
     })
   })
 
-  describe('getMilitaryRecords', () => {
-    it('should get military records from the API', async () => {
-      fakePersonIntegrationApi.get('/v2/person/A1234AA/military-records').reply(200, MilitaryRecordsMock)
-      const result = await personIntegrationApiClient.getMilitaryRecords('A1234AA')
-      expect(result).toEqual(MilitaryRecordsMock)
-    })
-  })
-
   describe('updateMilitaryRecord', () => {
     it('should update military record', async () => {
       fakePersonIntegrationApi.put('/v2/person/A1234AA/military-records?militarySeq=1').reply(204)
@@ -121,14 +113,6 @@ describe('personIntegrationApiClient (v2)', () => {
         .reply(200, DistinguishingMarksMock[0])
       const result = await personIntegrationApiClient.getDistinguishingMark('A1234AA', '1')
       expect(result).toEqual(DistinguishingMarksMock[0])
-    })
-  })
-
-  describe('getDistinguishingMarks', () => {
-    it('should get all distinguishing marks', async () => {
-      fakePersonIntegrationApi.get('/v2/person/A1234AA/distinguishing-marks').reply(200, DistinguishingMarksMock)
-      const result = await personIntegrationApiClient.getDistinguishingMarks('A1234AA')
-      expect(result).toEqual(DistinguishingMarksMock)
     })
   })
 

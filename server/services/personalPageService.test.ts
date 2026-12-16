@@ -30,7 +30,6 @@ import ReferenceDataService from './referenceData/referenceDataService'
 import {
   createPrisonerProfileSummary,
   EnglandCountryReferenceDataCodeMock,
-  MilitaryRecordsMock,
   PrisonerProfileSummaryMock,
   ReligionReferenceDataCodesMock,
 } from '../data/localMockData/personIntegrationApiReferenceDataMock'
@@ -989,17 +988,6 @@ describe('PersonalPageService', () => {
         fieldsUpdated: ['sexualOrientation'],
         user: prisonUserMock,
       })
-    })
-  })
-
-  describe('getMilitaryRecords', () => {
-    it('should get military records from the API', async () => {
-      const service = constructService()
-      personIntegrationApiClient.getMilitaryRecords.mockResolvedValue(MilitaryRecordsMock)
-
-      const result = await service.getMilitaryRecords('token', 'A1234AA')
-      expect(result).toEqual(MilitaryRecordsMock)
-      expect(personIntegrationApiClient.getMilitaryRecords).toHaveBeenCalledWith('A1234AA')
     })
   })
 
