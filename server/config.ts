@@ -427,7 +427,6 @@ export default {
       enabledPrisonsFrom: get('EDIT_ADDRESS_SPECIFIC_PHONE_NUMBERS_ENABLED_FROM', '2099-01-01T00:00:00'),
     },
 
-    personEndpointsEnabled: toBoolean(get('PERSON_ENDPOINTS_ENABLED', 'false')),
     usePersonApi: {
       religion: toBoolean(get('USE_PERSON_API_FOR_RELIGION', 'false')),
     },

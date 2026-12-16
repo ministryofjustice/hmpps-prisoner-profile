@@ -7,7 +7,6 @@ import {
 import config from '../config'
 import { PrisonApiClient } from '../data/interfaces/prisonApi/prisonApiClient'
 import PersonalPage, {
-  AddressForDisplay,
   GlobalEmail,
   GlobalNumbersAndEmails,
   IdentityNumbers,
@@ -29,7 +28,6 @@ import {
 } from '../utils/utils'
 import { getProfileInformationValue, ProfileInformationType } from '../data/interfaces/prisonApi/ProfileInformation'
 import OffenderIdentifier, { getOffenderIdentifierValue } from '../data/interfaces/prisonApi/OffenderIdentifier'
-import Address from '../data/interfaces/prisonApi/Address'
 import InmateDetail from '../data/interfaces/prisonApi/InmateDetail'
 import SecondaryLanguage from '../data/interfaces/prisonApi/SecondaryLanguage'
 import PropertyContainer from '../data/interfaces/prisonApi/PropertyContainer'
@@ -44,9 +42,7 @@ import {
   CorePersonPhysicalAttributesDto,
   CorePersonPhysicalAttributesRequest,
   CorePersonRecordReferenceDataDomain,
-  MilitaryRecord,
   PersonIntegrationApiClient,
-  PersonIntegrationDistinguishingMark,
 } from '../data/interfaces/personIntegrationApi/personIntegrationApiClient'
 import LearnerNeurodivergence from '../data/interfaces/curiousApi/LearnerNeurodivergence'
 import ReferenceDataService from './referenceData/referenceDataService'
@@ -76,7 +72,6 @@ import { OffenderIdentifierType } from '../data/interfaces/prisonApi/OffenderIde
 import AddressService from './addressService'
 
 interface PersonalPageGetOptions {
-  personEndpointsEnabled: boolean
   prisonerPropertyServiceEnabled: boolean
   apiErrorCallback: (error: Error) => void
 }
@@ -186,11 +181,6 @@ export default class PersonalPageService {
     return response
   }
 
-  async getDistinguishingMarks(token: string, prisonerNumber: string): Promise<PersonIntegrationDistinguishingMark[]> {
-    const apiClient = this.personIntegrationApiClientBuilder(token)
-    return apiClient.getDistinguishingMarks(prisonerNumber)
-  }
-
   private transformPhysicalAttributes(
     physicalAttributesDto: CorePersonPhysicalAttributesDto,
   ): CorePersonPhysicalAttributes {
@@ -252,7 +242,6 @@ export default class PersonalPageService {
     options: Partial<PersonalPageGetOptions> = {},
   ): Promise<PersonalPage> {
     const defaultOptions: PersonalPageGetOptions = {
-      personEndpointsEnabled: false,
       prisonerPropertyServiceEnabled: false,
       apiErrorCallback: () => null,
     }
@@ -293,36 +282,20 @@ export default class PersonalPageService {
       ),
     ])
 
-    let addresses: Result<AddressForDisplay[], Error>
-    let distinguishingMarks: Result<PersonIntegrationDistinguishingMark[], Error>
-    let militaryRecords: Result<MilitaryRecord[], Error>
-    let globalNumbersAndEmails: Result<GlobalNumbersAndEmails, Error>
-    let physicalAttributes: Result<CorePersonPhysicalAttributes, Error>
-    if (getOptions.personEndpointsEnabled) {
-      const profileSummary = await Result.wrap(
-        personIntegrationApiClient.getPrisonerProfileSummary(prisonerData.prisonerNumber),
-        getOptions.apiErrorCallback,
-      )
-      ;[addresses, globalNumbersAndEmails, distinguishingMarks, militaryRecords, physicalAttributes] =
-        await Promise.all([
-          Result.wrap(this.addressService.getAddressesForDisplay(token, prisonerNumber), getOptions.apiErrorCallback),
-          profileSummary.mapAsync(summary =>
-            this.globalPhoneNumberAndEmailAddressesService.transformContacts(token, summary.contacts),
-          ),
-          profileSummary.map(summary => summary.distinguishingMarks),
-          profileSummary.map(summary => summary.militaryRecords),
-          profileSummary.map(summary => this.transformPhysicalAttributes(summary.physicalAttributes)),
-        ])
-    } else {
-      ;[addresses, distinguishingMarks, militaryRecords, physicalAttributes, globalNumbersAndEmails] =
-        await Promise.all([
-          Result.wrap(this.addressService.getAddressesForDisplay(token, prisonerNumber), getOptions.apiErrorCallback),
-          Result.wrap(this.getDistinguishingMarks(token, prisonerNumber), getOptions.apiErrorCallback),
-          Result.wrap(this.getMilitaryRecords(token, prisonerNumber), getOptions.apiErrorCallback),
-          Result.wrap(this.getPhysicalAttributes(token, prisonerNumber), getOptions.apiErrorCallback),
-          Result.wrap(this.getGlobalPhonesAndEmails(token, prisonerNumber), getOptions.apiErrorCallback),
-        ])
-    }
+    const profileSummary = await Result.wrap(
+      personIntegrationApiClient.getPrisonerProfileSummary(prisonerData.prisonerNumber),
+      getOptions.apiErrorCallback,
+    )
+    const [addresses, globalNumbersAndEmails, distinguishingMarks, militaryRecords, physicalAttributes] =
+      await Promise.all([
+        Result.wrap(this.addressService.getAddressesForDisplay(token, prisonerNumber), getOptions.apiErrorCallback),
+        profileSummary.mapAsync(summary =>
+          this.globalPhoneNumberAndEmailAddressesService.transformContacts(token, summary.contacts),
+        ),
+        profileSummary.map(summary => summary.distinguishingMarks),
+        profileSummary.map(summary => summary.militaryRecords),
+        profileSummary.map(summary => this.transformPhysicalAttributes(summary.physicalAttributes)),
+      ])
 
     const addressResponseResult: Result<SummarisedAddresses, Error> = addresses.map(addressesForDisplay => {
       return {
@@ -639,14 +612,6 @@ export default class PersonalPageService {
     }))
   }
 
-  private async addressForPerson(
-    personId: number,
-    prisonApiClient: PrisonApiClient,
-  ): Promise<{ personId: number; addresses: Address[] }> {
-    const addresses = await prisonApiClient.getAddressesForPerson(personId)
-    return { personId, addresses }
-  }
-
   private physicalCharacteristics(
     inmateDetail: InmateDetail,
     physicalAttributesResult: Result<CorePersonPhysicalAttributes>,
@@ -831,11 +796,6 @@ export default class PersonalPageService {
     })
 
     return response
-  }
-
-  async getMilitaryRecords(clientToken: string, prisonerNumber: string) {
-    const personIntegrationApiClient = this.personIntegrationApiClientBuilder(clientToken)
-    return personIntegrationApiClient.getMilitaryRecords(prisonerNumber)
   }
 
   async getNextOfKinAndEmergencyContacts(clientToken: string, prisonerNumber: string) {
