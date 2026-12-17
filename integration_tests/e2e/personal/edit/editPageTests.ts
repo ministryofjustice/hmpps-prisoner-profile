@@ -79,7 +79,7 @@ export function editPageTests<TPage extends EditPage>(options: {
     if (!isUnrestricted) {
       context('Permissions', () => {
         if (options.personalPageHref) {
-          it('Doesnt show an edit link on the personal page if they dont have the permissions', () => {
+          it('Doesn’t show an edit link on the personal page if they dont have the permissions', () => {
             cy.setupUserAuth({ roles: [Role.PrisonUser] })
 
             cy.signIn({ failOnStatusCode: false, redirectPath: '/prisoner/G6123VU/personal' })
@@ -87,7 +87,7 @@ export function editPageTests<TPage extends EditPage>(options: {
           })
         }
 
-        it('Doesnt let the user access if they dont have the permissions', () => {
+        it('Doesn’t let the user access if they dont have the permissions', () => {
           cy.setupUserAuth({ roles: [Role.PrisonUser] })
 
           cy.signIn({ failOnStatusCode: false, redirectPath: editUrl })

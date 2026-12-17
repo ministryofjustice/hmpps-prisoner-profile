@@ -8,21 +8,21 @@ import { permissionsTests } from './permissionsTests'
 
 const prisonerNumber = 'G6123VU'
 
+const visitOffencesPage = () => {
+  cy.signIn({ redirectPath: `/prisoner/${prisonerNumber}/offences` })
+}
+
 context('Offenses page - Permissions', () => {
   const visitPage = (prisonerDataOverrides: Partial<Prisoner>) => {
     cy.setupPermissionsCheckStubs({ prisonerNumber, prisonerDataOverrides })
     cy.setupBannerStubs({ prisonerNumber, prisonerDataOverrides })
     cy.setupOffencesPageSentencedStubs({ prisonerNumber, bookingId: 1102484 })
-    cy.signIn({ failOnStatusCode: false, redirectPath: '/prisoner/G6123VU/offences' })
+    cy.signIn({ failOnStatusCode: false, redirectPath: `/prisoner/${prisonerNumber}/offences` })
   }
   permissionsTests({ prisonerNumber, visitPage, pageToDisplay: OffencesPage })
 })
 
 context('Offences Page Sentenced', () => {
-  const visitOffencesPage = () => {
-    cy.signIn({ redirectPath: '/prisoner/G6123VU/offences' })
-  }
-
   beforeEach(() => {
     cy.task('reset')
     cy.setupUserAuth()
@@ -34,7 +34,7 @@ context('Offences Page Sentenced', () => {
 
   it('Offences page is displayed', () => {
     visitOffencesPage()
-    cy.request('/prisoner/G6123VU/offences').its('body').should('contain', 'Offences')
+    cy.request(`/prisoner/${prisonerNumber}/offences`).its('body').should('contain', 'Offences')
   })
 
   it('should contain elements with CSS classes linked to Google Analytics', () => {
@@ -64,6 +64,7 @@ context('Offences Page Sentenced', () => {
     beforeEach(() => {
       visitOffencesPage()
     })
+
     it('Court cases and offences card should display', () => {
       const offencesPage = Page.verifyOnPage(OffencesPage)
       offencesPage.courtCasesAndOffencesCard().should('exist')
@@ -93,6 +94,7 @@ context('Offences Page Sentenced', () => {
       const offencesPage = Page.verifyOnPage(OffencesPage)
       offencesPage.sectionToggleText().should('exist')
     })
+
     context('Sentenced Counts', () => {
       it('Offences heading text should display', () => {
         const offencesPage = Page.verifyOnPage(OffencesPage)
@@ -154,6 +156,7 @@ context('Offences Page Sentenced', () => {
       })
     })
   })
+
   context('Unsentenced Counts', () => {
     beforeEach(() => {
       cy.setupOffencesPageUnsentencedStubs({ prisonerNumber, bookingId: 1102484 })
@@ -246,7 +249,7 @@ context('Offences Page Sentenced', () => {
     })
 
     it('Offences page should go to 404 not found page', () => {
-      cy.visit(`/prisoner/asudhsdudhid/offences`, { failOnStatusCode: false })
+      cy.visit('/prisoner/asudhsdudhid/offences', { failOnStatusCode: false })
       Page.verifyOnPage(NotFoundPage)
     })
   })

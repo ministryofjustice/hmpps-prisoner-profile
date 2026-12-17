@@ -24,7 +24,7 @@ context('Editing the photo', () => {
     })
 
     context('Permissions', () => {
-      it('Doesnt let the user access if they dont have the permissions', () => {
+      it('Doesn’t let the user access if they dont have the permissions', () => {
         cy.setupUserAuth({ roles: [Role.PrisonUser] })
 
         cy.signIn({ redirectPath: '/prisoner/G6123VU/image/new', failOnStatusCode: false })
@@ -38,7 +38,7 @@ context('Editing the photo', () => {
         page = Page.verifyOnPage(EditPhotoPage)
       })
 
-      context('Doesnt let the user access if prison doesnt match active caseload', () => {
+      context('Doesn’t let the user access if prison doesn’t match active caseload', () => {
         it('Displays Page Not Found', () => {
           cy.setupComponentsData({
             caseLoads: [

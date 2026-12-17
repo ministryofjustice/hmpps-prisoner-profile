@@ -70,7 +70,7 @@ context('Confirm Address Page', () => {
   })
 
   context('Permissions', () => {
-    it('Doesnt let the user access if they dont have the permissions', () => {
+    it('Doesn’t let the user access if they dont have the permissions', () => {
       cy.setupUserAuth({ roles: [Role.PrisonUser] })
 
       cy.signIn({

@@ -24,7 +24,7 @@ Cypress.Commands.add('signIn', ({ failOnStatusCode = true, redirectPath = '/' } 
   })
 })
 
-Cypress.Commands.add('setupBannerStubs', ({ prisonerNumber, prisonerDataOverrides, bookingId = 1102484 }) => {
+Cypress.Commands.add('setupBannerStubs', ({ prisonerNumber, prisonerDataOverrides = {}, bookingId = 1102484 }) => {
   cy.task('stubPrisonerData', { prisonerNumber, overrides: prisonerDataOverrides })
   cy.task('stubEventsForProfileImage', prisonerNumber)
   cy.task('stubAssessments', bookingId)
