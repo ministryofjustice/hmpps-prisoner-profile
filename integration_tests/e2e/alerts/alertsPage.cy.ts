@@ -1,16 +1,18 @@
 import Page from '../../pages/page'
 import AlertsPage from '../../pages/alertsPage'
-import { Role } from '../../../server/data/enums/role'
-import { permissionsTests } from '../permissionsTests'
+import JustifyAccessPage from '../../pages/justifyAccessPage'
 import NotFoundPage from '../../pages/notFoundPage'
+import { Role } from '../../../server/data/enums/role'
+import type Prisoner from '../../../server/data/interfaces/prisonerSearchApi/Prisoner'
 import { emptyAlertsMock } from '../../../server/data/localMockData/pagedAlertsMock'
+import { permissionsTests } from '../permissionsTests'
 
 const visitActiveAlertsPage = ({ failOnStatusCode = true } = {}) => {
   cy.signIn({ failOnStatusCode, redirectPath: '/prisoner/G6123VU/alerts/active' })
 }
 
-const visitInactiveAlertsPage = () => {
-  cy.signIn({ redirectPath: '/prisoner/G6123VU/alerts/inactive?page=2' })
+const visitInactiveAlertsPage = ({ failOnStatusCode = true } = {}) => {
+  cy.signIn({ failOnStatusCode, redirectPath: '/prisoner/G6123VU/alerts/inactive?page=2' })
 }
 
 const visitEmptyAlertsPage = () => {
@@ -19,7 +21,7 @@ const visitEmptyAlertsPage = () => {
 
 context('Alerts Page - Permissions', () => {
   context('Active alerts', () => {
-    const visitPage = prisonerDataOverrides => {
+    const visitPage = (prisonerDataOverrides: Partial<Prisoner>) => {
       cy.setupBannerStubs({ prisonerNumber: 'G6123VU' })
       cy.setupAlertsPageStubs({ prisonerNumber: 'G6123VU', bookingId: 1102484, prisonerDataOverrides })
       cy.task('stubActiveAlerts')
@@ -53,7 +55,7 @@ context('Alerts API enabled prison', () => {
         alertsPage = Page.verifyOnPageWithTitle(AlertsPage, 'Active alerts')
       })
 
-      it('should show Case notes tab as active', () => {
+      it('should show Alerts tab as active', () => {
         alertsPage.mainProfileBanner.activeTab.should('contain.text', 'Alerts')
       })
 
@@ -77,6 +79,10 @@ context('Alerts API enabled prison', () => {
 
       it('Displays the list with 20 items', () => {
         alertsPage.alertsList().children().should('have.length', 20)
+      })
+
+      it('Displays alert details', () => {
+        alertsPage.alertsListItem().first().should('contain.text', 'Notes about why this social care alert was added')
       })
 
       it('Displays the pagination correctly', () => {
@@ -104,7 +110,7 @@ context('Alerts API enabled prison', () => {
         alertsPage = Page.verifyOnPageWithTitle(AlertsPage, 'Inactive alerts')
       })
 
-      it('should show Case notes tab as active', () => {
+      it('should show Alerts tab as active', () => {
         alertsPage.mainProfileBanner.activeTab.should('contain.text', 'Alerts')
       })
 
@@ -227,6 +233,125 @@ context('Alerts API enabled prison', () => {
     })
   })
 
+  context('Alerts Page - High-profile prisoners', () => {
+    beforeEach(() => {
+      cy.task('reset')
+      cy.setupComponentsData()
+      cy.setupBannerStubs({ prisonerNumber: 'G6123VU' })
+    })
+
+    const visitAlertsInPrison = (active: 'active' | 'inactive', roles: Role[], prisonId: string) => {
+      cy.setupUserAuth({ roles: [Role.PrisonUser, ...roles] })
+      cy.task('stubCheckHighProfilePrisoners', {
+        prisonerNumbersToCheck: ['G6123VU'],
+        highProfilePrisoners: ['G6123VU'],
+      })
+      cy.setupAlertsPageStubs({
+        prisonerNumber: 'G6123VU',
+        bookingId: 1102484,
+        prisonerDataOverrides: { prisonId },
+      })
+      if (active === 'inactive') {
+        cy.task('stubInactiveAlerts')
+        visitInactiveAlertsPage()
+      } else {
+        cy.task('stubActiveAlerts')
+        visitActiveAlertsPage()
+      }
+    }
+
+    context('Active alerts', () => {
+      it('Displays alert details of a high-profile prisoner in caseloads', () => {
+        visitAlertsInPrison('active', [], 'MDI')
+
+        const alertsPage = Page.verifyOnPageWithTitle(AlertsPage, 'Active alerts')
+        alertsPage.tabs().should($tabs => {
+          const tabs = $tabs.map((_, tab) => tab.textContent.trim()).toArray()
+          expect(tabs).to.have.length(2)
+          expect(tabs[0]).to.contain('Active')
+          expect(tabs[1]).to.contain('Inactive')
+        })
+        alertsPage.alertsListItem().first().should('contain.text', 'Notes about why this social care alert was added')
+      })
+
+      it('Hides alert details of a high-profile prisoner outside caseloads', () => {
+        visitAlertsInPrison('active', [Role.GlobalSearch], 'ZZZ')
+
+        const justifyAccessPage = Page.verifyOnPage(JustifyAccessPage)
+        justifyAccessPage.submitJustification('Need to check active alerts')
+
+        const alertsPage = Page.verifyOnPageWithTitle(AlertsPage, 'Active alerts')
+        alertsPage.tabs().should($tabs => {
+          const tabs = $tabs.map((_, tab) => tab.textContent.trim()).toArray()
+          expect(tabs).to.have.length(1)
+          expect(tabs[0]).to.contain('Active')
+        })
+        alertsPage
+          .alertsListItem()
+          .first()
+          .should('not.contain.text', 'Notes about why this social care alert was added')
+      })
+
+      it('Displays alert details of a high-profile prisoner after release', () => {
+        visitAlertsInPrison('active', [Role.InactiveBookings], 'OUT')
+
+        const alertsPage = Page.verifyOnPageWithTitle(AlertsPage, 'Active alerts')
+        alertsPage.tabs().should($tabs => {
+          const tabs = $tabs.map((_, tab) => tab.textContent.trim()).toArray()
+          expect(tabs).to.have.length(2)
+          expect(tabs[0]).to.contain('Active')
+          expect(tabs[1]).to.contain('Inactive')
+        })
+        alertsPage.alertsListItem().first().should('contain.text', 'Notes about why this social care alert was added')
+      })
+
+      it('Displays alert details of a high-profile prisoner whilst being transferred', () => {
+        visitAlertsInPrison('active', [Role.GlobalSearch, Role.InactiveBookings], 'TRN')
+
+        const alertsPage = Page.verifyOnPageWithTitle(AlertsPage, 'Active alerts')
+        alertsPage.tabs().should($tabs => {
+          const tabs = $tabs.map((_, tab) => tab.textContent.trim()).toArray()
+          expect(tabs).to.have.length(2)
+          expect(tabs[0]).to.contain('Active')
+          expect(tabs[1]).to.contain('Inactive')
+        })
+        alertsPage.alertsListItem().first().should('contain.text', 'Notes about why this social care alert was added')
+      })
+    })
+
+    context('Inactive alerts', () => {
+      it('Displays inactive alert details of a high-profile prisoner in caseloads', () => {
+        visitAlertsInPrison('inactive', [], 'MDI')
+
+        const alertsPage = Page.verifyOnPageWithTitle(AlertsPage, 'Inactive alerts')
+        alertsPage.alertsListItem().first().should('contain.text', 'Notes about why this social care alert was added')
+      })
+
+      it('Forbids access to inactive alerts of a high-profile prisoner outside caseloads', () => {
+        visitAlertsInPrison('inactive', [Role.GlobalSearch], 'ZZZ')
+
+        const justifyAccessPage = Page.verifyOnPage(JustifyAccessPage)
+        justifyAccessPage.submitJustification('Need to check active alerts')
+
+        Page.verifyOnPage(NotFoundPage)
+      })
+
+      it('Displays inactive alert details of a high-profile prisoner after release', () => {
+        visitAlertsInPrison('inactive', [Role.InactiveBookings], 'OUT')
+
+        const alertsPage = Page.verifyOnPageWithTitle(AlertsPage, 'Inactive alerts')
+        alertsPage.alertsListItem().first().should('contain.text', 'Notes about why this social care alert was added')
+      })
+
+      it('Displays inactive alert details of a high-profile prisoner whilst being transferred', () => {
+        visitAlertsInPrison('inactive', [Role.GlobalSearch, Role.InactiveBookings], 'TRN')
+
+        const alertsPage = Page.verifyOnPageWithTitle(AlertsPage, 'Inactive alerts')
+        alertsPage.alertsListItem().first().should('contain.text', 'Notes about why this social care alert was added')
+      })
+    })
+  })
+
   context('Alerts Page - User has Update Alert role', () => {
     let alertsPage: AlertsPage
 
@@ -235,8 +360,8 @@ context('Alerts API enabled prison', () => {
       cy.setupUserAuth({ roles: [Role.PrisonUser, Role.UpdateAlert] })
       cy.setupComponentsData()
       cy.setupBannerStubs({ prisonerNumber: 'G6123VU' })
-      cy.task('stubActiveAlerts')
       cy.setupAlertsPageStubs({ prisonerNumber: 'G6123VU', bookingId: 1102484 })
+      cy.task('stubActiveAlerts')
       visitActiveAlertsPage()
       alertsPage = Page.verifyOnPageWithTitle(AlertsPage, 'Active alerts')
     })
@@ -249,11 +374,17 @@ context('Alerts API enabled prison', () => {
       alertsPage.addMoreDetailsLink().should('be.visible')
       alertsPage.closeAlertLink().should('be.visible')
     })
+  })
 
-    it('Alert page should go to 404 not found page', () => {
-      cy.visit(`/prisoner/asudhsdudhid/alerts/active`, { failOnStatusCode: false })
-      Page.verifyOnPage(NotFoundPage)
-    })
+  it('Alert page should go to 404 not found page', () => {
+    cy.task('reset')
+    cy.setupUserAuth()
+    cy.setupComponentsData()
+    cy.setupBannerStubs({ prisonerNumber: 'G6123VU' })
+    cy.setupAlertsPageStubs({ prisonerNumber: 'G6123VU', bookingId: 1102484 })
+    cy.task('stubActiveAlerts')
+    cy.signIn({ failOnStatusCode: false, redirectPath: '/prisoner/asudhsdudhid/alerts/active' })
+    Page.verifyOnPage(NotFoundPage)
   })
 })
 

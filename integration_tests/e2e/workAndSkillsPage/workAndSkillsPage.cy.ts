@@ -1,8 +1,8 @@
-import WorkAndSkillsPage from '../../pages/workAndSkillsPage'
-
 import Page from '../../pages/page'
-import { permissionsTests } from '../permissionsTests'
 import NotFoundPage from '../../pages/notFoundPage'
+import WorkAndSkillsPage from '../../pages/workAndSkillsPage'
+import { permissionsTests } from '../permissionsTests'
+import type Prisoner from '../../../server/data/interfaces/prisonerSearchApi/Prisoner'
 import { mockCaseLoad } from '../../../server/data/localMockData/caseLoad'
 
 const visitWorkAndSkillsPage = ({ failOnStatusCode = true } = {}) => {
@@ -12,7 +12,7 @@ const visitWorkAndSkillsPage = ({ failOnStatusCode = true } = {}) => {
 context('Work and skills page', () => {
   context('Permissions', () => {
     const prisonerNumber = 'G6123VU'
-    const visitPage = prisonerDataOverrides => {
+    const visitPage = (prisonerDataOverrides: Partial<Prisoner>) => {
       cy.setupBannerStubs({ prisonerNumber, prisonerDataOverrides })
       cy.setupWorkAndSkillsPageStubs({ prisonerNumber })
       visitWorkAndSkillsPage({ failOnStatusCode: false })

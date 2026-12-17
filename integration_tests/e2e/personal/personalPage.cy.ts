@@ -1,5 +1,6 @@
 import { startOfYear } from 'date-fns'
 import { Role } from '../../../server/data/enums/role'
+import type Prisoner from '../../../server/data/interfaces/prisonerSearchApi/Prisoner'
 import { addressesPrimaryAndMailMock } from '../../../server/data/localMockData/addresses'
 import { mockCaseLoad } from '../../../server/data/localMockData/caseLoad'
 import {
@@ -33,7 +34,7 @@ context('When signed in', () => {
   const bookingId = 1102484
 
   context('Permissions', () => {
-    const visitPage = prisonerDataOverrides => {
+    const visitPage = (prisonerDataOverrides: Partial<Prisoner>) => {
       cy.setupPersonalPageStubs({ prisonerNumber, bookingId, prisonerDataOverrides })
       cy.task('stubPersonalCareNeeds')
 

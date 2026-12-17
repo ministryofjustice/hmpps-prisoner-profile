@@ -1,16 +1,17 @@
+import Page from '../pages/page'
+import NotFoundPage from '../pages/notFoundPage'
+import XrayBodyScans from '../pages/xrayBodyScans'
+import type Prisoner from '../../server/data/interfaces/prisonerSearchApi/Prisoner'
 import type { ErrorResponse } from '../../server/data/interfaces/xRayBodyScansApi'
 import { pageResponse } from '../../server/data/localMockData/pageResponse'
 import { mockLegacyScanResponse, mockScanResponse } from '../../server/data/localMockData/xRayBodyScansMock'
 import { permissionsTests } from './permissionsTests'
-import Page from '../pages/page'
-import NotFoundPage from '../pages/notFoundPage'
-import XrayBodyScans from '../pages/xrayBodyScans'
 
 const prisonerNumber = 'G6123VU'
 const possessivePrisonerName = 'John Saunders’'
 
 context('X-ray body scans - Permissions', () => {
-  const visitPage = prisonerDataOverrides => {
+  const visitPage = (prisonerDataOverrides: Partial<Prisoner>) => {
     cy.setupBannerStubs({ prisonerNumber, prisonerDataOverrides })
     cy.setupComponentsData({ services: [] })
     cy.task('stubXRayBodyListScans', { prisonerNumber })

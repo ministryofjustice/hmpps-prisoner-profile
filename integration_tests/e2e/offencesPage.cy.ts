@@ -1,14 +1,15 @@
-import { Role } from '../../server/data/enums/role'
 import Page from '../pages/page'
-import OffencesPage from '../pages/offencesPage'
 import NotFoundPage from '../pages/notFoundPage'
-import { permissionsTests } from './permissionsTests'
+import OffencesPage from '../pages/offencesPage'
+import { Role } from '../../server/data/enums/role'
+import type Prisoner from '../../server/data/interfaces/prisonerSearchApi/Prisoner'
 import { mockCaseLoad } from '../../server/data/localMockData/caseLoad'
+import { permissionsTests } from './permissionsTests'
 
 const prisonerNumber = 'G6123VU'
 
 context('Offenses page - Permissions', () => {
-  const visitPage = prisonerDataOverrides => {
+  const visitPage = (prisonerDataOverrides: Partial<Prisoner>) => {
     cy.setupPermissionsCheckStubs({ prisonerNumber, prisonerDataOverrides })
     cy.setupBannerStubs({ prisonerNumber, prisonerDataOverrides })
     cy.setupOffencesPageSentencedStubs({ prisonerNumber, bookingId: 1102484 })

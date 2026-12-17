@@ -2,6 +2,7 @@ import Page from '../pages/page'
 import NotFoundPage from '../pages/notFoundPage'
 import OverviewPage from '../pages/overviewPage'
 import { Role } from '../../server/data/enums/role'
+import type Prisoner from '../../server/data/interfaces/prisonerSearchApi/Prisoner'
 import type { ErrorResponse } from '../../server/data/interfaces/xRayBodyScansApi'
 import { mockCaseLoad } from '../../server/data/localMockData/caseLoad'
 import { componentsServicesMock } from '../../server/data/localMockData/componentApi/componentsMock'
@@ -35,7 +36,7 @@ const visitOverviewPageOnRemand = (): OverviewPage => {
 context('Overview Page', () => {
   context('Permissions', () => {
     const prisonerNumber = 'G6123VU'
-    const visitPage = prisonerDataOverrides => {
+    const visitPage = (prisonerDataOverrides: Partial<Prisoner>) => {
       cy.setupOverviewPageStubs({ prisonerNumber, bookingId: 1102484, prisonerDataOverrides })
       visitOverviewPage({ failOnStatusCode: false })
     }

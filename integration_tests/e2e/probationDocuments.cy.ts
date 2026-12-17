@@ -1,14 +1,15 @@
-import ProbationDocumentsPage from '../pages/probationDocuments'
-import { permissionsTests } from './permissionsTests'
 import Page from '../pages/page'
+import ProbationDocumentsPage from '../pages/probationDocuments'
 import { Role } from '../../server/data/enums/role'
+import type Prisoner from '../../server/data/interfaces/prisonerSearchApi/Prisoner'
+import { permissionsTests } from './permissionsTests'
 
 context('Probation documents page', () => {
   const prisonerNumber = 'G6123VU'
   const bookingId = 1102484
 
   context('Permissions', () => {
-    const visitPage = prisonerDataOverrides => {
+    const visitPage = (prisonerDataOverrides: Partial<Prisoner>) => {
       cy.task('stubGetProbationDocuments')
       cy.setupBannerStubs({ prisonerNumber, bookingId, prisonerDataOverrides })
       cy.signIn({ failOnStatusCode: false, redirectPath: 'prisoner/G6123VU/probation-documents' })
