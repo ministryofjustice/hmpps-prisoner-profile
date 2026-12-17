@@ -23,7 +23,7 @@
   {% endif %}
 {% endmacro %}
 
-{% macro identityNumberNotEntered(name, id, identityNumber) %}
+{% macro identityNumberNotEntered(name, id, identityNumber, options) %}
   <div class="govuk-summary-list__row">
     <span class="anchor-center" id="{{ options.redirectAnchor }}"></span>
     <dt class="govuk-summary-list__key" data-qa="{{ id }}-key">{{ name }}</dt>
@@ -47,15 +47,17 @@
   {% set rowClasses %}
     {{ "row-updated" if ("'" + id + "-row'") in updatedFields else "" }}
   {% endset %}
+
   {% if identityNumbers.length > 0 %}
-    <div class="govuk-summary-list__row">
+    <div class="govuk-summary-list__row {{ rowClasses }}">
+      <span class="anchor-center" id="{{ options.redirectAnchor }}"></span>
       <dt class="govuk-summary-list__key" data-qa="{{ id }}-key">{{ name }}</dt>
       {% for identityNumber in identityNumbers %}
         {{ identityNumberWithComment(name, id, identityNumber, options, "no-bottom-border" if loop.last else "") }}
       {% endfor %}
     </div>
   {% elseif not options.hideIfEmpty %}
-    {{ identityNumberNotEntered(name, id, identityNumber) }}
+    {{ identityNumberNotEntered(name, id, identityNumber, options) }}
   {% endif %}
 {% endmacro %}
 
