@@ -1,4 +1,5 @@
 import Page from '../pages/page'
+import JustifyAccessPage from '../pages/justifyAccessPage'
 import NotFoundPage from '../pages/notFoundPage'
 import OffencesPage from '../pages/offencesPage'
 import { Role } from '../../server/data/enums/role'
@@ -249,7 +250,7 @@ context('Offences Page Sentenced', () => {
     })
   })
 
-  context('offences moved banner for enabled prisons', () => {
+  context('Offences moved banner for enabled prisons', () => {
     function visitWhenOffencesMoved() {
       cy.task('stubPrisonerData', { prisonerNumber, overrides: { prisonId: 'HLI' } })
       cy.task('stubComponentsData', {
@@ -290,6 +291,47 @@ context('Offences Page Sentenced', () => {
 
     it('should not display the old content', () => {
       cy.get('[data-qa="court-cases-and-offences"]').should('not.exist')
+    })
+  })
+
+  context('High-profile prisoners', () => {
+    const setup = (roles: Role[], prisonId: string) => {
+      cy.setupUserAuth({ roles: [Role.PrisonUser, ...roles] })
+      cy.task('stubCheckHighProfilePrisoners', {
+        prisonerNumbersToCheck: [prisonerNumber],
+        highProfilePrisoners: [prisonerNumber],
+      })
+      cy.setupBannerStubs({ prisonerNumber, prisonerDataOverrides: { prisonId } })
+    }
+
+    it('Displays offences page of a high-profile prisoner in user’s caseloads', () => {
+      setup([], 'MDI')
+
+      visitOffencesPage()
+      Page.verifyOnPage(OffencesPage)
+    })
+
+    it('Hides offences page of a high-profile prisoner outside user’s caseloads', () => {
+      setup([Role.GlobalSearch], 'ZZZ')
+
+      visitOffencesPage()
+      const justifyAccessPage = Page.verifyOnPage(JustifyAccessPage)
+      justifyAccessPage.submitJustification('Need to check court cases')
+      Page.verifyOnPage(NotFoundPage)
+    })
+
+    it('Displays offences page of a high-profile prisoner who was released', () => {
+      setup([Role.InactiveBookings], 'OUT')
+
+      visitOffencesPage()
+      Page.verifyOnPage(OffencesPage)
+    })
+
+    it('Displays offences page of a high-profile prisoner being transferred', () => {
+      setup([Role.GlobalSearch, Role.InactiveBookings], 'TRN')
+
+      visitOffencesPage()
+      Page.verifyOnPage(OffencesPage)
     })
   })
 })
