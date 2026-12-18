@@ -5,33 +5,31 @@ export default class WorkAndSkillsPage extends Page {
     super('Work and skills')
   }
 
-  sidebar = (): PageElement => cy.get('.hmpps-sidebar')
+  sidebar = (): PageElement<HTMLUListElement> => cy.get('.hmpps-sidebar')
 
-  main = (): PageElement => cy.get('#main-content > :nth-child(3)')
+  main = (): PageElement<HTMLDivElement> => cy.getDataQa('work-and-skills')
 
   // CAQ = Courses and Qualifications card
   CAQ_card = (): PageElement => cy.get('#courses-and-qualifications')
 
   CAQ_course_table = (): PageElement => cy.get('#completed-in-prison-courses-in-last-12-months-table')
 
-  CAQ_completed_course_names = (): PageElement => cy.get('[data-qa=completed-course-name]')
+  CAQ_completed_course_names = (): PageElement => cy.getDataQa('completed-course-name')
 
-  CAQ_no_in_prison_courses_message = (): PageElement => cy.get('[data-qa=no-in-prison-courses-message]')
+  CAQ_no_in_prison_courses_message = (): PageElement => cy.getDataQa('no-in-prison-courses-message')
 
-  CAQ_no_completed_in_prison_courses_message = (): PageElement =>
-    cy.get('[data-qa=no-completed-in-prison-courses-message]')
+  CAQ_no_completed_in_prison_courses_message = (): PageElement => cy.getDataQa('no-completed-in-prison-courses-message')
 
   CAQ_no_completed_in_prison_courses_in_last_12_months_message = (): PageElement =>
-    cy.get('[data-qa=no-completed-in-prison-courses-in-last-12-months-message]')
+    cy.getDataQa('no-completed-in-prison-courses-in-last-12-months-message')
 
-  CAQ_view_all_in_prison_courses_link = (): PageElement => cy.get('[data-qa=link-to-view-all-in-prison-courses]')
+  CAQ_view_all_in_prison_courses_link = (): PageElement => cy.getDataQa('link-to-view-all-in-prison-courses')
 
-  CAQ_curious_unavailable_message = (): PageElement =>
-    cy.get('#courses-and-qualifications [data-qa=curious-unavailable-message]')
+  CAQ_curious_unavailable_message = (): PageElement => this.CAQ_card().findDataQa('curious-unavailable-message')
 
   // WAA = Work and activities card
   workAndActivities = () => {
-    const cardData = (dataQa: string) => cy.get('[data-qa=work-and-activities]').findDataQa(dataQa)
+    const cardData = (dataQa: string) => cy.getDataQa('work-and-activities').findDataQa(dataQa)
     return {
       currentActivities: (activityNumber: number) => ({
         activity: () =>
@@ -68,7 +66,7 @@ export default class WorkAndSkillsPage extends Page {
     cy.get('#employability-skills > .hmpps-summary-card__body [data-qa=lwp-unavailable-message]')
 
   // Goals card
-  GoalsInfo = (): PageElement => cy.get('[data-qa="goals-info-text"]')
+  GoalsInfo = (): PageElement => cy.getDataQa('goals-info-text')
 
   LwpGoalsSummary = (): PageElement => cy.getDataQa('lwp-goals')
 

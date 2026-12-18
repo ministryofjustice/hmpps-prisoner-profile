@@ -1,15 +1,23 @@
 import Page from '../../pages/page'
+import JustifyAccessPage from '../../pages/justifyAccessPage'
 import NotFoundPage from '../../pages/notFoundPage'
 import WorkAndSkillsPage from '../../pages/workAndSkillsPage'
 import { Role } from '../../../server/data/enums/role'
 import type Prisoner from '../../../server/data/interfaces/prisonerSearchApi/Prisoner'
-import { mockCaseLoad } from '../../../server/data/localMockData/caseLoad'
 import { permissionsTests } from '../permissionsTests'
 
 const prisonerNumber = 'G6123VU'
 
 const visitWorkAndSkillsPage = ({ failOnStatusCode = true } = {}) => {
   cy.signIn({ failOnStatusCode, redirectPath: `/prisoner/${prisonerNumber}/work-and-skills` })
+}
+
+const visitHighProfileWorkAndSkillsPage = () => {
+  cy.task('stubCheckHighProfilePrisoners', {
+    prisonerNumbersToCheck: [prisonerNumber],
+    highProfilePrisoners: [prisonerNumber],
+  })
+  cy.visit(`/prisoner/${prisonerNumber}/work-and-skills`)
 }
 
 context('Work and skills page', () => {
@@ -27,10 +35,24 @@ context('Work and skills page', () => {
     beforeEach(() => {
       cy.task('reset')
       cy.setupUserAuth({ roles: [Role.PrisonUser, Role.GlobalSearch] })
-      cy.setupComponentsData({ caseLoads: [mockCaseLoad('ZZZ')] })
-      cy.setupBannerStubs({ prisonerNumber })
+      cy.setupComponentsData()
+      cy.setupBannerStubs({ prisonerNumber, prisonerDataOverrides: { prisonId: 'ZZZ' } })
       cy.setupWorkAndSkillsPageStubs({ prisonerNumber })
       visitWorkAndSkillsPage()
+    })
+
+    it('Work and skills page is displayed', () => {
+      const workAndSkillsPage = Page.verifyOnPage(WorkAndSkillsPage)
+      workAndSkillsPage.main().should('be.visible')
+    })
+
+    it('Work and skills page is inaccessible for a high-profile prisoner', () => {
+      visitHighProfileWorkAndSkillsPage()
+
+      const justifyAccessPage = Page.verifyOnPage(JustifyAccessPage)
+      justifyAccessPage.submitJustification('Need to check active alerts')
+
+      Page.verifyOnPage(NotFoundPage)
     })
 
     it('Doesn’t dislpay the link to the 7 day schedule', () => {
@@ -49,7 +71,14 @@ context('Work and skills page', () => {
     })
 
     it('Work and skills page is displayed', () => {
-      cy.request(`/prisoner/${prisonerNumber}/work-and-skills`).its('body').should('contain', 'Work and skills')
+      const workAndSkillsPage = Page.verifyOnPage(WorkAndSkillsPage)
+      workAndSkillsPage.main().should('be.visible')
+    })
+
+    it('Work and skills page is displayed for a high-profile prisoner', () => {
+      visitHighProfileWorkAndSkillsPage()
+      const workAndSkillsPage = Page.verifyOnPage(WorkAndSkillsPage)
+      workAndSkillsPage.main().should('be.visible')
     })
 
     it('should contain elements with CSS classes linked to Google Analytics', () => {
@@ -81,12 +110,49 @@ context('Work and skills page', () => {
         workAndSkillsPage.sidebar().contains('a', 'Functional skills')
       })
     })
+  })
 
-    context('Main', () => {
-      it('Main block is displayed', () => {
-        const workAndSkillsPage = Page.verifyOnPage(WorkAndSkillsPage)
-        workAndSkillsPage.main().should('exist')
-      })
+  context('With a prisoner who was released', () => {
+    beforeEach(() => {
+      cy.task('reset')
+      cy.setupUserAuth({ roles: [Role.PrisonUser, Role.InactiveBookings] })
+      cy.setupComponentsData()
+      cy.setupBannerStubs({ prisonerNumber, prisonerDataOverrides: { prisonId: 'OUT' } })
+      cy.setupWorkAndSkillsPageStubs({ prisonerNumber })
+      visitWorkAndSkillsPage()
+    })
+
+    it('Work and skills page is displayed', () => {
+      const workAndSkillsPage = Page.verifyOnPage(WorkAndSkillsPage)
+      workAndSkillsPage.main().should('be.visible')
+    })
+
+    it('Work and skills page is displayed for a high-profile prisoner', () => {
+      visitHighProfileWorkAndSkillsPage()
+      const workAndSkillsPage = Page.verifyOnPage(WorkAndSkillsPage)
+      workAndSkillsPage.main().should('be.visible')
+    })
+  })
+
+  context('With a prisoner being transferred', () => {
+    beforeEach(() => {
+      cy.task('reset')
+      cy.setupUserAuth({ roles: [Role.PrisonUser, Role.GlobalSearch, Role.InactiveBookings] })
+      cy.setupComponentsData()
+      cy.setupBannerStubs({ prisonerNumber, prisonerDataOverrides: { prisonId: 'TRN' } })
+      cy.setupWorkAndSkillsPageStubs({ prisonerNumber })
+      visitWorkAndSkillsPage()
+    })
+
+    it('Work and skills page is displayed', () => {
+      const workAndSkillsPage = Page.verifyOnPage(WorkAndSkillsPage)
+      workAndSkillsPage.main().should('be.visible')
+    })
+
+    it('Work and skills page is displayed for a high-profile prisoner', () => {
+      visitHighProfileWorkAndSkillsPage()
+      const workAndSkillsPage = Page.verifyOnPage(WorkAndSkillsPage)
+      workAndSkillsPage.main().should('be.visible')
     })
   })
 })

@@ -122,11 +122,11 @@ Cypress.Commands.add('setupWorkAndSkillsPageStubs', ({ prisonerNumber, emptyStat
 })
 
 Cypress.Commands.add('getDataQa', id => {
-  return cy.get(`[data-qa=${id}]`)
+  return cy.get(`[data-qa="${id}"]`)
 })
 
-Cypress.Commands.add('findDataQa', { prevSubject: true }, (subject, id) => {
-  return subject.find(`[data-qa=${id}]`)
+Cypress.Commands.add('findDataQa', { prevSubject: true }, (subject: Cypress.Chainable<HTMLElement>, id) => {
+  return subject.find(`[data-qa="${id}"]`)
 })
 
 Cypress.Commands.add('setupOffencesPageSentencedStubs', ({ prisonerNumber, bookingId }) => {

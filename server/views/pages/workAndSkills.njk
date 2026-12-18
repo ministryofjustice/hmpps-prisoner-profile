@@ -1,6 +1,8 @@
-{% from "../macros/sidebarNav.njk" import sidebarNav %}
-{% from "../macros/hmppsError.njk" import hmppsError %}
 {% extends "./index.njk" %}
+
+{% from "macros/sidebarNav.njk" import sidebarNav %}
+{% from "macros/hmppsError.njk" import hmppsError %}
+
 {% block body %}
   {% if pageHasApiErrors and useCustomErrorBanner %}
     <div class="govuk-grid-row">
@@ -8,6 +10,8 @@
     </div>
   {% endif %}
   {% set prisonNamesById = prisonNamesById.value if prisonNamesById.isFulfilled() else {} %}
+
+  {% set heading = "Work and skills" %}
 
   {% set sidebar %}
     {{ sidebarNav([
@@ -20,33 +24,14 @@
   {% endset %}
 
   {% set content %}
-    <div class="govuk-grid-row" data-qa="courses-and-qualifications">
-      <div class="govuk-grid-column-full">
-        {% include "../partials/workAndSkillsPage/functionalSkills/index.njk" %}
-      </div>
-    </div>
-    <div class="govuk-grid-row">
-      <div class="govuk-grid-column-full">
-        {% include "../partials/workAndSkillsPage/inPrisonCoursesAndQualifications/index.njk" %}
-      </div>
-    </div>
-    <div class="govuk-grid-row">
-      <div class="govuk-grid-column-full">
-        {% include "../partials/workAndSkillsPage/workAndActivities.njk" %}
-      </div>
-    </div>
-    <div class="govuk-grid-row">
-      <div class="govuk-grid-column-full">
-        {% include "../partials/workAndSkillsPage/goals/index.njk" %}
-      </div>
-    </div>
-    <div class="govuk-grid-row">
-      <div class="govuk-grid-column-full">
-        {% include "../partials/workAndSkillsPage/employabilitySkills/lwpEmployabilitySkills.njk" %}
-      </div>
+    <div data-qa="work-and-skills">
+      {% include "partials/workAndSkillsPage/functionalSkills/index.njk" %}
+      {% include "partials/workAndSkillsPage/inPrisonCoursesAndQualifications/index.njk" %}
+      {% include "partials/workAndSkillsPage/workAndActivities.njk" %}
+      {% include "partials/workAndSkillsPage/goals/index.njk" %}
+      {% include "partials/workAndSkillsPage/employabilitySkills/lwpEmployabilitySkills.njk" %}
     </div>
   {% endset %}
 
-  {% set heading = "Work and skills" %}
-  {% include "../partials/sidebarPageLayout.njk" %}
+  {% include "partials/sidebarPageLayout.njk" %}
 {% endblock %}
