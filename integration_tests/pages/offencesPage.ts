@@ -14,9 +14,9 @@ export default class OffencesPage extends Page {
 
   showAllText = (): PageElement => cy.get('.govuk-accordion__show-all-text')
 
-  sectionHeading = (): PageElement => cy.get('[data-qa=accordion-section-header]')
+  sectionHeading = (): PageElement => cy.getDataQa('accordion-section-header')
 
-  sectionSummary = (): PageElement => cy.get('[data-qa=accordion-section-summary]')
+  sectionSummary = (): PageElement => cy.getDataQa('accordion-section-summary')
 
   sectionToggleText = (): PageElement => cy.get('.govuk-accordion__section-toggle-text')
 
