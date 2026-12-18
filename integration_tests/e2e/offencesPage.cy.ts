@@ -32,11 +32,6 @@ context('Offences Page Sentenced', () => {
     cy.setupOffencesPageSentencedStubs({ prisonerNumber, bookingId: 1102484 })
   })
 
-  it('Offences page is displayed', () => {
-    visitOffencesPage()
-    cy.request(`/prisoner/${prisonerNumber}/offences`).its('body').should('contain', 'Offences')
-  })
-
   it('should contain elements with CSS classes linked to Google Analytics', () => {
     visitOffencesPage()
     cy.get('.info__links').should('exist')

@@ -123,7 +123,7 @@ context('When signed in', () => {
     })
 
     it('Personal page should go to 404 not found page', () => {
-      cy.visit(`/prisoner/asudhsdudhid/personal`, { failOnStatusCode: false })
+      cy.visit('/prisoner/asudhsdudhid/personal', { failOnStatusCode: false })
       Page.verifyOnPage(NotFoundPage)
     })
   })
@@ -145,7 +145,8 @@ context('When signed in', () => {
     })
 
     it('displays the personal details page', () => {
-      cy.request('/prisoner/G6123VU/personal').its('body').should('contain', 'Personal')
+      const page = Page.verifyOnPage(PersonalPage)
+      page.personalContent.should('be.visible')
     })
 
     it('should contain elements with CSS classes linked to Google Analytics', () => {

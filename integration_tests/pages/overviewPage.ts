@@ -10,23 +10,23 @@ export default class OverviewPage extends Page {
     return cy.get('.dps-banner')
   }
 
-  headerChangeLocation = (): PageElement => cy.get('[data-qa=header-change-location]')
+  headerChangeLocation = (): PageElement => cy.getDataQa('header-change-location')
 
   // Mini Summary
 
-  moneyVisitsNonAssociationsGroup = (): PageElement => cy.get('[data-qa=overview-mini-summary-group-a]').first()
+  moneyVisitsNonAssociationsGroup = (): PageElement => cy.getDataQa('overview-mini-summary-group-a')
 
   moneyVisitsNonAssociationsGroup_MacroHeader = (): PageElement =>
     cy.get('[data-qa=overview-mini-summary-group-a] [data-qa=summary-header]').first()
 
-  moneyCard = (): PageElement => cy.get('[data-qa=overview-mini-summary-group-a]').find('#money')
+  moneyCard = (): PageElement => this.moneyVisitsNonAssociationsGroup().find('#money')
 
-  visitsCard = (): PageElement => cy.get('[data-qa=overview-mini-summary-group-a]').find('#visits')
+  visitsCard = (): PageElement => this.moneyVisitsNonAssociationsGroup().find('#visits')
 
-  nonAssociationsCard = (): PageElement => cy.get('[data-qa=overview-mini-summary-group-a]').find(' #non-associations')
+  nonAssociationsCard = (): PageElement => this.moneyVisitsNonAssociationsGroup().find(' #non-associations')
 
   nonAssociations = () => ({
-    table: (): PageElement => cy.get('[data-qa=non-associations-table]'),
+    table: (): PageElement => cy.getDataQa('non-associations-table'),
     rows: (): PageElement => this.nonAssociations().table().get('tr'),
     row: (rowNumber: number) => {
       const row = this.nonAssociations().table().find('tr').eq(rowNumber).find('th, td')
@@ -39,10 +39,10 @@ export default class OverviewPage extends Page {
     },
   })
 
-  contactsGroup = (): PageElement => cy.get('[data-qa=overview-mini-summary-group-b]').first()
+  contactsGroup = (): PageElement => cy.getDataQa('overview-mini-summary-group-b')
 
   externalContacts = () => {
-    const card = (): PageElement => cy.get('[data-qa=overview-mini-summary-group-b]').find('#external-contacts')
+    const card = (): PageElement => this.contactsGroup().find('#external-contacts')
     return {
       card,
       officialHeading: (): PageElement => card().findDataQa('external-contacts-bottom-label'),
@@ -53,7 +53,7 @@ export default class OverviewPage extends Page {
     }
   }
 
-  staffContacts = (): PageElement => cy.get('[data-qa=overview-mini-summary-group-b]').find('#staff-contacts')
+  staffContacts = (): PageElement => this.contactsGroup().find('#staff-contacts')
 
   resettlementWorkerName = (): PageElement => cy.get('[data-qa=staff-contacts] dl div:nth-child(7) dd')
 
@@ -61,12 +61,12 @@ export default class OverviewPage extends Page {
 
   secondaryPomName = (): PageElement => cy.get('[data-qa=staff-contacts] dl div:nth-child(5) dd')
 
-  miniSummaryGroupC = (): PageElement => cy.get('[data-qa=overview-mini-summary-group-c]').first()
+  miniSummaryGroupC = (): PageElement => cy.getDataQa('overview-mini-summary-group-c')
 
-  miniSummaryGroupD = (): PageElement => cy.get('[data-qa=overview-mini-summary-group-d]').first()
+  miniSummaryGroupD = (): PageElement => cy.getDataQa('overview-mini-summary-group-d')
 
   miniSummaryCard = (group: string, id: string): PageElement =>
-    cy.get(`[data-qa="overview-mini-summary-group-${group}"]`).find(`#${id}`)
+    cy.getDataQa(`overview-mini-summary-group-${group}`).find(`#${id}`)
 
   adjudicationsSummary = (): PageElement => this.miniSummaryCard('c', 'adjudications')
 
@@ -96,23 +96,23 @@ export default class OverviewPage extends Page {
 
   schedule = () => ({
     morning: () => ({
-      column: (): PageElement => cy.get('[data-qa=morning-schedule]'),
+      column: (): PageElement => cy.getDataQa('morning-schedule'),
       item: (itemNumber: number): PageElement =>
-        this.schedule().morning().column().find('[data-qa=schedule-item]').eq(itemNumber),
+        this.schedule().morning().column().findDataQa('schedule-item').eq(itemNumber),
     }),
     afternoon: () => ({
-      column: (): PageElement => cy.get('[data-qa=afternoon-schedule]'),
+      column: (): PageElement => cy.getDataQa('afternoon-schedule'),
       item: (itemNumber: number): PageElement =>
-        this.schedule().afternoon().column().find('[data-qa=schedule-item]').eq(itemNumber),
+        this.schedule().afternoon().column().findDataQa('schedule-item').eq(itemNumber),
     }),
     evening: () => ({
-      column: (): PageElement => cy.get('[data-qa=evening-schedule]'),
+      column: (): PageElement => cy.getDataQa('evening-schedule'),
       item: (itemNumber: number): PageElement =>
-        this.schedule().evening().column().find('[data-qa=schedule-item]').eq(itemNumber),
+        this.schedule().evening().column().findDataQa('schedule-item').eq(itemNumber),
     }),
   })
 
-  prisonerPhotoLink = (): PageElement => cy.get('[data-qa=prisoner-photo-link]')
+  prisonerPhotoLink = (): PageElement => cy.getDataQa('prisoner-photo-link')
 
   // Statuses
 
@@ -120,26 +120,26 @@ export default class OverviewPage extends Page {
 
   // Sidebar
   sideBar = () => ({
-    visible: (): PageElement => cy.get('[data-qa="visible-overview-side-bar"]'),
-    hidden: (): PageElement => cy.get('[data-qa="hidden-overview-side-bar"]'),
+    visible: (): PageElement => cy.getDataQa('visible-overview-side-bar'),
+    hidden: (): PageElement => cy.getDataQa('hidden-overview-side-bar'),
 
     actions: () => ({
-      addCaseNoteActionLink: (): PageElement => cy.get('[data-qa=add-case-note-action-link]'),
-      calculateReleaseDatesActionLink: (): PageElement => cy.get('[data-qa=calculate-release-dates-action-link]'),
-      addAppointmentActionLink: (): PageElement => cy.get('[data-qa=add-appointment-action-link]'),
-      reportUseOfForceActionLink: (): PageElement => cy.get('[data-qa=report-use-of-force-action-link]'),
-      referToPathfinderActionLink: (): PageElement => cy.get('[data-qa=refer-to-pathfinder-action-link]'),
-      addToSocActionLink: (): PageElement => cy.get('[data-qa=add-to-soc-action-link]'),
-      manageCategoryActionLink: (): PageElement => cy.get('[data-qa=manage-category-action-link]'),
-      manageActivityAllocationsActionLink: (): PageElement => cy.get('[data-qa=manage-allocations-link]'),
+      addCaseNoteActionLink: (): PageElement => cy.getDataQa('add-case-note-action-link'),
+      calculateReleaseDatesActionLink: (): PageElement => cy.getDataQa('calculate-release-dates-action-link'),
+      addAppointmentActionLink: (): PageElement => cy.getDataQa('add-appointment-action-link'),
+      reportUseOfForceActionLink: (): PageElement => cy.getDataQa('report-use-of-force-action-link'),
+      referToPathfinderActionLink: (): PageElement => cy.getDataQa('refer-to-pathfinder-action-link'),
+      addToSocActionLink: (): PageElement => cy.getDataQa('add-to-soc-action-link'),
+      manageCategoryActionLink: (): PageElement => cy.getDataQa('manage-category-action-link'),
+      manageActivityAllocationsActionLink: (): PageElement => cy.getDataQa('manage-allocations-link'),
       addKeyWorkerSessionActionLink: (): PageElement => cy.getDataQa('add-key-worker-session-action-link'),
       addTemporaryAbsenceLink: (): PageElement => cy.getDataQa('add-temporary-absence-link'),
     }),
 
     moreInfo: () => ({
-      probationDocumentsInfoLink: (): PageElement => cy.get('[data-qa=probation-documents-info-link]'),
-      pathfinderProfileInfoLink: (): PageElement => cy.get('[data-qa=pathfinder-profile-info-link]'),
-      socProfileInfoLink: (): PageElement => cy.get('[data-qa=soc-profile-info-link]'),
+      probationDocumentsInfoLink: (): PageElement => cy.getDataQa('probation-documents-info-link'),
+      pathfinderProfileInfoLink: (): PageElement => cy.getDataQa('pathfinder-profile-info-link'),
+      socProfileInfoLink: (): PageElement => cy.getDataQa('soc-profile-info-link'),
     }),
   })
 
@@ -153,7 +153,7 @@ export default class OverviewPage extends Page {
       '[data-qa="overview-offences"] > .hmpps-summary-card > .hmpps-summary-card__body > .govuk-grid-row > .govuk-grid-column-full',
     )
 
-  mainOffence = (): PageElement => cy.get('[data-qa="overview-main-offence"]')
+  mainOffence = (): PageElement => cy.getDataQa('overview-main-offence')
 
   imprisonmentStatusLabel = (): PageElement =>
     cy.get(
@@ -165,19 +165,19 @@ export default class OverviewPage extends Page {
       '[data-qa="overview-offences"] > .hmpps-summary-card > .hmpps-summary-card__body > .govuk-grid-row > .govuk-grid-column-full > :nth-child(5)',
     )
 
-  viewAllOffencesLink = (): PageElement => cy.get('[data-qa="overview-offences-view-all"]')
+  viewAllOffencesLink = (): PageElement => cy.getDataQa('overview-offences-view-all')
 
   // Not on remand
-  overviewConfirmedReleaseLabel = (): PageElement => cy.get('[data-qa="overview-confirmed-release-label"]')
+  overviewConfirmedReleaseLabel = (): PageElement => cy.getDataQa('overview-confirmed-release-label')
 
-  overviewConfirmedRelease = (): PageElement => cy.get('[data-qa="overview-confirmed-release"]')
+  overviewConfirmedRelease = (): PageElement => cy.getDataQa('overview-confirmed-release')
 
-  overviewConditionalReleaseLabel = (): PageElement => cy.get('[data-qa="overview-conditional-release-label"]')
+  overviewConditionalReleaseLabel = (): PageElement => cy.getDataQa('overview-conditional-release-label')
 
-  overviewConditionalRelease = (): PageElement => cy.get('[data-qa="overview-conditional-release"]')
+  overviewConditionalRelease = (): PageElement => cy.getDataQa('overview-conditional-release')
 
   // On remand
-  nextAppearanceDate = (): PageElement => cy.get('[data-qa="overview-next-court-appearance"]')
+  nextAppearanceDate = (): PageElement => cy.getDataQa('overview-next-court-appearance')
 
   get alertModal(): PageElement<HTMLDivElement> {
     return cy.get('[data-module="hmpps-modal"]')
@@ -197,16 +197,16 @@ export default class OverviewPage extends Page {
 
   // Confirmed release dates for users without calculate release date permissions.
   confirmedReleaseDateNonCalculate = () => ({
-    card: (): PageElement => cy.get('[data-qa="confirmed-release-date-non-calculate"]'),
-    releaseDateLabel: (): PageElement => cy.get('[data-qa="confirmed-release-date-label"]'),
-    releaseDateValue: (): PageElement => cy.get('[data-qa="confirmed-release-date-value"]'),
-    noReleaseDateMessage: (): PageElement => cy.get('[data-qa="confirmed-release-date-none"]'),
+    card: (): PageElement => cy.getDataQa('confirmed-release-date-non-calculate'),
+    releaseDateLabel: (): PageElement => cy.getDataQa('confirmed-release-date-label'),
+    releaseDateValue: (): PageElement => cy.getDataQa('confirmed-release-date-value'),
+    noReleaseDateMessage: (): PageElement => cy.getDataQa('confirmed-release-date-none'),
     viewCourtCaseLink: (): PageElement => cy.contains('View court case, offence and all release date information'),
   })
 
   courtCasesAndReleaseDates = () => ({
-    card: (): PageElement => cy.get('[data-qa="court-cases-release-dates"]'),
-    courtCasesCount: (): PageElement => cy.get('[data-qa="overview-court-cases-count"]'),
+    card: (): PageElement => cy.getDataQa('court-cases-release-dates'),
+    courtCasesCount: (): PageElement => cy.getDataQa('overview-court-cases-count'),
     nextCourtAppearance: () => ({
       caseReference: (): PageElement =>
         cy.get(

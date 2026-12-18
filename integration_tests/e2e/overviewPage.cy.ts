@@ -114,10 +114,6 @@ context('Overview Page', () => {
       visitOverviewPage()
     })
 
-    it('Overview page is displayed', () => {
-      cy.request('/prisoner/G6123VU').its('body').should('contain', 'Overview')
-    })
-
     it('should contain elements with CSS classes linked to Google Analytics', () => {
       cy.get('.info__links').should('exist')
       cy.get('.hmpps-profile-tab-links').should('exist')
