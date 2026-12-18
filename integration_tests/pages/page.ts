@@ -1,3 +1,6 @@
+import MainProfileBanner from './pageElements/mainProfileBanner'
+import MiniProfileBanner from './pageElements/miniProfileBanner'
+
 export type PageElement<Element = HTMLElement> = Cypress.Chainable<JQuery<Element>>
 
 export default abstract class Page {
@@ -32,4 +35,12 @@ export default abstract class Page {
   flashMessage = (): PageElement<HTMLDivElement> => cy.get('.hmpps-flash-message')
 
   errorMessage = (): PageElement<HTMLDivElement> => cy.get('.govuk-error-summary')
+
+  get miniProfileBanner() {
+    return new MiniProfileBanner()
+  }
+
+  get mainProfileBanner() {
+    return new MainProfileBanner()
+  }
 }

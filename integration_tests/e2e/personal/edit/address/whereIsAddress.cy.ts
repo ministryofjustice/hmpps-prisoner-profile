@@ -23,7 +23,7 @@ context('Where is Address Page', () => {
   })
 
   context('Permissions', () => {
-    it('Doesnt let the user access if they dont have the permissions', () => {
+    it('Doesn’t let the user access if they dont have the permissions', () => {
       cy.setupUserAuth({ roles: [Role.PrisonUser] })
 
       cy.signIn({ redirectPath: '/prisoner/G6123VU/personal/where-is-address', failOnStatusCode: false })
@@ -37,8 +37,7 @@ context('Where is Address Page', () => {
     })
 
     it('should display the mini banner with prisoner details', () => {
-      page.miniBanner().card().should('exist')
-      page.miniBanner().name().should('contain.text', 'Saunders, John')
+      page.miniProfileBanner.shouldShowFor('Saunders, John', prisonerNumber)
     })
 
     it('should redirect to /find-uk-address', () => {

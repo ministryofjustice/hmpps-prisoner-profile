@@ -21,5 +21,5 @@ export default class AddAlertPage extends Page {
 
   duplicateAlertError = (): PageElement => cy.get('[data-qa=duplicate-alert-error]')
 
-  alertModal = (): PageElement => cy.get('#duplicate-alert-details')
+  duplicateAlertModal = (): PageElement<HTMLDivElement> => cy.get('#duplicate-alert-details')
 }

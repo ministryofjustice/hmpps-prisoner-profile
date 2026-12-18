@@ -1,8 +1,9 @@
 import Page from '../../pages/page'
 import AlertsPage from '../../pages/alertsPage'
+import AddMoreDetailsPage from '../../pages/addMoreDetailsPage'
 import NotFoundPage from '../../pages/notFoundPage'
 import { Role } from '../../../server/data/enums/role'
-import AddMoreDetailsPage from '../../pages/addMoreDetailsPage'
+import { mockCaseLoad } from '../../../server/data/localMockData/caseLoad'
 
 const visitAlertsPage = (): AlertsPage => {
   cy.signIn({ redirectPath: '/prisoner/G6123VU/alerts/active' })
@@ -91,17 +92,7 @@ context('Add More Details Page', () => {
       beforeEach(() => {
         cy.task('reset')
         cy.setupUserAuth({ roles: [Role.PrisonUser, Role.GlobalSearch] })
-        cy.setupComponentsData({
-          caseLoads: [
-            {
-              caseloadFunction: '',
-              caseLoadId: 'ZZZ',
-              currentlyActive: true,
-              description: '',
-              type: '',
-            },
-          ],
-        })
+        cy.setupComponentsData({ caseLoads: [mockCaseLoad('ZZZ')] })
         cy.task('stubGetAlertTypes')
       })
 

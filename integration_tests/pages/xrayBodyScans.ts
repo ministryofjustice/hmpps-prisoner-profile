@@ -21,8 +21,8 @@ export default class XrayBodyScans extends Page {
     return this.bodyScansTable.find<HTMLTableRowElement>('tbody tr').then($rows =>
       $rows
         .map((_index, row) => ({
-          date: row.querySelector('td:first-child').textContent.trim(),
-          comments: row.querySelector('td:last-child').textContent.trim(),
+          date: row.querySelector('td:first-child')?.textContent?.trim() ?? '',
+          comments: row.querySelector('td:last-child')?.textContent?.trim() ?? '',
         }))
         .toArray(),
     )

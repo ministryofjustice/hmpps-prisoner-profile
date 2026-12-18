@@ -1,10 +1,11 @@
 import Page from '../pages/page'
-import OverviewPage from '../pages/overviewPage'
-import { PrisonerMockDataA } from '../../server/data/localMockData/prisoner'
-import Prisoner from '../../server/data/interfaces/prisonerSearchApi/Prisoner'
 import DuplicateProfilesPage from '../pages/duplicateProfilesPage'
 import NotFoundPage from '../pages/notFoundPage'
+import OverviewPage from '../pages/overviewPage'
 import { Role } from '../../server/data/enums/role'
+import Prisoner from '../../server/data/interfaces/prisonerSearchApi/Prisoner'
+import { mockCaseLoad } from '../../server/data/localMockData/caseLoad'
+import { PrisonerMockDataA } from '../../server/data/localMockData/prisoner'
 import { prisonsKeyedByPrisonId } from '../../server/data/localMockData/prisonRegisterMockData'
 
 const specialPrisons: Record<string, { prisonName: string; locationDescription: string }> = {
@@ -42,7 +43,7 @@ const buildDuplicatePrisoners = (
   })
 }
 
-const nonMdiCaseLoad = [{ caseLoadId: 'ZZZ', currentlyActive: true, description: '', type: '', caseloadFunction: '' }]
+const nonMdiCaseLoad = [mockCaseLoad('ZZZ')]
 
 const verifyBannerOnOverviewPage = (bannerStatus: string) => {
   cy.signIn({ redirectPath: '/prisoner/G6123VU' })
@@ -56,9 +57,7 @@ const visitDuplicateProfilesPage = ({ failOnStatusCode = true } = {}) =>
 const visitAndVerifyDuplicateProfilesPage = ({ failOnStatusCode = true } = {}) => {
   visitDuplicateProfilesPage({ failOnStatusCode })
   const page = Page.verifyOnPage(DuplicateProfilesPage, 'John Saunders')
-  page.miniBanner().card().should('be.visible')
-  page.miniBanner().name().should('contain.text', 'Saunders, John')
-  page.miniBanner().name().should('contain.text', 'G6123VU')
+  page.miniProfileBanner.shouldShowFor('Saunders, John', 'G6123VU')
   page.h1().should('contain.text', 'Possible duplicate profiles for John Saunders')
   cy.get('[data-qa="back-link"]').should('have.attr', 'href').should('include', `/prisoner/G6123VU`)
   return page

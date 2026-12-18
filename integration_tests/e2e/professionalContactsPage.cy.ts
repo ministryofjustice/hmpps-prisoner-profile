@@ -1,5 +1,6 @@
 import Page from '../pages/page'
 import ProfessionalContactsPage from '../pages/professionalContactsPage'
+import { mockCaseLoad } from '../../server/data/localMockData/caseLoad'
 import {
   mockContactDetailWithNotEntered,
   mockContactDetailYouthEstate,
@@ -108,17 +109,7 @@ context('Professional contacts list page - youth estate', () => {
   beforeEach(() => {
     cy.task('reset')
     cy.setupUserAuth()
-    cy.setupComponentsData({
-      caseLoads: [
-        {
-          caseloadFunction: '',
-          caseLoadId: 'WYI',
-          currentlyActive: true,
-          description: '',
-          type: '',
-        },
-      ],
-    })
+    cy.setupComponentsData({ caseLoads: [mockCaseLoad('WYI')] })
     cy.task('stubPrisonerData', { prisonerNumber: 'G6123VU', overrides: { prisonId: 'WYI' } })
     cy.task('stubGetOffenderContacts', mockContactDetailYouthEstate)
     cy.task('stubPersonAddresses', [])

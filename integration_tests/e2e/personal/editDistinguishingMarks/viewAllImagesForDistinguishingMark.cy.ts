@@ -32,8 +32,8 @@ context('View all images for a distinguishing mark', () => {
         `John Saunders’ left arm tattoo photos`,
       )
 
-      page.miniBanner().name().should('be.visible')
-      page.miniBanner().card().should('be.visible')
+      // TODO: unlike all other pages, the mini banner here does not show surname first
+      page.miniProfileBanner.shouldShowFor('John Saunders', prisonerNumber)
     })
 
     it('Displays the distinguishing mark details', () => {

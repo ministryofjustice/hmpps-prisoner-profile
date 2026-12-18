@@ -1,9 +1,11 @@
 import Page from '../pages/page'
+import NotFoundPage from '../pages/notFoundPage'
 import OverviewPage from '../pages/overviewPage'
 import { Role } from '../../server/data/enums/role'
-import { permissionsTests } from './permissionsTests'
-import NotFoundPage from '../pages/notFoundPage'
+import type Prisoner from '../../server/data/interfaces/prisonerSearchApi/Prisoner'
 import type { ErrorResponse } from '../../server/data/interfaces/xRayBodyScansApi'
+import { mockCaseLoad } from '../../server/data/localMockData/caseLoad'
+import { componentsServicesMock } from '../../server/data/localMockData/componentApi/componentsMock'
 import {
   mockContactDetailStaffContacts,
   mockContactDetailYouthEstate,
@@ -15,8 +17,7 @@ import {
   mockScanResponse,
   mockScanSummaryResponse,
 } from '../../server/data/localMockData/xRayBodyScansMock'
-import IndexPage from '../pages'
-import { componentsServicesMock } from '../../server/data/localMockData/componentApi/componentsMock'
+import { permissionsTests } from './permissionsTests'
 
 const visitOverviewPage = ({ failOnStatusCode = true } = {}) => {
   cy.signIn({ failOnStatusCode, redirectPath: '/prisoner/G6123VU' })
@@ -35,7 +36,7 @@ const visitOverviewPageOnRemand = (): OverviewPage => {
 context('Overview Page', () => {
   context('Permissions', () => {
     const prisonerNumber = 'G6123VU'
-    const visitPage = prisonerDataOverrides => {
+    const visitPage = (prisonerDataOverrides: Partial<Prisoner>) => {
       cy.setupOverviewPageStubs({ prisonerNumber, bookingId: 1102484, prisonerDataOverrides })
       visitOverviewPage({ failOnStatusCode: false })
     }
@@ -51,15 +52,7 @@ context('Overview Page', () => {
         cy.setupOverviewPageStubs({
           prisonerNumber: 'G6123VU',
           bookingId: 1102484,
-          caseLoads: [
-            {
-              caseloadFunction: '',
-              caseLoadId: 'ZZZ',
-              currentlyActive: true,
-              description: '',
-              type: '',
-            },
-          ],
+          caseLoads: [mockCaseLoad('ZZZ')],
         })
         visitOverviewPage()
       })
@@ -121,10 +114,6 @@ context('Overview Page', () => {
       visitOverviewPage()
     })
 
-    it('Overview page is displayed', () => {
-      cy.request('/prisoner/G6123VU').its('body').should('contain', 'Overview')
-    })
-
     it('should contain elements with CSS classes linked to Google Analytics', () => {
       cy.get('.info__links').should('exist')
       cy.get('.hmpps-profile-tab-links').should('exist')
@@ -133,7 +122,7 @@ context('Overview Page', () => {
 
     it('Displays the overview tab as active', () => {
       const overviewPage = Page.verifyOnPage(OverviewPage)
-      overviewPage.activeTab().should('contain', 'Overview')
+      overviewPage.mainProfileBanner.activeTab.should('contain.text', 'Overview')
     })
 
     context('Mini Summary A', () => {
@@ -943,7 +932,7 @@ context('Overview Page', () => {
           cy.setupOverviewPageStubs({
             prisonerNumber: 'G6123VU',
             bookingId: 1102484,
-            caseLoads: [{ caseLoadId: 'HLI', currentlyActive: true, description: '', type: '', caseloadFunction: '' }],
+            caseLoads: [mockCaseLoad('HLI')],
           })
           cy.task('stubGetNextCourtEvent', { bookingId: 1102484, resp: {} })
         }
@@ -1083,15 +1072,7 @@ context('Overview Page', () => {
         prisonerNumber: 'G6123VU',
         bookingId: 1102484,
         prisonerDataOverrides: { prisonId: 'WYI' },
-        caseLoads: [
-          {
-            caseloadFunction: '',
-            caseLoadId: 'WYI',
-            currentlyActive: true,
-            description: '',
-            type: '',
-          },
-        ],
+        caseLoads: [mockCaseLoad('WYI')],
       })
       cy.task('stubGetOffenderContacts', mockContactDetailYouthEstate)
       visitOverviewPage()
@@ -1119,15 +1100,7 @@ context('Overview Page', () => {
         prisonerNumber: 'G6123VU',
         bookingId: 1102484,
         prisonerDataOverrides: { prisonId: 'FYI' },
-        caseLoads: [
-          {
-            caseLoadId: 'FYI',
-            currentlyActive: true,
-            description: 'Feltham A',
-            type: '',
-            caseloadFunction: '',
-          },
-        ],
+        caseLoads: [mockCaseLoad('FYI', 'Feltham A')],
         services: [],
       })
       visitOverviewPage()
@@ -1380,15 +1353,7 @@ context('Overview Page - Prisoner not found', () => {
         cy.setupOverviewPageStubs({
           prisonerNumber: 'G6123VU',
           bookingId: 1102484,
-          caseLoads: [
-            {
-              caseloadFunction: '',
-              caseLoadId: 'ZZZ',
-              currentlyActive: true,
-              description: '',
-              type: '',
-            },
-          ],
+          caseLoads: [mockCaseLoad('ZZZ')],
         })
       })
 
@@ -1500,8 +1465,8 @@ context('Court cases and release dates', () => {
     })
 
     it('Displays the feedback banner', () => {
-      const indexPage = new IndexPage()
-      indexPage.banner().should('contain.text', 'Banner')
+      const overviewPage = Page.verifyOnPage(OverviewPage)
+      overviewPage.dpsBanner.should('contain.text', 'Banner')
     })
   })
 

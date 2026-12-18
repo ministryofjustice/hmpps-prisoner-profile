@@ -1,6 +1,7 @@
 import type CaseLoad from '@ministryofjustice/hmpps-connect-dps-components/dist/types/CaseLoad'
 import type Component from '@ministryofjustice/hmpps-connect-dps-components/dist/types/Component'
 import type Service from '@ministryofjustice/hmpps-connect-dps-components/dist/types/Service'
+import { CaseLoadsDummyDataA } from '../caseLoad'
 
 export const componentsHeaderMock: Component = {
   html: '',
@@ -14,13 +15,7 @@ export const componentsFooterMock: Component = {
   javascript: [],
 }
 
-export const componentsCaseLoadMock: CaseLoad = {
-  caseLoadId: 'MDI',
-  currentlyActive: true,
-  description: '',
-  type: '',
-  caseloadFunction: '',
-}
+export const componentsCaseLoadMock: CaseLoad = CaseLoadsDummyDataA[0]
 
 export const componentsServicesMock: Service[] = [
   {

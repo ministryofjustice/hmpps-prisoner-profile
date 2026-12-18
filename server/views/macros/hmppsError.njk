@@ -1,6 +1,6 @@
 {% macro hmppsError(params) %}
     {%- if params.type === 'service-unavailable' -%}
-        <div class="dps-banner dps-banner__error{% if params.small %} dps-banner__small{% endif %}{% if params.classes %} {{ params.classes }}{% endif %}"{% if params.dataQa %} data-qa="{{ params.dataQa }}"{% endif %}>
+        <div class="dps-banner dps-banner__error {% if params.small %}dps-banner__small{% endif %} {% if params.classes %}{{ params.classes }}{% endif %}" {% if params.dataQa %}data-qa="{{ params.dataQa }}"{% endif %}>
             <p class="govuk-!-font-weight-bold{% if not params.small %} govuk-!-margin-bottom-1{% endif %}">{{ params.serviceName }} {{ params.isAre }} currently unavailable</p>
             <p>
                 {%- if params.text -%}

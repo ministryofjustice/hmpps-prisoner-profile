@@ -1,8 +1,9 @@
 import Page from '../../pages/page'
+import AddAlertPage from '../../pages/addAlertPage'
 import AlertsPage from '../../pages/alertsPage'
 import NotFoundPage from '../../pages/notFoundPage'
 import { Role } from '../../../server/data/enums/role'
-import AddAlertPage from '../../pages/addAlertPage'
+import { mockCaseLoad } from '../../../server/data/localMockData/caseLoad'
 
 const visitAlertsPage = (): AlertsPage => {
   cy.signIn({ redirectPath: '/prisoner/G6123VU/alerts/active' })
@@ -109,12 +110,12 @@ context('Add Alert Page', () => {
 
         it('should open the existing alert in a modal', () => {
           addAlertPage.duplicateAlertError().contains('View existing alert').click()
-          addAlertPage.alertModal().should('be.visible').and('contain.text', 'Alert details')
-          addAlertPage.alertModal().should('contain.text', 'AAA').and('contain.text', 'AAA111')
-          addAlertPage.alertModal().should('contain.text', 'Set fire to his cell while in a double cell')
-          addAlertPage.alertModal().should('contain.text', 'Start date').and('contain.text', '22 August 2011')
-          addAlertPage.alertModal().should('contain.text', 'End date').and('contain.text', '23 August 2199')
-          addAlertPage.alertModal().should('contain.text', 'Created by').and('contain.text', 'James T Kirk')
+          addAlertPage.duplicateAlertModal().should('be.visible').and('contain.text', 'Alert details')
+          addAlertPage.duplicateAlertModal().should('contain.text', 'AAA').and('contain.text', 'AAA111')
+          addAlertPage.duplicateAlertModal().should('contain.text', 'Set fire to his cell while in a double cell')
+          addAlertPage.duplicateAlertModal().should('contain.text', 'Start date').and('contain.text', '22 August 2011')
+          addAlertPage.duplicateAlertModal().should('contain.text', 'End date').and('contain.text', '23 August 2199')
+          addAlertPage.duplicateAlertModal().should('contain.text', 'Created by').and('contain.text', 'James T Kirk')
         })
 
         it('should navigate to add more details for the existing alert', () => {
@@ -128,17 +129,7 @@ context('Add Alert Page', () => {
       beforeEach(() => {
         cy.task('reset')
         cy.setupUserAuth({ roles: [Role.PrisonUser, Role.GlobalSearch] })
-        cy.setupComponentsData({
-          caseLoads: [
-            {
-              caseloadFunction: '',
-              caseLoadId: 'ZZZ',
-              currentlyActive: true,
-              description: '',
-              type: '',
-            },
-          ],
-        })
+        cy.setupComponentsData({ caseLoads: [mockCaseLoad('ZZZ')] })
         cy.task('stubGetAlertTypes')
       })
 

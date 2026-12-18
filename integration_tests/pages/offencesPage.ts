@@ -5,8 +5,6 @@ export default class OffencesPage extends Page {
     super('Offences')
   }
 
-  activeTab = (): PageElement => cy.get('[data-qa=active-tab]')
-
   sidebar = (): PageElement => cy.get('.hmpps-sidebar')
 
   courtCasesAndOffencesCard = (): PageElement => cy.get('#court-cases-sentence-details')

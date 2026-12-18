@@ -1,7 +1,8 @@
 import Page from '../pages/page'
-import NotFoundPage from '../pages/notFoundPage'
-import { accountBalancesMock } from '../../server/data/localMockData/miniSummaryMock'
 import MoneyPage from '../pages/moneyPage'
+import NotFoundPage from '../pages/notFoundPage'
+import { mockCaseLoad } from '../../server/data/localMockData/caseLoad'
+import { accountBalancesMock } from '../../server/data/localMockData/miniSummaryMock'
 
 const visitSpendsPage = ({ failOnStatusCode = true } = {}) => {
   cy.signIn({ failOnStatusCode, redirectPath: '/prisoner/G6123VU/money/spends' })
@@ -28,17 +29,7 @@ context('Money Pages - Permissions', () => {
     beforeEach(() => {
       cy.task('reset')
       cy.setupUserAuth()
-      cy.setupComponentsData({
-        caseLoads: [
-          {
-            caseloadFunction: '',
-            caseLoadId: 'ZZZ',
-            currentlyActive: true,
-            description: '',
-            type: '',
-          },
-        ],
-      })
+      cy.setupComponentsData({ caseLoads: [mockCaseLoad('ZZZ')] })
       cy.setupMoneyStubs({ prisonerNumber: 'G6123VU', bookingId: 1102484, prisonId: 'MDI' })
     })
 
@@ -52,17 +43,7 @@ context('Money Pages - Permissions', () => {
     beforeEach(() => {
       cy.task('reset')
       cy.setupUserAuth()
-      cy.setupComponentsData({
-        caseLoads: [
-          {
-            caseloadFunction: '',
-            caseLoadId: 'ZZZ',
-            currentlyActive: true,
-            description: '',
-            type: '',
-          },
-        ],
-      })
+      cy.setupComponentsData({ caseLoads: [mockCaseLoad('ZZZ')] })
       cy.setupMoneyStubs({ prisonerNumber: 'G6123VU', bookingId: 1102484, prisonId: 'MDI' })
     })
 
@@ -76,17 +57,7 @@ context('Money Pages - Permissions', () => {
     beforeEach(() => {
       cy.task('reset')
       cy.setupUserAuth()
-      cy.setupComponentsData({
-        caseLoads: [
-          {
-            caseloadFunction: '',
-            caseLoadId: 'ZZZ',
-            currentlyActive: true,
-            description: '',
-            type: '',
-          },
-        ],
-      })
+      cy.setupComponentsData({ caseLoads: [mockCaseLoad('ZZZ')] })
       cy.setupMoneyStubs({ prisonerNumber: 'G6123VU', bookingId: 1102484, prisonId: 'MDI' })
     })
 
@@ -100,17 +71,7 @@ context('Money Pages - Permissions', () => {
     beforeEach(() => {
       cy.task('reset')
       cy.setupUserAuth()
-      cy.setupComponentsData({
-        caseLoads: [
-          {
-            caseloadFunction: '',
-            caseLoadId: 'ZZZ',
-            currentlyActive: true,
-            description: '',
-            type: '',
-          },
-        ],
-      })
+      cy.setupComponentsData({ caseLoads: [mockCaseLoad('ZZZ')] })
       cy.setupMoneyStubs({ prisonerNumber: 'G6123VU', bookingId: 1102484, prisonId: 'MDI' })
     })
 

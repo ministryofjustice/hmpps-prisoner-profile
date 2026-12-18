@@ -1,4 +1,4 @@
-import Page, { PageElement } from '../../page'
+import Page, { type PageElement } from '../../page'
 
 export default class PrimaryOrPostalAddressPage extends Page {
   constructor(pageTitle: string) {
@@ -6,11 +6,6 @@ export default class PrimaryOrPostalAddressPage extends Page {
   }
 
   h1 = (): PageElement => cy.get('h1')
-
-  miniBanner = () => ({
-    card: (): PageElement => cy.get('.hmpps-mini-banner'),
-    name: (): PageElement => this.miniBanner().card().find('.hmpps-mini-banner__name'),
-  })
 
   addressLine = index => cy.get('.address-summary > p').eq(index)
 

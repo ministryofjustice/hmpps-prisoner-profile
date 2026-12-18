@@ -23,7 +23,6 @@ context('Prisoner schedule for this week ', () => {
 
   it('Prisoner schedule page is displayed', () => {
     prisonerSchedulePageUrl()
-    cy.request('/prisoner/G6123VU/schedule').its('body').should('contain', 'John Saunders’ schedule')
     const prisonerSchedulePage = Page.verifyOnPageWithTitle(PrisonerSchedulePage, 'Schedule')
 
     const dateRangeText = `${PrisonerScheduleThisWeekMock.days[0].date} to ${PrisonerScheduleThisWeekMock.days[6].date}`
@@ -40,7 +39,7 @@ context('Prisoner schedule for this week ', () => {
 })
 
 context('Prisoner schedule for next week', () => {
-  const prisonerSchedulePageUrl = () => {
+  const prisonerNextWeekSchedulePageUrl = () => {
     cy.signIn({ redirectPath: '/prisoner/G6123VU/schedule?when=nextWeek' })
   }
 
@@ -55,8 +54,7 @@ context('Prisoner schedule for next week', () => {
   })
 
   it('Prisoner schedule page is displayed', () => {
-    prisonerSchedulePageUrl()
-    cy.request('/prisoner/G6123VU/schedule?when=nextWeek').its('body').should('contain', 'John Saunders’ schedule')
+    prisonerNextWeekSchedulePageUrl()
     const prisonerSchedulePage = Page.verifyOnPageWithTitle(PrisonerSchedulePage, 'Schedule')
     const dateRangeText = `${PrisonerScheduleNextWeekMock.days[0].date} to ${PrisonerScheduleNextWeekMock.days[6].date}`
 

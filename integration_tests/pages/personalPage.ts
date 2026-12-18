@@ -5,12 +5,14 @@ export default class PersonalPage extends Page {
     super('Personal')
   }
 
-  activeTab = (): PageElement => cy.get('[data-qa=active-tab]')
+  get personalContent(): PageElement<HTMLDivElement> {
+    return cy.getDataQa('personal-content')
+  }
 
   sidebarLinks = (): PageElement => cy.get('.app-sidebar li > a')
 
   personalDetails = () => {
-    const cardData = dataQa => cy.get('[data-qa=personal-details]').find(`[data-qa=${dataQa}]`)
+    const cardData = (dataQa: string) => cy.getDataQa('personal-details').findDataQa(dataQa)
     return {
       fullName: (): PageElement => cardData('full-name'),
       aliases: () => ({
@@ -23,11 +25,11 @@ export default class PersonalPage extends Page {
         },
       }),
       languages: () => ({
-        spoken: (): PageElement => cardData('languages').find('[data-qa=spoken-language]'),
-        written: (): PageElement => cardData('languages').find('[data-qa=written-language]'),
+        spoken: (): PageElement => cardData('languages').findDataQa('spoken-language'),
+        written: (): PageElement => cardData('languages').findDataQa('written-language'),
         otherLanguages: (language: string) => ({
-          language: (): PageElement => cardData('languages').find(`[data-qa=other-language-${language}-key]`),
-          proficiency: (): PageElement => cardData('languages').find(`[data-qa=other-language-${language}]`),
+          language: (): PageElement => cardData('languages').findDataQa(`other-language-${language}-key`),
+          proficiency: (): PageElement => cardData('languages').findDataQa(`other-language-${language}`),
         }),
       }),
       dateOfBirth: () => cardData('date-of-birth'),
@@ -48,25 +50,25 @@ export default class PersonalPage extends Page {
       socialCareNeeded: () => cardData('social-care-needed'),
       youthOffender: () => cardData('youth-offender'),
       militaryRecords: () => ({
-        serviceNumber: (): PageElement => cardData('military-records').find('[data-qa=service-number]'),
-        branch: (): PageElement => cardData('military-records').find('[data-qa=branch]'),
-        unitNumber: (): PageElement => cardData('military-records').find('[data-qa=unit-number]'),
-        rank: (): PageElement => cardData('military-records').find('[data-qa=rank]'),
-        comments: (): PageElement => cardData('military-records').find('[data-qa=comments]'),
-        enlistmentDate: (): PageElement => cardData('military-records').find('[data-qa=enlistment-date]'),
-        enlistmentLocation: (): PageElement => cardData('military-records').find('[data-qa=enlistment-location]'),
-        conflict: (): PageElement => cardData('military-records').find('[data-qa=conflict]'),
-        disciplinaryAction: (): PageElement => cardData('military-records').find('[data-qa=disciplinary-action]'),
-        dischargeDate: (): PageElement => cardData('military-records').find('[data-qa=discharge-date]'),
-        dischargeLocation: (): PageElement => cardData('military-records').find('[data-qa=discharge-location]'),
-        dischargeDescription: (): PageElement => cardData('military-records').find('[data-qa=discharge-description]'),
-        lengthOfService: (): PageElement => cardData('military-records').find('[data-qa=length-of-service]'),
+        serviceNumber: (): PageElement => cardData('military-records').findDataQa('service-number'),
+        branch: (): PageElement => cardData('military-records').findDataQa('branch'),
+        unitNumber: (): PageElement => cardData('military-records').findDataQa('unit-number'),
+        rank: (): PageElement => cardData('military-records').findDataQa('rank'),
+        comments: (): PageElement => cardData('military-records').findDataQa('comments'),
+        enlistmentDate: (): PageElement => cardData('military-records').findDataQa('enlistment-date'),
+        enlistmentLocation: (): PageElement => cardData('military-records').findDataQa('enlistment-location'),
+        conflict: (): PageElement => cardData('military-records').findDataQa('conflict'),
+        disciplinaryAction: (): PageElement => cardData('military-records').findDataQa('disciplinary-action'),
+        dischargeDate: (): PageElement => cardData('military-records').findDataQa('discharge-date'),
+        dischargeLocation: (): PageElement => cardData('military-records').findDataQa('discharge-location'),
+        dischargeDescription: (): PageElement => cardData('military-records').findDataQa('discharge-description'),
+        lengthOfService: (): PageElement => cardData('military-records').findDataQa('length-of-service'),
       }),
     }
   }
 
   identityNumbers = () => {
-    const cardData = dataQa => cy.get('[data-qa=identity-numbers]').find(`[data-qa=${dataQa}]`)
+    const cardData = (dataQa: string) => cy.getDataQa('identity-numbers').findDataQa(dataQa)
     return {
       justiceNumbersHeading: () => cardData('justice-numbers-heading'),
       personalNumbersHeading: () => cardData('personal-numbers-heading'),
@@ -82,11 +84,11 @@ export default class PersonalPage extends Page {
   }
 
   property = () => {
-    const cardData = dataQa => cy.get('[data-qa=property]').find(`[data-qa=${dataQa}]`)
-    const propertyItem = itemNumber => cardData('property-item').eq(itemNumber)
+    const cardData = (dataQa: string) => cy.getDataQa('property').findDataQa(dataQa)
+    const propertyItem = (itemNumber: number) => cardData('property-item').eq(itemNumber)
     return {
-      item: itemNumber => ({
-        containerType: () => propertyItem(itemNumber).find('[data-qa=container-type]'),
+      item: (itemNumber: number) => ({
+        containerType: () => propertyItem(itemNumber).findDataQa('container-type'),
         sealMark: () => propertyItem(itemNumber).find('.govuk-summary-list__value').eq(0),
         location: () => propertyItem(itemNumber).find('.govuk-summary-list__value').eq(1),
       }),
@@ -97,7 +99,7 @@ export default class PersonalPage extends Page {
     const primaryAndPostalAddress = () => cy.get('#hmpps-address-primary-and-postal')
     const summaryListValues = () => primaryAndPostalAddress().find('.govuk-summary-list__value')
     return {
-      apiErrorMessage: () => cy.get('[data-qa=addresses-api-error]'),
+      apiErrorMessage: () => cy.getDataQa('addresses-api-error'),
       addressHeading: () => primaryAndPostalAddress().children('h2, span.govuk-caption-m'),
       address: () => primaryAndPostalAddress().children('p'),
       addressTypes: () => summaryListValues().eq(0),
@@ -112,17 +114,17 @@ export default class PersonalPage extends Page {
   contacts = () => {
     const cardData = () => cy.get('#next-of-kin')
     return {
-      apiErrorMessage: () => cardData().find('[data-qa=next-of-kin-api-error]'),
+      apiErrorMessage: () => cardData().findDataQa('next-of-kin-api-error'),
 
-      contact: contactNumber => {
-        const contactData = () => cardData().find('[data-qa=contact-item]').eq(contactNumber)
+      contact: (contactNumber: number) => {
+        const contactData = () => cardData().findDataQa('contact-item').eq(contactNumber)
 
         return {
-          nextOfKin: () => contactData().find('[data-qa=next-of-kin]'),
-          emergencyContact: () => contactData().find('[data-qa=emergency-contact]'),
-          name: () => contactData().find('[data-qa=contact-name]'),
-          relationship: () => contactData().find('[data-qa=contact-relationship]'),
-          phoneNumber: () => contactData().find('[data-qa=contact-phone]'),
+          nextOfKin: () => contactData().findDataQa('next-of-kin'),
+          emergencyContact: () => contactData().findDataQa('emergency-contact'),
+          name: () => contactData().findDataQa('contact-name'),
+          relationship: () => contactData().findDataQa('contact-relationship'),
+          phoneNumber: () => contactData().findDataQa('contact-phone'),
           additionalDetails: () => contactData().find('.govuk-details__summary-text'),
           dateOfBirth: () => contactData().find('.govuk-summary-list > :nth-child(1) > .govuk-summary-list__value'),
           address: () => contactData().find('.govuk-summary-list > :nth-child(2) > .govuk-summary-list__value'),
@@ -136,7 +138,7 @@ export default class PersonalPage extends Page {
     const physicalCharacteristic = (row: number) =>
       cardData().getDataQa('physical-characteristics').find('.govuk-summary-list__value').eq(row)
     return {
-      apiErrorMessage: () => cy.get('[data-qa=appearance-api-error]'),
+      apiErrorMessage: () => cy.getDataQa('appearance-api-error'),
       height: () => physicalCharacteristic(0),
       weight: () => physicalCharacteristic(1),
       hairColour: () => physicalCharacteristic(2),

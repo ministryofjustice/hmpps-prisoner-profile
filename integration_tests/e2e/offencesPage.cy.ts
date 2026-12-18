@@ -1,26 +1,28 @@
-import { Role } from '../../server/data/enums/role'
 import Page from '../pages/page'
-import OffencesPage from '../pages/offencesPage'
 import NotFoundPage from '../pages/notFoundPage'
+import OffencesPage from '../pages/offencesPage'
+import { Role } from '../../server/data/enums/role'
+import type Prisoner from '../../server/data/interfaces/prisonerSearchApi/Prisoner'
+import { mockCaseLoad } from '../../server/data/localMockData/caseLoad'
 import { permissionsTests } from './permissionsTests'
 
 const prisonerNumber = 'G6123VU'
 
+const visitOffencesPage = () => {
+  cy.signIn({ redirectPath: `/prisoner/${prisonerNumber}/offences` })
+}
+
 context('Offenses page - Permissions', () => {
-  const visitPage = prisonerDataOverrides => {
+  const visitPage = (prisonerDataOverrides: Partial<Prisoner>) => {
     cy.setupPermissionsCheckStubs({ prisonerNumber, prisonerDataOverrides })
     cy.setupBannerStubs({ prisonerNumber, prisonerDataOverrides })
     cy.setupOffencesPageSentencedStubs({ prisonerNumber, bookingId: 1102484 })
-    cy.signIn({ failOnStatusCode: false, redirectPath: '/prisoner/G6123VU/offences' })
+    cy.signIn({ failOnStatusCode: false, redirectPath: `/prisoner/${prisonerNumber}/offences` })
   }
   permissionsTests({ prisonerNumber, visitPage, pageToDisplay: OffencesPage })
 })
 
 context('Offences Page Sentenced', () => {
-  const visitOffencesPage = () => {
-    cy.signIn({ redirectPath: '/prisoner/G6123VU/offences' })
-  }
-
   beforeEach(() => {
     cy.task('reset')
     cy.setupUserAuth()
@@ -28,11 +30,6 @@ context('Offences Page Sentenced', () => {
     cy.setupPermissionsCheckStubs({ prisonerNumber })
     cy.setupBannerStubs({ prisonerNumber })
     cy.setupOffencesPageSentencedStubs({ prisonerNumber, bookingId: 1102484 })
-  })
-
-  it('Offences page is displayed', () => {
-    visitOffencesPage()
-    cy.request('/prisoner/G6123VU/offences').its('body').should('contain', 'Offences')
   })
 
   it('should contain elements with CSS classes linked to Google Analytics', () => {
@@ -45,7 +42,7 @@ context('Offences Page Sentenced', () => {
   it('Displays the Offences tab as active', () => {
     visitOffencesPage()
     const offencesPage = Page.verifyOnPage(OffencesPage)
-    offencesPage.activeTab().should('contain', 'Offences')
+    offencesPage.mainProfileBanner.activeTab.should('contain.text', 'Offences')
   })
 
   context('Sidebar', () => {
@@ -62,6 +59,7 @@ context('Offences Page Sentenced', () => {
     beforeEach(() => {
       visitOffencesPage()
     })
+
     it('Court cases and offences card should display', () => {
       const offencesPage = Page.verifyOnPage(OffencesPage)
       offencesPage.courtCasesAndOffencesCard().should('exist')
@@ -91,6 +89,7 @@ context('Offences Page Sentenced', () => {
       const offencesPage = Page.verifyOnPage(OffencesPage)
       offencesPage.sectionToggleText().should('exist')
     })
+
     context('Sentenced Counts', () => {
       it('Offences heading text should display', () => {
         const offencesPage = Page.verifyOnPage(OffencesPage)
@@ -152,6 +151,7 @@ context('Offences Page Sentenced', () => {
       })
     })
   })
+
   context('Unsentenced Counts', () => {
     beforeEach(() => {
       cy.setupOffencesPageUnsentencedStubs({ prisonerNumber, bookingId: 1102484 })
@@ -244,7 +244,7 @@ context('Offences Page Sentenced', () => {
     })
 
     it('Offences page should go to 404 not found page', () => {
-      cy.visit(`/prisoner/asudhsdudhid/offences`, { failOnStatusCode: false })
+      cy.visit('/prisoner/asudhsdudhid/offences', { failOnStatusCode: false })
       Page.verifyOnPage(NotFoundPage)
     })
   })
@@ -253,11 +253,9 @@ context('Offences Page Sentenced', () => {
     function visitWhenOffencesMoved() {
       cy.task('stubPrisonerData', { prisonerNumber, overrides: { prisonId: 'HLI' } })
       cy.task('stubComponentsData', {
-        caseLoads: [{ caseLoadId: 'HLI', currentlyActive: true, description: '', type: '', caseloadFunction: '' }],
+        caseLoads: [mockCaseLoad('HLI')],
       })
-      cy.task('stubUserCaseLoads', [
-        { caseLoadId: 'HLI', currentlyActive: true, description: '', type: '', caseloadFunction: '' },
-      ])
+      cy.task('stubUserCaseLoads', [mockCaseLoad('HLI')])
       visitOffencesPage()
     }
 

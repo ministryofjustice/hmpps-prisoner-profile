@@ -3,6 +3,7 @@ import CaseNotesPage from '../pages/caseNotesPage'
 import NotFoundPage from '../pages/notFoundPage'
 import { Role } from '../../server/data/enums/role'
 import InmateDetail from '../../server/data/interfaces/prisonApi/InmateDetail'
+import { mockCaseLoad } from '../../server/data/localMockData/caseLoad'
 
 const visitCaseNotesPage = (): CaseNotesPage => {
   cy.signIn({ redirectPath: '/prisoner/G6123VU/case-notes' })
@@ -30,6 +31,10 @@ context('Case Notes Page', () => {
       cy.task('stubInmateDetail', { bookingId: 1102484 })
       cy.task('stubGetCaseNotes', { prisonerNumber: 'G6123VU' })
       caseNotesPage = visitCaseNotesPage()
+    })
+
+    it('should show Case notes tab as active', () => {
+      caseNotesPage.mainProfileBanner.activeTab.should('contain.text', 'Case notes')
     })
 
     it('should contain elements with CSS classes linked to Google Analytics', () => {
@@ -272,17 +277,7 @@ context('Case Notes Page Not Found', () => {
   beforeEach(() => {
     cy.task('reset')
     cy.setupUserAuth({ roles: [Role.PrisonUser, Role.GlobalSearch] })
-    cy.setupComponentsData({
-      caseLoads: [
-        {
-          caseloadFunction: '',
-          caseLoadId: 'ZZZ',
-          currentlyActive: true,
-          description: '',
-          type: '',
-        },
-      ],
-    })
+    cy.setupComponentsData({ caseLoads: [mockCaseLoad('ZZZ')] })
     cy.task('stubGetCaseNoteTypes')
   })
 

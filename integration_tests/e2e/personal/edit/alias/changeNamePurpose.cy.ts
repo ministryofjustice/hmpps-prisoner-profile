@@ -28,14 +28,14 @@ context('Change Name Purpose Page', () => {
       cy.get(`a[href="personal/change-name"]`).should('exist')
     })
 
-    it('Doesnt show an edit link on the personal page if they dont have the permissions', () => {
+    it('Doesn’t show an edit link on the personal page if they dont have the permissions', () => {
       cy.setupUserAuth({ roles: [Role.PrisonUser] })
 
       cy.signIn({ failOnStatusCode: false, redirectPath: '/prisoner/G6123VU/personal' })
       cy.get(`a[href="personal/change-name"]`).should('not.exist')
     })
 
-    it('Doesnt let the user access if they dont have the permissions', () => {
+    it('Doesn’t let the user access if they dont have the permissions', () => {
       cy.setupUserAuth({ roles: [Role.PrisonUser] })
 
       cy.signIn({ redirectPath: '/prisoner/G6123VU/personal/change-name', failOnStatusCode: false })
@@ -49,8 +49,7 @@ context('Change Name Purpose Page', () => {
     })
 
     it('should display the mini banner with prisoner details', () => {
-      page.miniBanner().card().should('exist')
-      page.miniBanner().name().should('contain.text', 'Saunders, John')
+      page.miniProfileBanner.shouldShowFor('Saunders, John', prisonerNumber)
     })
 
     it('should redirect to new name page', () => {

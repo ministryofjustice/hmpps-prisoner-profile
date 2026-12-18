@@ -1,14 +1,15 @@
-import { permissionsTests } from '../permissionsTests'
 import Page from '../../pages/page'
 import NotFoundPage from '../../pages/notFoundPage'
 import PrisonerPhotoListPage from '../../pages/photoPages/photoListPage'
+import type Prisoner from '../../../server/data/interfaces/prisonerSearchApi/Prisoner'
+import { permissionsTests } from '../permissionsTests'
 
 context('Photo Page', () => {
   const prisonerNumber = 'G6123VU'
   const bookingId = 1102484
 
   context('Permissions', () => {
-    const visitPage = prisonerDataOverrides => {
+    const visitPage = (prisonerDataOverrides: Partial<Prisoner>) => {
       cy.setupBannerStubs({
         prisonerNumber,
         bookingId,

@@ -78,7 +78,7 @@
   {% endset %}
 
   {% set content %}
-    <div class="hmpps-profile--personal-content hmpps-full-width-print {{ 'new-arrival' if newArrival72 }}">
+    <div class="hmpps-profile--personal-content hmpps-full-width-print {{ 'new-arrival' if newArrival72 }}" data-qa="personal-content">
       {% if retiredFieldsAlertsDecember2026Enabled() %}
         {% include "partials/personalPage/personalInformationChangesDecember2026Banner.njk" %}
       {% endif %}

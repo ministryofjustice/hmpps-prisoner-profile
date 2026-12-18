@@ -364,8 +364,6 @@ export default {
         deadline: Number(get('PERMISSIONS_API_TIMEOUT_DEADLINE', 3000)),
       },
       agent: new AgentConfig(Number(get('PERMISSIONS_API_TIMEOUT_DEADLINE', 3000))),
-      /** Expects a comma-separated list of prisoner numbers; ignored if empty or not set */
-      highProfilePrisonersOverrideList: get('HIGH_PROFILE_PRISONERS_OVERRIDE_LIST', '').split(',').filter(Boolean),
     },
   },
   serviceUrls: {

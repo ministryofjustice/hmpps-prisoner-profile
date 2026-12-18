@@ -63,9 +63,7 @@ context('Change distinguishing mark photo', () => {
       cy.task('stubPutDistinguishingMarkPhoto', { imageId, response: tattooMock })
       visitChangePhotoTattooPage()
       const page = Page.verifyOnPageWithTitle(ChangePhoto, 'Change the photo of the tattoo')
-      page.miniBanner().card().should('be.visible')
-      page.miniBanner().name().should('contain.text', prisonerName)
-      page.miniBanner().name().should('contain.text', prisonerNumber)
+      page.miniProfileBanner.shouldShowFor(prisonerName, prisonerNumber)
 
       page.h1().should('contain.text', 'Change the photo of the tattoo')
       page.fileUploadButton().should('be.visible')

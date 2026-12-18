@@ -57,9 +57,7 @@ context('Change body part', () => {
       cy.task('stubGetDistinguishingMark', { prisonerNumber, response: tattooMock })
       visitChangeTattooPage()
       const page = Page.verifyOnPageWithTitle(ChangeBodyPart, 'Change where the tattoo is')
-      page.miniBanner().card().should('be.visible')
-      page.miniBanner().name().should('contain.text', prisonerName)
-      page.miniBanner().name().should('contain.text', prisonerNumber)
+      page.miniProfileBanner.shouldShowFor(prisonerName, prisonerNumber)
 
       page.h1.should('contain.text', 'Change where the tattoo is')
       page.explanationText.should('contain.text', 'You can only select one body part at a time.')

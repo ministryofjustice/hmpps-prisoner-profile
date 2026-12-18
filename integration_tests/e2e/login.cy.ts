@@ -1,8 +1,8 @@
-import IndexPage from '../pages/index'
-import AuthSignInPage from '../pages/authSignIn'
 import Page from '../pages/page'
-import DPSHomePage from '../pages/dpsHomePage'
 import AuthErrorPage from '../pages/autherror'
+import AuthSignInPage from '../pages/authSignIn'
+import DPSHomePage from '../pages/dpsHomePage'
+import OverviewPage from '../pages/overviewPage'
 
 context('SignIn', () => {
   beforeEach(() => {
@@ -27,7 +27,7 @@ context('SignIn', () => {
 
     cy.signIn()
     cy.visit('/prisoner/G6123VU')
-    Page.verifyOnPage(IndexPage)
+    Page.verifyOnPage(OverviewPage)
   })
 
   it('User with only global search role denied access', () => {
@@ -46,7 +46,7 @@ context('SignIn', () => {
     cy.setupUserAuth({ roles: ['ROLE_PRISON'] })
     cy.signIn()
     cy.visit('/prisoner/G6123VU')
-    Page.verifyOnPage(IndexPage)
+    Page.verifyOnPage(OverviewPage)
     cy.visit('/sign-out')
     Page.verifyOnPage(AuthSignInPage)
   })
@@ -55,7 +55,7 @@ context('SignIn', () => {
     cy.setupUserAuth({ roles: ['ROLE_PRISON'] })
     cy.signIn()
     cy.visit('/prisoner/G6123VU')
-    Page.verifyOnPage(IndexPage)
+    Page.verifyOnPage(OverviewPage)
     cy.task('stubVerifyToken', false)
 
     // can't do a visit here as cypress requires only one domain
@@ -66,7 +66,7 @@ context('SignIn', () => {
     cy.setupUserAuth({ roles: ['ROLE_PRISON'] })
     cy.signIn()
     cy.visit('/prisoner/G6123VU')
-    Page.verifyOnPage(IndexPage)
+    Page.verifyOnPage(OverviewPage)
 
     cy.task('stubVerifyToken', false)
 
@@ -77,7 +77,7 @@ context('SignIn', () => {
     cy.setupUserAuth({ name: 'bobby brown', roles: ['ROLE_PRISON'] })
     cy.signIn()
 
-    Page.verifyOnPage(IndexPage)
+    Page.verifyOnPage(OverviewPage)
   })
 
   it('Root URL redirects to DPS home page', () => {

@@ -1,14 +1,9 @@
-import Page, { PageElement } from './page'
+import Page, { type PageElement } from './page'
 
 export default class DuplicateProfilesPage extends Page {
   constructor(fullName: string) {
     super(`Possible duplicate profiles for ${fullName}`)
   }
-
-  miniBanner = () => ({
-    card: (): PageElement => cy.get('.hmpps-mini-banner'),
-    name: (): PageElement => this.miniBanner().card().find('.hmpps-mini-banner__name'),
-  })
 
   h1 = (): PageElement => cy.get('h1')
 

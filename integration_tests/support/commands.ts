@@ -2,6 +2,7 @@ import 'cypress-file-upload'
 import HistoryForLocationItem from '../../server/data/interfaces/prisonApi/HistoryForLocationItem'
 import InmateDetail from '../../server/data/interfaces/prisonApi/InmateDetail'
 import { ReferenceCodeDomain } from '../../server/data/interfaces/prisonApi/ReferenceCode'
+import { CaseLoadsDummyDataA } from '../../server/data/localMockData/caseLoad'
 import {
   CountryReferenceDataCodesMock,
   MilitaryRecordsMock,
@@ -16,13 +17,14 @@ import {
   PersonalRelationshipsNumberOfChildrenMock,
 } from '../../server/data/localMockData/personalRelationshipsApiMock'
 
-Cypress.Commands.add('signIn', (options = { failOnStatusCode: true, redirectPath: '/' }) => {
-  const { failOnStatusCode, redirectPath } = options
+Cypress.Commands.add('signIn', ({ failOnStatusCode = true, redirectPath = '/' } = {}) => {
   cy.request(redirectPath)
-  return cy.task('getSignInUrl').then((url: string) => cy.visit(url, { failOnStatusCode }))
+  cy.task('getSignInUrl').then(url => {
+    cy.visit(url as string, { failOnStatusCode })
+  })
 })
 
-Cypress.Commands.add('setupBannerStubs', ({ prisonerNumber, prisonerDataOverrides, bookingId = 1102484 }) => {
+Cypress.Commands.add('setupBannerStubs', ({ prisonerNumber, prisonerDataOverrides = {}, bookingId = 1102484 }) => {
   cy.task('stubPrisonerData', { prisonerNumber, overrides: prisonerDataOverrides })
   cy.task('stubEventsForProfileImage', prisonerNumber)
   cy.task('stubAssessments', bookingId)
@@ -38,15 +40,7 @@ Cypress.Commands.add(
   ({
     bookingId,
     prisonerNumber,
-    caseLoads = [
-      {
-        caseLoadId: 'MDI',
-        currentlyActive: true,
-        description: '',
-        type: '',
-        caseloadFunction: '',
-      },
-    ],
+    caseLoads = CaseLoadsDummyDataA,
     services = undefined,
     restrictedPatient = false,
     prisonerDataOverrides = {},
@@ -128,11 +122,11 @@ Cypress.Commands.add('setupWorkAndSkillsPageStubs', ({ prisonerNumber, emptyStat
 })
 
 Cypress.Commands.add('getDataQa', id => {
-  return cy.get(`[data-qa=${id}]`)
+  return cy.get(`[data-qa="${id}"]`)
 })
 
-Cypress.Commands.add('findDataQa', { prevSubject: true }, (subject, id) => {
-  return subject.find(`[data-qa=${id}]`)
+Cypress.Commands.add('findDataQa', { prevSubject: true }, (subject: Cypress.Chainable<HTMLElement>, id) => {
+  return subject.find(`[data-qa="${id}"]`)
 })
 
 Cypress.Commands.add('setupOffencesPageSentencedStubs', ({ prisonerNumber, bookingId }) => {
@@ -155,6 +149,7 @@ Cypress.Commands.add('setupOffencesPageUnsentencedStubs', ({ prisonerNumber, boo
 
 Cypress.Commands.add('setupUserAuth', (options = {}) => {
   cy.task('stubSignIn', options)
+  cy.task('stubCheckHighProfilePrisoners')
 })
 
 Cypress.Commands.add('seedRedisEntry', ({ key, value }) => {
@@ -247,7 +242,7 @@ Cypress.Commands.add(
   },
 )
 
-Cypress.Commands.add('setupMoneyStubs', ({ bookingId, prisonerNumber, prisonId = {} }) => {
+Cypress.Commands.add('setupMoneyStubs', ({ bookingId, prisonerNumber, prisonId }) => {
   cy.task('stubPrisonerData', { prisonerNumber })
   cy.task('stubInmateDetail', { bookingId })
   cy.task('stubAssessments', bookingId)
@@ -313,20 +308,6 @@ Cypress.Commands.add('setupVisitsDetailsPageStubs', ({ prisonerNumber, bookingId
   cy.task('stubReferenceCodeDomain', { referenceDomain: ReferenceCodeDomain.VisitCancellationReasons })
   cy.task('stubVisitsWithVisitors', { bookingId, visitsOverrides })
   cy.task('stubVisitPrisons', { bookingId })
-})
-
-Cypress.Commands.add('setupHealthPings', ({ httpStatus }) => {
-  cy.task('stubAuthPing')
-  cy.task('stubTokenVerificationPing', httpStatus)
-  cy.task('stubPrisonApiPing', httpStatus)
-  cy.task('stubPrisonerSearchPing', httpStatus)
-  cy.task('stubLocationsInsidePrisonApiPing', httpStatus)
-  cy.task('stubNomisSyncPrisonerMappingApiPing', httpStatus)
-  cy.task('stubPersonApiPing', httpStatus)
-  cy.task('stubXRayBodyScanPing', httpStatus)
-  cy.task('stubCellMovementsApiPing', httpStatus)
-  cy.task('stubManageUsersApiPing', httpStatus)
-  cy.task('stubPermissionsApiPing', httpStatus)
 })
 
 Cypress.Commands.add(

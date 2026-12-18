@@ -1,6 +1,8 @@
 import { startOfYear } from 'date-fns'
 import { Role } from '../../../server/data/enums/role'
+import type Prisoner from '../../../server/data/interfaces/prisonerSearchApi/Prisoner'
 import { addressesPrimaryAndMailMock } from '../../../server/data/localMockData/addresses'
+import { mockCaseLoad } from '../../../server/data/localMockData/caseLoad'
 import {
   componentsCaseLoadMock,
   componentsServicesMock,
@@ -32,7 +34,7 @@ context('When signed in', () => {
   const bookingId = 1102484
 
   context('Permissions', () => {
-    const visitPage = prisonerDataOverrides => {
+    const visitPage = (prisonerDataOverrides: Partial<Prisoner>) => {
       cy.setupPersonalPageStubs({ prisonerNumber, bookingId, prisonerDataOverrides })
       cy.task('stubPersonalCareNeeds')
 
@@ -46,17 +48,7 @@ context('When signed in', () => {
     beforeEach(() => {
       cy.task('reset')
       cy.setupUserAuth({ roles: [Role.PrisonUser, Role.GlobalSearch] })
-      cy.setupComponentsData({
-        caseLoads: [
-          {
-            caseloadFunction: '',
-            caseLoadId: 'ZZZ',
-            currentlyActive: true,
-            description: '',
-            type: '',
-          },
-        ],
-      })
+      cy.setupComponentsData({ caseLoads: [mockCaseLoad('ZZZ')] })
       cy.setupBannerStubs({ prisonerNumber: 'G6123VU' })
       cy.task('stubInmateDetail', { bookingId: 1102484 })
       cy.task('stubPersonApiGetRecord', { prisonerNumber })
@@ -131,7 +123,7 @@ context('When signed in', () => {
     })
 
     it('Personal page should go to 404 not found page', () => {
-      cy.visit(`/prisoner/asudhsdudhid/personal`, { failOnStatusCode: false })
+      cy.visit('/prisoner/asudhsdudhid/personal', { failOnStatusCode: false })
       Page.verifyOnPage(NotFoundPage)
     })
   })
@@ -153,7 +145,8 @@ context('When signed in', () => {
     })
 
     it('displays the personal details page', () => {
-      cy.request('/prisoner/G6123VU/personal').its('body').should('contain', 'Personal')
+      const page = Page.verifyOnPage(PersonalPage)
+      page.personalContent.should('be.visible')
     })
 
     it('should contain elements with CSS classes linked to Google Analytics', () => {
