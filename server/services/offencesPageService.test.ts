@@ -484,10 +484,34 @@ describe('OffencesPageService', () => {
       expect(res).toEqual(CourtCasesUnsentencedMockA[0].agency.description)
     })
 
-    it('Get unique charges from court date results', async () => {
-      const offencesPageService = offencesPageServiceConstruct()
-      const res = offencesPageService.getUniqueChargesFromCourtDateResults(CourtDateResultsUnsentencedMockB)
-      expect(res).toEqual(UniqueCourtDateResultsUnsentencedMockA)
+    describe('getUniqueChargesFromCourtDateResults', () => {
+      const [activeResult] = UniqueCourtDateResultsUnsentencedMockA
+      const inactiveResult = {
+        ...activeResult,
+        charge: {
+          ...activeResult.charge,
+          active: false,
+          chargeId: 3589910,
+          offenceCode: 'TH68020',
+          offenceStatue: 'TH68',
+          offenceDescription: 'Theft - other - including theft by finding',
+        },
+      }
+
+      it('returns only unique active charges from mixed court date results', () => {
+        const offencesPageService = offencesPageServiceConstruct()
+        const results = [...CourtDateResultsUnsentencedMockB, inactiveResult]
+
+        expect(offencesPageService.getUniqueChargesFromCourtDateResults(results)).toEqual(
+          UniqueCourtDateResultsUnsentencedMockA,
+        )
+      })
+
+      it('returns no charges when all results are for inactive charges', () => {
+        const offencesPageService = offencesPageServiceConstruct()
+
+        expect(offencesPageService.getUniqueChargesFromCourtDateResults([inactiveResult])).toEqual([])
+      })
     })
   })
 

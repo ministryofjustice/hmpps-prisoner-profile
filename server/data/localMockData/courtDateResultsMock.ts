@@ -8,6 +8,7 @@ export const CourtDateResultsMock: CourtDateResults[] = [
     resultDescription: 'result desc 1',
     resultDispositionCode: 'result disposition code 1',
     charge: {
+      active: true,
       chargeId: 1,
       offenceCode: 'offence code 1',
       offenceStatue: 'offence status 1',
@@ -31,6 +32,7 @@ export const CourtDateResultsMock: CourtDateResults[] = [
     resultDescription: 'result desc 2',
     resultDispositionCode: 'result disposition code 2',
     charge: {
+      active: true,
       chargeId: 0,
       offenceCode: 'offence code 2',
       offenceStatue: 'offence status 2',
@@ -49,134 +51,11 @@ export const CourtDateResultsMock: CourtDateResults[] = [
   },
 ]
 
-export const CourtDateResultsMockA: CourtDateResults[] = [
-  {
-    id: 329257623,
-    date: '2017-01-17',
-    resultCode: '1002',
-    resultDescription: 'Imprisonment',
-    resultDispositionCode: 'F',
-    charge: {
-      chargeId: 3813474,
-      offenceCode: 'RT88526',
-      offenceStatue: 'RT88',
-      offenceDescription: 'Cause serious injury by dangerous driving',
-      offenceDate: '2016-08-04',
-      guilty: false,
-      courtCaseId: 1520515,
-      courtCaseRef: 'T20161014',
-      courtLocation: 'Sheffield Crown Court',
-      sentenceSequence: 1,
-      sentenceDate: '2017-01-17',
-      resultDescription: 'Imprisonment',
-    },
-    bookingId: 1167133,
-  },
-  {
-    id: 329257623,
-    date: '2017-01-17',
-    resultCode: '1002',
-    resultDescription: 'Imprisonment',
-    resultDispositionCode: 'F',
-    charge: {
-      chargeId: 3813477,
-      offenceCode: 'RT88026',
-      offenceStatue: 'RT88',
-      offenceDescription: '(CP TEST) Drive a motor vehicle dangerously',
-      offenceDate: '2016-07-23',
-      guilty: false,
-      courtCaseId: 1520515,
-      courtCaseRef: 'T20161014',
-      courtLocation: 'Sheffield Crown Court',
-      sentenceSequence: 2,
-      sentenceDate: '2017-01-17',
-      resultDescription: 'Imprisonment',
-    },
-    bookingId: 1167133,
-  },
-  {
-    id: 329257623,
-    date: '2017-01-17',
-    resultCode: '1002',
-    resultDescription: 'Imprisonment',
-    resultDispositionCode: 'F',
-    charge: {
-      chargeId: 3844487,
-      offenceCode: 'RT88007',
-      offenceStatue: 'RT88',
-      offenceDescription: 'Drive motor vehicle when alcohol level above limit',
-      guilty: false,
-      courtCaseId: 1520515,
-      courtCaseRef: 'T20161014',
-      courtLocation: 'Sheffield Crown Court',
-      sentenceSequence: 2,
-      sentenceDate: '2017-01-17',
-      resultDescription: 'Imprisonment',
-    },
-    bookingId: 1167133,
-  },
-  {
-    id: 349392356,
-    date: '2018-09-21',
-    charge: {
-      chargeId: 3813474,
-      offenceCode: 'RT88526',
-      offenceStatue: 'RT88',
-      offenceDescription: 'Cause serious injury by dangerous driving',
-      offenceDate: '2016-08-04',
-      guilty: false,
-      courtCaseId: 1520515,
-      courtCaseRef: 'T20161014',
-      courtLocation: 'Sheffield Crown Court',
-      sentenceSequence: 1,
-      sentenceDate: '2017-01-17',
-      resultDescription: 'Imprisonment',
-    },
-    bookingId: 1167133,
-  },
-  {
-    id: 349392356,
-    date: '2018-09-21',
-    charge: {
-      chargeId: 3813477,
-      offenceCode: 'RT88026',
-      offenceStatue: 'RT88',
-      offenceDescription: '(CP TEST) Drive a motor vehicle dangerously',
-      offenceDate: '2016-07-23',
-      guilty: false,
-      courtCaseId: 1520515,
-      courtCaseRef: 'T20161014',
-      courtLocation: 'Sheffield Crown Court',
-      sentenceSequence: 2,
-      sentenceDate: '2017-01-17',
-      resultDescription: 'Imprisonment',
-    },
-    bookingId: 1167133,
-  },
-  {
-    id: 349392356,
-    date: '2018-09-21',
-    charge: {
-      chargeId: 3844487,
-      offenceCode: 'RT88007',
-      offenceStatue: 'RT88',
-      offenceDescription: 'Drive motor vehicle when alcohol level above limit',
-      guilty: false,
-      courtCaseId: 1520515,
-      courtCaseRef: 'T20161014',
-      courtLocation: 'Sheffield Crown Court',
-      sentenceSequence: 2,
-      sentenceDate: '2017-01-17',
-      resultDescription: 'Imprisonment',
-    },
-    bookingId: 1167133,
-  },
-]
-
 export const UniqueCourtDateResultsUnsentencedMockA: CourtDateResults[] = [
   {
     bookingId: 1116666,
     charge: {
+      active: true,
       chargeId: 3589908,
       courtCaseId: 1445307,
       courtCaseRef: 'T20167429',
@@ -198,6 +77,7 @@ export const UniqueCourtDateResultsUnsentencedMockA: CourtDateResults[] = [
   {
     bookingId: 1116666,
     charge: {
+      active: true,
       chargeId: 3589909,
       courtCaseId: 1445307,
       courtCaseRef: 'T20167429',
@@ -223,6 +103,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     id: 46116297,
     date: '2010-08-16',
     charge: {
+      active: true,
       chargeId: 787510,
       offenceCode: 'TH68026',
       offenceStatue: 'TH68',
@@ -241,6 +122,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     id: 46116298,
     date: '2010-08-16',
     charge: {
+      active: true,
       chargeId: 787510,
       offenceCode: 'TH68026',
       offenceStatue: 'TH68',
@@ -259,6 +141,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     id: 46116297,
     date: '2010-08-16',
     charge: {
+      active: true,
       chargeId: 787511,
       offenceCode: 'TH68020',
       offenceStatue: 'TH68',
@@ -277,6 +160,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     id: 46116298,
     date: '2010-08-16',
     charge: {
+      active: true,
       chargeId: 787511,
       offenceCode: 'TH68020',
       offenceStatue: 'TH68',
@@ -295,6 +179,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     id: 46116299,
     date: '2010-08-23',
     charge: {
+      active: true,
       chargeId: 787510,
       offenceCode: 'TH68026',
       offenceStatue: 'TH68',
@@ -313,6 +198,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     id: 46116299,
     date: '2010-08-23',
     charge: {
+      active: true,
       chargeId: 787511,
       offenceCode: 'TH68020',
       offenceStatue: 'TH68',
@@ -331,6 +217,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     id: 46116296,
     date: '2010-08-25',
     charge: {
+      active: true,
       chargeId: 787510,
       offenceCode: 'TH68026',
       offenceStatue: 'TH68',
@@ -349,6 +236,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     id: 46116296,
     date: '2010-08-25',
     charge: {
+      active: true,
       chargeId: 787511,
       offenceCode: 'TH68020',
       offenceStatue: 'TH68',
@@ -370,6 +258,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Imprisonment',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 1778473,
       offenceCode: 'TH68026',
       offenceStatue: 'TH68',
@@ -391,6 +280,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Recall to Prison',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 1778473,
       offenceCode: 'TH68026',
       offenceStatue: 'TH68',
@@ -412,6 +302,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Commit/Transfer/Send to Crown Court for Trial in Custody',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 1685230,
       offenceCode: 'TH68026',
       offenceStatue: 'TH68',
@@ -432,6 +323,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Commit to Crown Court for Trial (Summary / Either Way Offences)',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 1685230,
       offenceCode: 'TH68026',
       offenceStatue: 'TH68',
@@ -452,6 +344,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Recall to Prison',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 1778473,
       offenceCode: 'TH68026',
       offenceStatue: 'TH68',
@@ -473,6 +366,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Recall to Prison',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 1778660,
       offenceCode: 'TH68010',
       offenceStatue: 'TH68',
@@ -494,6 +388,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Commit to Crown Court for Sentence in Custody',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 1685230,
       offenceCode: 'TH68026',
       offenceStatue: 'TH68',
@@ -514,6 +409,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Imprisonment',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 1685230,
       offenceCode: 'TH68026',
       offenceStatue: 'TH68',
@@ -534,6 +430,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Imprisonment',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 1826237,
       offenceCode: 'TH68072',
       offenceStatue: 'TH68',
@@ -556,6 +453,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Sentence Postponed',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 2006647,
       offenceCode: 'TH68020',
       offenceStatue: 'TH68',
@@ -578,6 +476,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Commit/Transfer/Send to Crown Court for Trial in Custody',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 2006649,
       offenceCode: 'TH68026',
       offenceStatue: 'TH68',
@@ -598,6 +497,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Commit/Transfer/Send to Crown Court for Trial in Custody',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 2006650,
       offenceCode: 'TH68026',
       offenceStatue: 'TH68',
@@ -618,6 +518,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Commit/Transfer/Send to Crown Court for Trial in Custody',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 2006651,
       offenceCode: 'TH68026',
       offenceStatue: 'TH68',
@@ -638,6 +539,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Commit/Transfer/Send to Crown Court for Trial in Custody',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 2006654,
       offenceCode: 'TH68020',
       offenceStatue: 'TH68',
@@ -658,6 +560,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Commit/Transfer/Send to Crown Court for Trial in Custody',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 2006655,
       offenceCode: 'TH68020',
       offenceStatue: 'TH68',
@@ -678,6 +581,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Commit/Transfer/Send to Crown Court for Trial in Custody',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 2006656,
       offenceCode: 'TH68020',
       offenceStatue: 'TH68',
@@ -698,6 +602,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Commit/Transfer/Send to Crown Court for Trial in Custody',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 2006657,
       offenceCode: 'TH68020',
       offenceStatue: 'TH68',
@@ -718,6 +623,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Commit/Transfer/Send to Crown Court for Trial in Custody',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 2006658,
       offenceCode: 'TH68013',
       offenceStatue: 'TH68',
@@ -738,6 +644,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Commit/Transfer/Send to Crown Court for Trial in Custody',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 2006659,
       offenceCode: 'TH68013',
       offenceStatue: 'TH68',
@@ -758,6 +665,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Commit/Transfer/Send to Crown Court for Trial in Custody',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 2006660,
       offenceCode: 'TH68013',
       offenceStatue: 'TH68',
@@ -778,6 +686,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Commit/Transfer/Send to Crown Court for Trial in Custody',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 2006664,
       offenceCode: 'CJ87001',
       offenceStatue: 'CJ87',
@@ -798,6 +707,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Commit/Transfer/Send to Crown Court for Trial in Custody',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 2006665,
       offenceCode: 'MD71531',
       offenceStatue: 'MD71',
@@ -818,6 +728,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Sentence Postponed',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3933991,
       offenceCode: 'TH68020',
       offenceStatue: 'TH68',
@@ -840,6 +751,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Commit/Transfer/Send to Crown Court for Trial in Custody',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3933995,
       offenceCode: 'TH68026',
       offenceStatue: 'TH68',
@@ -860,6 +772,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Commit/Transfer/Send to Crown Court for Trial in Custody',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3933996,
       offenceCode: 'TH68026',
       offenceStatue: 'TH68',
@@ -880,6 +793,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Commit/Transfer/Send to Crown Court for Trial in Custody',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3933997,
       offenceCode: 'TH68026',
       offenceStatue: 'TH68',
@@ -900,6 +814,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Commit/Transfer/Send to Crown Court for Trial in Custody',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3933998,
       offenceCode: 'TH68020',
       offenceStatue: 'TH68',
@@ -920,6 +835,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Commit/Transfer/Send to Crown Court for Trial in Custody',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3933999,
       offenceCode: 'TH68020',
       offenceStatue: 'TH68',
@@ -940,6 +856,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Commit/Transfer/Send to Crown Court for Trial in Custody',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3934000,
       offenceCode: 'TH68020',
       offenceStatue: 'TH68',
@@ -960,6 +877,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Commit/Transfer/Send to Crown Court for Trial in Custody',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3934001,
       offenceCode: 'TH68020',
       offenceStatue: 'TH68',
@@ -980,6 +898,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Commit/Transfer/Send to Crown Court for Trial in Custody',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3934002,
       offenceCode: 'TH68013',
       offenceStatue: 'TH68',
@@ -1000,6 +919,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Commit/Transfer/Send to Crown Court for Trial in Custody',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3934003,
       offenceCode: 'TH68013',
       offenceStatue: 'TH68',
@@ -1020,6 +940,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Commit/Transfer/Send to Crown Court for Trial in Custody',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3934004,
       offenceCode: 'TH68013',
       offenceStatue: 'TH68',
@@ -1040,6 +961,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Commit/Transfer/Send to Crown Court for Trial in Custody',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3934005,
       offenceCode: 'CJ87001',
       offenceStatue: 'CJ87',
@@ -1060,6 +982,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Commit/Transfer/Send to Crown Court for Trial in Custody',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3934006,
       offenceCode: 'MD71531',
       offenceStatue: 'MD71',
@@ -1080,6 +1003,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Recall to Prison',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 2011108,
       offenceCode: 'TH68072',
       offenceStatue: 'TH68',
@@ -1101,6 +1025,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Recall to Prison',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 3934007,
       offenceCode: 'TH68072',
       offenceStatue: 'TH68',
@@ -1122,6 +1047,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Sentence Postponed',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 2006647,
       offenceCode: 'TH68020',
       offenceStatue: 'TH68',
@@ -1144,6 +1070,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Commit to Crown Court for Trial (Summary / Either Way Offences)',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 2006649,
       offenceCode: 'TH68026',
       offenceStatue: 'TH68',
@@ -1164,6 +1091,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Commit to Crown Court for Trial (Summary / Either Way Offences)',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 2006650,
       offenceCode: 'TH68026',
       offenceStatue: 'TH68',
@@ -1184,6 +1112,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Commit to Crown Court for Trial (Summary / Either Way Offences)',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 2006651,
       offenceCode: 'TH68026',
       offenceStatue: 'TH68',
@@ -1204,6 +1133,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Commit to Crown Court for Trial (Summary / Either Way Offences)',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 2006654,
       offenceCode: 'TH68020',
       offenceStatue: 'TH68',
@@ -1224,6 +1154,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Commit to Crown Court for Trial (Summary / Either Way Offences)',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 2006655,
       offenceCode: 'TH68020',
       offenceStatue: 'TH68',
@@ -1244,6 +1175,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Commit to Crown Court for Trial (Summary / Either Way Offences)',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 2006656,
       offenceCode: 'TH68020',
       offenceStatue: 'TH68',
@@ -1264,6 +1196,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Commit to Crown Court for Trial (Summary / Either Way Offences)',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 2006657,
       offenceCode: 'TH68020',
       offenceStatue: 'TH68',
@@ -1284,6 +1217,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Commit to Crown Court for Trial (Summary / Either Way Offences)',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 2006658,
       offenceCode: 'TH68013',
       offenceStatue: 'TH68',
@@ -1304,6 +1238,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Commit to Crown Court for Trial (Summary / Either Way Offences)',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 2006659,
       offenceCode: 'TH68013',
       offenceStatue: 'TH68',
@@ -1324,6 +1259,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Commit to Crown Court for Trial (Summary / Either Way Offences)',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 2006660,
       offenceCode: 'TH68013',
       offenceStatue: 'TH68',
@@ -1344,6 +1280,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Commit to Crown Court for Trial (Summary / Either Way Offences)',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 2006664,
       offenceCode: 'CJ87001',
       offenceStatue: 'CJ87',
@@ -1364,6 +1301,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Commit to Crown Court for Trial (Summary / Either Way Offences)',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 2006665,
       offenceCode: 'MD71531',
       offenceStatue: 'MD71',
@@ -1384,6 +1322,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Sentence Postponed',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3933991,
       offenceCode: 'TH68020',
       offenceStatue: 'TH68',
@@ -1406,6 +1345,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Commit to Crown Court for Trial (Summary / Either Way Offences)',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3933995,
       offenceCode: 'TH68026',
       offenceStatue: 'TH68',
@@ -1426,6 +1366,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Commit to Crown Court for Trial (Summary / Either Way Offences)',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3933996,
       offenceCode: 'TH68026',
       offenceStatue: 'TH68',
@@ -1446,6 +1387,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Commit to Crown Court for Trial (Summary / Either Way Offences)',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3933997,
       offenceCode: 'TH68026',
       offenceStatue: 'TH68',
@@ -1466,6 +1408,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Commit to Crown Court for Trial (Summary / Either Way Offences)',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3933998,
       offenceCode: 'TH68020',
       offenceStatue: 'TH68',
@@ -1486,6 +1429,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Commit to Crown Court for Trial (Summary / Either Way Offences)',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3933999,
       offenceCode: 'TH68020',
       offenceStatue: 'TH68',
@@ -1506,6 +1450,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Commit to Crown Court for Trial (Summary / Either Way Offences)',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3934000,
       offenceCode: 'TH68020',
       offenceStatue: 'TH68',
@@ -1526,6 +1471,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Commit to Crown Court for Trial (Summary / Either Way Offences)',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3934001,
       offenceCode: 'TH68020',
       offenceStatue: 'TH68',
@@ -1546,6 +1492,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Commit to Crown Court for Trial (Summary / Either Way Offences)',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3934002,
       offenceCode: 'TH68013',
       offenceStatue: 'TH68',
@@ -1566,6 +1513,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Commit to Crown Court for Trial (Summary / Either Way Offences)',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3934003,
       offenceCode: 'TH68013',
       offenceStatue: 'TH68',
@@ -1586,6 +1534,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Commit to Crown Court for Trial (Summary / Either Way Offences)',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3934004,
       offenceCode: 'TH68013',
       offenceStatue: 'TH68',
@@ -1606,6 +1555,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Commit to Crown Court for Trial (Summary / Either Way Offences)',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3934005,
       offenceCode: 'CJ87001',
       offenceStatue: 'CJ87',
@@ -1626,6 +1576,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Commit to Crown Court for Trial (Summary / Either Way Offences)',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3934006,
       offenceCode: 'MD71531',
       offenceStatue: 'MD71',
@@ -1646,6 +1597,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Sentence Postponed',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 2006647,
       offenceCode: 'TH68020',
       offenceStatue: 'TH68',
@@ -1668,6 +1620,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Sentence Postponed',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 2006649,
       offenceCode: 'TH68026',
       offenceStatue: 'TH68',
@@ -1688,6 +1641,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Sentence Postponed',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 2006650,
       offenceCode: 'TH68026',
       offenceStatue: 'TH68',
@@ -1708,6 +1662,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Sentence Postponed',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 2006651,
       offenceCode: 'TH68026',
       offenceStatue: 'TH68',
@@ -1728,6 +1683,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Sentence Postponed',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 2006654,
       offenceCode: 'TH68020',
       offenceStatue: 'TH68',
@@ -1748,6 +1704,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Sentence Postponed',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 2006655,
       offenceCode: 'TH68020',
       offenceStatue: 'TH68',
@@ -1768,6 +1725,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Sentence Postponed',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 2006656,
       offenceCode: 'TH68020',
       offenceStatue: 'TH68',
@@ -1788,6 +1746,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Sentence Postponed',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 2006657,
       offenceCode: 'TH68020',
       offenceStatue: 'TH68',
@@ -1808,6 +1767,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Sentence Postponed',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 2006658,
       offenceCode: 'TH68013',
       offenceStatue: 'TH68',
@@ -1828,6 +1788,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Sentence Postponed',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 2006659,
       offenceCode: 'TH68013',
       offenceStatue: 'TH68',
@@ -1848,6 +1809,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Sentence Postponed',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 2006660,
       offenceCode: 'TH68013',
       offenceStatue: 'TH68',
@@ -1868,6 +1830,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Sentence Postponed',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 2006664,
       offenceCode: 'CJ87001',
       offenceStatue: 'CJ87',
@@ -1888,6 +1851,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Sentence Postponed',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 2006665,
       offenceCode: 'MD71531',
       offenceStatue: 'MD71',
@@ -1908,6 +1872,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Sentence Postponed',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3933991,
       offenceCode: 'TH68020',
       offenceStatue: 'TH68',
@@ -1930,6 +1895,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Sentence Postponed',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3933995,
       offenceCode: 'TH68026',
       offenceStatue: 'TH68',
@@ -1950,6 +1916,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Sentence Postponed',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3933996,
       offenceCode: 'TH68026',
       offenceStatue: 'TH68',
@@ -1970,6 +1937,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Sentence Postponed',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3933997,
       offenceCode: 'TH68026',
       offenceStatue: 'TH68',
@@ -1990,6 +1958,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Sentence Postponed',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3933998,
       offenceCode: 'TH68020',
       offenceStatue: 'TH68',
@@ -2010,6 +1979,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Sentence Postponed',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3933999,
       offenceCode: 'TH68020',
       offenceStatue: 'TH68',
@@ -2030,6 +2000,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Sentence Postponed',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3934000,
       offenceCode: 'TH68020',
       offenceStatue: 'TH68',
@@ -2050,6 +2021,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Sentence Postponed',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3934001,
       offenceCode: 'TH68020',
       offenceStatue: 'TH68',
@@ -2070,6 +2042,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Sentence Postponed',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3934002,
       offenceCode: 'TH68013',
       offenceStatue: 'TH68',
@@ -2090,6 +2063,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Sentence Postponed',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3934003,
       offenceCode: 'TH68013',
       offenceStatue: 'TH68',
@@ -2110,6 +2084,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Sentence Postponed',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3934004,
       offenceCode: 'TH68013',
       offenceStatue: 'TH68',
@@ -2130,6 +2105,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Sentence Postponed',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3934005,
       offenceCode: 'CJ87001',
       offenceStatue: 'CJ87',
@@ -2150,6 +2126,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Sentence Postponed',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3934006,
       offenceCode: 'MD71531',
       offenceStatue: 'MD71',
@@ -2170,6 +2147,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Sentence Postponed',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 2006649,
       offenceCode: 'TH68026',
       offenceStatue: 'TH68',
@@ -2190,6 +2168,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Sentence Postponed',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 2006650,
       offenceCode: 'TH68026',
       offenceStatue: 'TH68',
@@ -2210,6 +2189,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Sentence Postponed',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 2006651,
       offenceCode: 'TH68026',
       offenceStatue: 'TH68',
@@ -2230,6 +2210,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Sentence Postponed',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 2006654,
       offenceCode: 'TH68020',
       offenceStatue: 'TH68',
@@ -2250,6 +2231,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Sentence Postponed',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 2006655,
       offenceCode: 'TH68020',
       offenceStatue: 'TH68',
@@ -2270,6 +2252,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Sentence Postponed',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 2006656,
       offenceCode: 'TH68020',
       offenceStatue: 'TH68',
@@ -2290,6 +2273,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Sentence Postponed',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 2006657,
       offenceCode: 'TH68020',
       offenceStatue: 'TH68',
@@ -2310,6 +2294,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Sentence Postponed',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 2006658,
       offenceCode: 'TH68013',
       offenceStatue: 'TH68',
@@ -2330,6 +2315,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Sentence Postponed',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 2006659,
       offenceCode: 'TH68013',
       offenceStatue: 'TH68',
@@ -2350,6 +2336,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Sentence Postponed',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 2006660,
       offenceCode: 'TH68013',
       offenceStatue: 'TH68',
@@ -2370,6 +2357,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Sentence Postponed',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 2006664,
       offenceCode: 'CJ87001',
       offenceStatue: 'CJ87',
@@ -2390,6 +2378,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Sentence Postponed',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 2006665,
       offenceCode: 'MD71531',
       offenceStatue: 'MD71',
@@ -2410,6 +2399,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Sentence Postponed',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3933995,
       offenceCode: 'TH68026',
       offenceStatue: 'TH68',
@@ -2430,6 +2420,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Sentence Postponed',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3933996,
       offenceCode: 'TH68026',
       offenceStatue: 'TH68',
@@ -2450,6 +2441,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Sentence Postponed',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3933997,
       offenceCode: 'TH68026',
       offenceStatue: 'TH68',
@@ -2470,6 +2462,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Sentence Postponed',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3933998,
       offenceCode: 'TH68020',
       offenceStatue: 'TH68',
@@ -2490,6 +2483,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Sentence Postponed',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3933999,
       offenceCode: 'TH68020',
       offenceStatue: 'TH68',
@@ -2510,6 +2504,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Sentence Postponed',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3934000,
       offenceCode: 'TH68020',
       offenceStatue: 'TH68',
@@ -2530,6 +2525,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Sentence Postponed',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3934001,
       offenceCode: 'TH68020',
       offenceStatue: 'TH68',
@@ -2550,6 +2546,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Sentence Postponed',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3934002,
       offenceCode: 'TH68013',
       offenceStatue: 'TH68',
@@ -2570,6 +2567,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Sentence Postponed',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3934003,
       offenceCode: 'TH68013',
       offenceStatue: 'TH68',
@@ -2590,6 +2588,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Sentence Postponed',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3934004,
       offenceCode: 'TH68013',
       offenceStatue: 'TH68',
@@ -2610,6 +2609,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Sentence Postponed',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3934005,
       offenceCode: 'CJ87001',
       offenceStatue: 'CJ87',
@@ -2630,6 +2630,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Sentence Postponed',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3934006,
       offenceCode: 'MD71531',
       offenceStatue: 'MD71',
@@ -2650,6 +2651,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Imprisonment',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 2006647,
       offenceCode: 'TH68020',
       offenceStatue: 'TH68',
@@ -2672,6 +2674,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Imprisonment',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 2006649,
       offenceCode: 'TH68026',
       offenceStatue: 'TH68',
@@ -2692,6 +2695,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Imprisonment',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 2006650,
       offenceCode: 'TH68026',
       offenceStatue: 'TH68',
@@ -2712,6 +2716,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Imprisonment',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 2006651,
       offenceCode: 'TH68026',
       offenceStatue: 'TH68',
@@ -2732,6 +2737,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Imprisonment',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 2006654,
       offenceCode: 'TH68020',
       offenceStatue: 'TH68',
@@ -2752,6 +2758,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Imprisonment',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 2006655,
       offenceCode: 'TH68020',
       offenceStatue: 'TH68',
@@ -2772,6 +2779,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Imprisonment',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 2006656,
       offenceCode: 'TH68020',
       offenceStatue: 'TH68',
@@ -2792,6 +2800,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Imprisonment',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 2006657,
       offenceCode: 'TH68020',
       offenceStatue: 'TH68',
@@ -2812,6 +2821,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Imprisonment',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 2006658,
       offenceCode: 'TH68013',
       offenceStatue: 'TH68',
@@ -2832,6 +2842,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Imprisonment',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 2006659,
       offenceCode: 'TH68013',
       offenceStatue: 'TH68',
@@ -2852,6 +2863,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Imprisonment',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 2006660,
       offenceCode: 'TH68013',
       offenceStatue: 'TH68',
@@ -2872,6 +2884,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Imprisonment',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 2006664,
       offenceCode: 'CJ87001',
       offenceStatue: 'CJ87',
@@ -2892,6 +2905,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Imprisonment',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 2006665,
       offenceCode: 'MD71531',
       offenceStatue: 'MD71',
@@ -2912,6 +2926,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Imprisonment',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 2233843,
       offenceCode: 'TH68036',
       offenceStatue: 'TH68',
@@ -2934,6 +2949,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Imprisonment',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 2233844,
       offenceCode: 'TH68036',
       offenceStatue: 'TH68',
@@ -2956,6 +2972,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Imprisonment',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 2233862,
       offenceCode: 'CA81001',
       offenceStatue: 'CA81',
@@ -2978,6 +2995,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Imprisonment',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 3933991,
       offenceCode: 'TH68020',
       offenceStatue: 'TH68',
@@ -3000,6 +3018,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Imprisonment',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 3933992,
       offenceCode: 'TH68036',
       offenceStatue: 'TH68',
@@ -3022,6 +3041,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Imprisonment',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 3933993,
       offenceCode: 'TH68036',
       offenceStatue: 'TH68',
@@ -3044,6 +3064,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Imprisonment',
     resultDispositionCode: 'F',
     charge: {
+      active: false,
       chargeId: 3933994,
       offenceCode: 'CA81001',
       offenceStatue: 'CA81',
@@ -3066,6 +3087,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Imprisonment',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 3933995,
       offenceCode: 'TH68026',
       offenceStatue: 'TH68',
@@ -3086,6 +3108,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Imprisonment',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 3933996,
       offenceCode: 'TH68026',
       offenceStatue: 'TH68',
@@ -3106,6 +3129,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Imprisonment',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 3933997,
       offenceCode: 'TH68026',
       offenceStatue: 'TH68',
@@ -3126,6 +3150,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Imprisonment',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 3933998,
       offenceCode: 'TH68020',
       offenceStatue: 'TH68',
@@ -3146,6 +3171,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Imprisonment',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 3933999,
       offenceCode: 'TH68020',
       offenceStatue: 'TH68',
@@ -3166,6 +3192,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Imprisonment',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 3934000,
       offenceCode: 'TH68020',
       offenceStatue: 'TH68',
@@ -3186,6 +3213,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Imprisonment',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 3934001,
       offenceCode: 'TH68020',
       offenceStatue: 'TH68',
@@ -3206,6 +3234,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Imprisonment',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 3934002,
       offenceCode: 'TH68013',
       offenceStatue: 'TH68',
@@ -3226,6 +3255,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Imprisonment',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 3934003,
       offenceCode: 'TH68013',
       offenceStatue: 'TH68',
@@ -3246,6 +3276,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Imprisonment',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 3934004,
       offenceCode: 'TH68013',
       offenceStatue: 'TH68',
@@ -3266,6 +3297,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Imprisonment',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 3934005,
       offenceCode: 'CJ87001',
       offenceStatue: 'CJ87',
@@ -3286,6 +3318,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Imprisonment',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 3934006,
       offenceCode: 'MD71531',
       offenceStatue: 'MD71',
@@ -3306,6 +3339,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Recall to Prison',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 2006647,
       offenceCode: 'TH68020',
       offenceStatue: 'TH68',
@@ -3328,6 +3362,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Recall to Prison',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 2233843,
       offenceCode: 'TH68036',
       offenceStatue: 'TH68',
@@ -3350,6 +3385,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Recall to Prison',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 2233844,
       offenceCode: 'TH68036',
       offenceStatue: 'TH68',
@@ -3372,6 +3408,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Recall to Prison',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 2233862,
       offenceCode: 'CA81001',
       offenceStatue: 'CA81',
@@ -3394,6 +3431,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Remand in Custody (Bail Refused)',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 2992518,
       offenceCode: 'TH68010',
       offenceStatue: 'TH68',
@@ -3413,6 +3451,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Recall to Prison',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 3933991,
       offenceCode: 'TH68020',
       offenceStatue: 'TH68',
@@ -3435,6 +3474,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Recall to Prison',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 3933992,
       offenceCode: 'TH68036',
       offenceStatue: 'TH68',
@@ -3457,6 +3497,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Recall to Prison',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 3933993,
       offenceCode: 'TH68036',
       offenceStatue: 'TH68',
@@ -3479,6 +3520,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Recall to Prison',
     resultDispositionCode: 'F',
     charge: {
+      active: false,
       chargeId: 3933994,
       offenceCode: 'CA81001',
       offenceStatue: 'CA81',
@@ -3501,6 +3543,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Remand in Custody (Bail Refused)',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3934008,
       offenceCode: 'TH68010',
       offenceStatue: 'TH68',
@@ -3520,6 +3563,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Remand in Custody (Bail Refused)',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 2992518,
       offenceCode: 'TH68010',
       offenceStatue: 'TH68',
@@ -3539,6 +3583,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Remand in Custody (Bail Refused)',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3934008,
       offenceCode: 'TH68010',
       offenceStatue: 'TH68',
@@ -3558,6 +3603,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Remand on Conditional Bail',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 2992518,
       offenceCode: 'TH68010',
       offenceStatue: 'TH68',
@@ -3577,6 +3623,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Remand on Conditional Bail',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3934008,
       offenceCode: 'TH68010',
       offenceStatue: 'TH68',
@@ -3596,6 +3643,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Remand in Custody (Bail Refused)',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 2992518,
       offenceCode: 'TH68010',
       offenceStatue: 'TH68',
@@ -3615,6 +3663,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Remand in Custody (Bail Refused)',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3934008,
       offenceCode: 'TH68010',
       offenceStatue: 'TH68',
@@ -3634,6 +3683,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Recall to Prison',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 2006647,
       offenceCode: 'TH68020',
       offenceStatue: 'TH68',
@@ -3656,6 +3706,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Recall to Prison',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 2233843,
       offenceCode: 'TH68036',
       offenceStatue: 'TH68',
@@ -3678,6 +3729,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Recall to Prison',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 2233844,
       offenceCode: 'TH68036',
       offenceStatue: 'TH68',
@@ -3700,6 +3752,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Recall to Prison',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 2233862,
       offenceCode: 'CA81001',
       offenceStatue: 'CA81',
@@ -3722,6 +3775,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Recall to Prison',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 3933991,
       offenceCode: 'TH68020',
       offenceStatue: 'TH68',
@@ -3744,6 +3798,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Recall to Prison',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 3933992,
       offenceCode: 'TH68036',
       offenceStatue: 'TH68',
@@ -3766,6 +3821,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Recall to Prison',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 3933993,
       offenceCode: 'TH68036',
       offenceStatue: 'TH68',
@@ -3788,6 +3844,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Recall to Prison',
     resultDispositionCode: 'F',
     charge: {
+      active: false,
       chargeId: 3933994,
       offenceCode: 'CA81001',
       offenceStatue: 'CA81',
@@ -3810,6 +3867,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Dismissed',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 2992518,
       offenceCode: 'TH68010',
       offenceStatue: 'TH68',
@@ -3829,6 +3887,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Dismissed',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 3934008,
       offenceCode: 'TH68010',
       offenceStatue: 'TH68',
@@ -3848,6 +3907,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Recall to Prison',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 2006647,
       offenceCode: 'TH68020',
       offenceStatue: 'TH68',
@@ -3870,6 +3930,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Recall to Prison',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 2233843,
       offenceCode: 'TH68036',
       offenceStatue: 'TH68',
@@ -3892,6 +3953,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Recall to Prison',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 2233844,
       offenceCode: 'TH68036',
       offenceStatue: 'TH68',
@@ -3914,6 +3976,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Recall to Prison',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 2233862,
       offenceCode: 'CA81001',
       offenceStatue: 'CA81',
@@ -3936,6 +3999,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Recall to Prison',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 3933991,
       offenceCode: 'TH68020',
       offenceStatue: 'TH68',
@@ -3958,6 +4022,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Recall to Prison',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 3933992,
       offenceCode: 'TH68036',
       offenceStatue: 'TH68',
@@ -3980,6 +4045,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Recall to Prison',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 3933993,
       offenceCode: 'TH68036',
       offenceStatue: 'TH68',
@@ -4002,6 +4068,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Recall to Prison',
     resultDispositionCode: 'F',
     charge: {
+      active: false,
       chargeId: 3933994,
       offenceCode: 'CA81001',
       offenceStatue: 'CA81',
@@ -4024,6 +4091,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Commit/Transfer/Send to Crown Court for Trial in Custody',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3142467,
       offenceCode: 'TH68036',
       offenceStatue: 'TH68',
@@ -4046,6 +4114,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Commit/Transfer/Send to Crown Court for Trial in Custody',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3142468,
       offenceCode: 'TH68001',
       offenceStatue: 'TH68',
@@ -4068,6 +4137,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Commit/Transfer/Send to Crown Court for Trial in Custody',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3934009,
       offenceCode: 'TH68036',
       offenceStatue: 'TH68',
@@ -4090,6 +4160,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Commit/Transfer/Send to Crown Court for Trial in Custody',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3934010,
       offenceCode: 'TH68001',
       offenceStatue: 'TH68',
@@ -4112,6 +4183,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Recall to Prison',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 2006647,
       offenceCode: 'TH68020',
       offenceStatue: 'TH68',
@@ -4134,6 +4206,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Recall to Prison',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 2233843,
       offenceCode: 'TH68036',
       offenceStatue: 'TH68',
@@ -4156,6 +4229,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Recall to Prison',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 2233844,
       offenceCode: 'TH68036',
       offenceStatue: 'TH68',
@@ -4178,6 +4252,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Recall to Prison',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 2233862,
       offenceCode: 'CA81001',
       offenceStatue: 'CA81',
@@ -4200,6 +4275,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Recall to Prison',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 3933991,
       offenceCode: 'TH68020',
       offenceStatue: 'TH68',
@@ -4222,6 +4298,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Recall to Prison',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 3933992,
       offenceCode: 'TH68036',
       offenceStatue: 'TH68',
@@ -4244,6 +4321,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Recall to Prison',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 3933993,
       offenceCode: 'TH68036',
       offenceStatue: 'TH68',
@@ -4266,6 +4344,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Recall to Prison',
     resultDispositionCode: 'F',
     charge: {
+      active: false,
       chargeId: 3933994,
       offenceCode: 'CA81001',
       offenceStatue: 'CA81',
@@ -4288,6 +4367,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Sentence Postponed',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3142467,
       offenceCode: 'TH68036',
       offenceStatue: 'TH68',
@@ -4310,6 +4390,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Sentence Postponed',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3142468,
       offenceCode: 'TH68001',
       offenceStatue: 'TH68',
@@ -4332,6 +4413,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Sentence Postponed',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3934009,
       offenceCode: 'TH68036',
       offenceStatue: 'TH68',
@@ -4354,6 +4436,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Sentence Postponed',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3934010,
       offenceCode: 'TH68001',
       offenceStatue: 'TH68',
@@ -4376,6 +4459,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Imprisonment',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 3142467,
       offenceCode: 'TH68036',
       offenceStatue: 'TH68',
@@ -4398,6 +4482,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Imprisonment',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 3142468,
       offenceCode: 'TH68001',
       offenceStatue: 'TH68',
@@ -4420,6 +4505,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Imprisonment',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 3934009,
       offenceCode: 'TH68036',
       offenceStatue: 'TH68',
@@ -4442,6 +4528,7 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
     resultDescription: 'Imprisonment',
     resultDispositionCode: 'F',
     charge: {
+      active: true,
       chargeId: 3934010,
       offenceCode: 'TH68001',
       offenceStatue: 'TH68',
@@ -4454,6 +4541,24 @@ export const CourtDateResultsUnsentencedMockA: CourtDateResults[] = [
       sentenceSequence: 12,
       sentenceDate: '2015-09-10',
       resultDescription: 'Imprisonment',
+    },
+    bookingId: 1207160,
+  },
+  {
+    id: 512784873,
+    date: '2015-09-10',
+    charge: {
+      active: false,
+      chargeId: 3934011,
+      offenceCode: 'TH68001',
+      offenceStatue: 'TH68',
+      offenceDescription: 'Theft from the person of another',
+      offenceDate: '2015-08-27',
+      guilty: false,
+      courtCaseId: 1564685,
+      courtCaseRef: 'T20150854',
+      courtLocation: 'Sheffield Crown Court',
+      resultDescription: 'Withdrawn',
     },
     bookingId: 1207160,
   },
@@ -4467,6 +4572,7 @@ export const CourtDateResultsUnsentencedMockB: CourtDateResults[] = [
     resultDescription: 'Commit/Transfer/Send to Crown Court for Trial in Custody',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3589908,
       offenceCode: 'COML025',
       offenceStatue: 'COML',
@@ -4488,6 +4594,7 @@ export const CourtDateResultsUnsentencedMockB: CourtDateResults[] = [
     resultDescription: 'Commit/Transfer/Send to Crown Court for Trial in Custody',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3589908,
       offenceCode: 'COML025',
       offenceStatue: 'COML',
@@ -4509,6 +4616,7 @@ export const CourtDateResultsUnsentencedMockB: CourtDateResults[] = [
     resultDescription: 'Commit/Transfer/Send to Crown Court for Trial in Custody',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3589909,
       offenceCode: 'COML025A',
       offenceStatue: 'COML',
@@ -4530,6 +4638,7 @@ export const CourtDateResultsUnsentencedMockB: CourtDateResults[] = [
     resultDescription: 'Commit/Transfer/Send to Crown Court for Trial in Custody',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3589908,
       offenceCode: 'COML025',
       offenceStatue: 'COML',
@@ -4551,6 +4660,7 @@ export const CourtDateResultsUnsentencedMockB: CourtDateResults[] = [
     resultDescription: 'Commit/Transfer/Send to Crown Court for Trial in Custody',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3589909,
       offenceCode: 'COML025A',
       offenceStatue: 'COML',
@@ -4572,6 +4682,7 @@ export const CourtDateResultsUnsentencedMockB: CourtDateResults[] = [
     resultDescription: 'Commit/Transfer/Send to Crown Court for Trial in Custody',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3589908,
       offenceCode: 'COML025',
       offenceStatue: 'COML',
@@ -4593,6 +4704,7 @@ export const CourtDateResultsUnsentencedMockB: CourtDateResults[] = [
     resultDescription: 'Commit/Transfer/Send to Crown Court for Trial in Custody',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3589909,
       offenceCode: 'COML025A',
       offenceStatue: 'COML',
@@ -4614,6 +4726,7 @@ export const CourtDateResultsUnsentencedMockB: CourtDateResults[] = [
     resultDescription: 'Commit/Transfer/Send to Crown Court for Trial in Custody',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3589908,
       offenceCode: 'COML025',
       offenceStatue: 'COML',
@@ -4635,6 +4748,7 @@ export const CourtDateResultsUnsentencedMockB: CourtDateResults[] = [
     resultDescription: 'Commit/Transfer/Send to Crown Court for Trial in Custody',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3589909,
       offenceCode: 'COML025A',
       offenceStatue: 'COML',
@@ -4656,6 +4770,7 @@ export const CourtDateResultsUnsentencedMockB: CourtDateResults[] = [
     resultDescription: 'Commit/Transfer/Send to Crown Court for Trial in Custody',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3589908,
       offenceCode: 'COML025',
       offenceStatue: 'COML',
@@ -4677,6 +4792,7 @@ export const CourtDateResultsUnsentencedMockB: CourtDateResults[] = [
     resultDescription: 'Commit/Transfer/Send to Crown Court for Trial in Custody',
     resultDispositionCode: 'I',
     charge: {
+      active: true,
       chargeId: 3589909,
       offenceCode: 'COML025A',
       offenceStatue: 'COML',

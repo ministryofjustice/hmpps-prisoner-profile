@@ -176,9 +176,20 @@ context('Offences Page Sentenced', () => {
       offencesPage.sectionSumaryOffences().contains('Recall to Prison')
     })
 
-    it('Should not display accordion toggle if no sentences/offences/terms', () => {
+    it('shows active charges and omits inactive charges from the same case', () => {
       const offencesPage = Page.verifyOnPage(OffencesPage)
-      offencesPage.sectionSummaryUnsentencedNoToggle().should('exist')
+      offencesPage.showAllText().click({ force: true })
+
+      offencesPage
+        .courtCasesAndOffencesCard()
+        .contains('Theft - other - including theft by finding')
+        .should('be.visible')
+      offencesPage.courtCasesAndOffencesCard().should('not.contain.text', 'Vehicle interference - motor vehicle')
+    })
+
+    it('shows the case summary without an accordion toggle when all its charges are inactive', () => {
+      const offencesPage = Page.verifyOnPage(OffencesPage)
+      offencesPage.sectionSummaryUnsentencedNoToggle().contains('T20150854').should('be.visible')
       offencesPage.sectionSummaryUnsentencedNoToggle().should('not.have.class', 'govuk-accordion__section')
       offencesPage.sectionSummaryUnsentencedNoToggle().find('.govuk-accordion__section-toggle').should('not.exist')
     })

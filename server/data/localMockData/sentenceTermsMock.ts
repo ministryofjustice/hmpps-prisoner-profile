@@ -352,6 +352,7 @@ export const MappedUnsentencedCourtCasesMock: UnsentencedCourtCase[] = [
         resultDescription: 'Commit/Transfer/Send to Crown Court for Trial in Custody',
         resultDispositionCode: 'I',
         charge: {
+          active: true,
           chargeId: 3589908,
           offenceCode: 'COML025',
           offenceStatue: 'COML',
@@ -373,6 +374,7 @@ export const MappedUnsentencedCourtCasesMock: UnsentencedCourtCase[] = [
         resultDescription: 'Commit/Transfer/Send to Crown Court for Trial in Custody',
         resultDispositionCode: 'I',
         charge: {
+          active: true,
           chargeId: 3589909,
           offenceCode: 'COML025A',
           offenceStatue: 'COML',
