@@ -10,7 +10,6 @@ import OverviewNonAssociation from '../services/interfaces/overviewPageService/O
 import ScheduledEvent from '../data/interfaces/prisonApi/ScheduledEvent'
 import ReferenceCode from '../data/interfaces/prisonApi/ReferenceCode'
 import CommunityManager from '../data/interfaces/deliusApi/CommunityManager'
-import Address from '../services/interfaces/personalPageService/Address'
 import { HmppsUser } from '../interfaces/HmppsUser'
 import logger from '../../logger'
 import { QueryParams, QueryParamValue } from '../interfaces/QueryParams'
@@ -18,6 +17,7 @@ import { pluralise } from './pluralise'
 import { PersonIntegrationDistinguishingMarkImageDetail } from '../data/interfaces/personIntegrationApi/personIntegrationApiClient'
 import { PersonalRelationshipsContact } from '../data/interfaces/personalRelationshipsApi/personalRelationshipsApiClient'
 import { ReferenceDataOverride } from '../controllers/personal/referenceDataOverride'
+import PrisonApiAddress from '../data/interfaces/prisonApi/PrisonApiAddress'
 
 const properCase = (word: string): string =>
   word.length >= 1 ? word[0].toUpperCase() + word.toLowerCase().slice(1) : word
@@ -341,7 +341,15 @@ export const generateListMetadata = <T extends PagedListQueryParams>(
 export const formatCurrency = (number: number, currency: string): string =>
   typeof number === 'number' ? number.toLocaleString('en-GB', { style: 'currency', currency: currency || 'GBP' }) : ''
 
-export const addressToLines = ({ flat, premise, street, town, county, postalCode, country }: Address): string[] => {
+export const addressToLines = ({
+  flat,
+  premise,
+  street,
+  town,
+  county,
+  postalCode,
+  country,
+}: PrisonApiAddress): string[] => {
   let lineOne = [premise, street].filter(s => s).join(', ')
   if (flat) {
     lineOne = `${/flat/i.test(flat) ? '' : 'Flat '}${flat}, ${lineOne}`

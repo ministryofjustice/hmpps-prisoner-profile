@@ -77,18 +77,7 @@ export default class AddressPhoneNumberController {
       return res.render('pages/edit/addressPhoneNumbers', {
         pageTitle: `${isChanging ? 'Change a phone number for this address' : 'Add a phone number for this address'} - Prisoner personal details`,
         formTitle: isChanging ? 'Change the phone number for this address' : 'Add a phone number for this address',
-        addressLines: [
-          ...(address.noFixedAddress ? ['No fixed address'] : []),
-          ...addressToLines({
-            flat: address.flat,
-            premise: address.premise,
-            street: address.street,
-            town: address.town,
-            county: address.county,
-            postalCode: address.postalCode,
-            country: address.country,
-          }),
-        ],
+        addressLines: [...(address.noFixedAddress ? ['No fixed address'] : []), ...addressToLines(address)],
         phoneNumbers: phoneNumbers.map((phoneNumber, index) => ({
           ...phoneNumber,
           index,

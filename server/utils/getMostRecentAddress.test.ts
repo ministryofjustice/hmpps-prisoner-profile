@@ -1,5 +1,5 @@
 import { addDays, format, subDays } from 'date-fns'
-import Address from '../data/interfaces/prisonApi/Address'
+import PrisonApiAddress from '../data/interfaces/prisonApi/PrisonApiAddress'
 import { getMostRecentAddress } from './getMostRecentAddress'
 
 describe('getMostRecentAddress', () => {
@@ -14,14 +14,14 @@ describe('getMostRecentAddress', () => {
 
   describe('Given no addresses', () => {
     it('returns undefined', () => {
-      const addresses: Address[] = []
+      const addresses: PrisonApiAddress[] = []
       expect(getMostRecentAddress(addresses)).toBeUndefined()
     })
   })
 
   describe('Given no active addresses', () => {
     it('returns undefined', () => {
-      const addresses: Address[] = [
+      const addresses: PrisonApiAddress[] = [
         { primary: true, mail: false, noFixedAddress: false, endDate: dateInThePast(3) },
         { primary: false, mail: false, noFixedAddress: false, endDate: dateInThePast(30) },
       ]
@@ -35,7 +35,7 @@ describe('getMostRecentAddress', () => {
     describe('and there is a primary address', () => {
       describe('with no end date', () => {
         it('returns the primary address', () => {
-          const addresses: Address[] = [
+          const addresses: PrisonApiAddress[] = [
             { primary: false, mail: false, noFixedAddress: false, premise: 'Some address' },
             { primary: true, mail: false, noFixedAddress: false, premise: 'Example address' },
           ]
@@ -47,7 +47,7 @@ describe('getMostRecentAddress', () => {
       describe('with an end date in the future', () => {
         it('returns the primary address', () => {
           const endDate: string = formatDate(addDays(new Date(), 3))
-          const addresses: Address[] = [
+          const addresses: PrisonApiAddress[] = [
             { primary: false, mail: false, noFixedAddress: false, premise: 'Some address', endDate },
             { primary: true, mail: false, noFixedAddress: false, premise: 'Example address', endDate },
           ]
@@ -60,7 +60,7 @@ describe('getMostRecentAddress', () => {
     describe('and no primary address', () => {
       describe('and there is a home address', () => {
         it.each(['home', 'HOME', 'HoMe'])('returns the home address (type: %s)', (type: string) => {
-          const addresses: Address[] = [
+          const addresses: PrisonApiAddress[] = [
             { primary: false, mail: false, noFixedAddress: false, premise: 'Some other address', addressType: 'away' },
             { primary: false, mail: false, noFixedAddress: false, premise: 'Some address', addressType: type },
           ]
@@ -70,7 +70,7 @@ describe('getMostRecentAddress', () => {
       })
       describe('and there are multiple home addresses', () => {
         it('returns the one with the earliest start date', () => {
-          const addresses: Address[] = [
+          const addresses: PrisonApiAddress[] = [
             {
               primary: false,
               mail: false,
@@ -95,7 +95,7 @@ describe('getMostRecentAddress', () => {
       describe('and no addresses are a home address', () => {
         describe('and there is one address', () => {
           it('returns the address', () => {
-            const addresses: Address[] = [
+            const addresses: PrisonApiAddress[] = [
               { primary: false, mail: false, noFixedAddress: false, premise: 'Some other address' },
             ]
 
@@ -105,7 +105,7 @@ describe('getMostRecentAddress', () => {
 
         describe('and there are multiple addresses', () => {
           it('returns the one with the earliest start date', () => {
-            const addresses: Address[] = [
+            const addresses: PrisonApiAddress[] = [
               {
                 primary: false,
                 mail: false,

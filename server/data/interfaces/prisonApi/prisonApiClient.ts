@@ -15,7 +15,7 @@ import CourtCase from './CourtCase'
 import OffenderSentenceTerms from './OffenderSentenceTerms'
 import OffenceHistoryDetail from './OffenceHistoryDetail'
 import PrisonerSentenceDetails from './PrisonerSentenceDetails'
-import Address from './Address'
+import PrisonApiAddress from './PrisonApiAddress'
 import ReferenceCode, { ReferenceCodeDomain } from './ReferenceCode'
 import { ReasonableAdjustments } from './ReasonableAdjustment'
 import CourtDateResults from './CourtDateResults'
@@ -97,9 +97,9 @@ export interface PrisonApiClient {
 
   getPrisonerSentenceDetails(prisonerNumber: string): Promise<PrisonerSentenceDetails>
 
-  getAddresses(prisonerNumber: string): Promise<Address[] | null>
+  getAddresses(prisonerNumber: string): Promise<PrisonApiAddress[] | null>
 
-  getAddressesForPerson(personId: number): Promise<Address[]>
+  getAddressesForPerson(personId: number): Promise<PrisonApiAddress[]>
 
   getOffenderContacts(prisonerNumber: string): Promise<OffenderContacts>
 
