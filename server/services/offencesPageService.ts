@@ -151,7 +151,11 @@ export default class OffencesPageService {
   }
 
   getUniqueChargesFromCourtDateResults(courtDateResults: CourtDateResults[]) {
-    return [...new Map(courtDateResults?.map(item => [item.charge.chargeId, item])).values()]
+    return [
+      ...new Map(
+        courtDateResults?.filter(item => item.charge?.active)?.map(item => [item.charge.chargeId, item]),
+      ).values(),
+    ]
   }
 
   mapUnsentencedCourtCases(courtCaseData: CourtCase[], courtDateResults: CourtDateResults[]): UnsentencedCourtCase[] {

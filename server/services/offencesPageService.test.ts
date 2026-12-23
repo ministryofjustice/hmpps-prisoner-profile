@@ -20,8 +20,8 @@ import {
 } from '../data/localMockData/offencesPageMock'
 import { prisonApiClientMock } from '../../tests/mocks/prisonApiClientMock'
 import {
+  CourtDateResultsUnsentencedMock,
   CourtDateResultsUnsentencedMockB,
-  UniqueCourtDateResultsUnsentencedMockA,
 } from '../data/localMockData/courtDateResultsMock'
 import { SentenceSummaryWithSentenceMock } from '../data/localMockData/sentenceSummaryMock'
 import SentenceSummary from '../data/interfaces/prisonApi/SentenceSummary'
@@ -484,10 +484,40 @@ describe('OffencesPageService', () => {
       expect(res).toEqual(CourtCasesUnsentencedMockA[0].agency.description)
     })
 
-    it('Get unique charges from court date results', async () => {
-      const offencesPageService = offencesPageServiceConstruct()
-      const res = offencesPageService.getUniqueChargesFromCourtDateResults(CourtDateResultsUnsentencedMockB)
-      expect(res).toEqual(UniqueCourtDateResultsUnsentencedMockA)
+    describe('getUniqueChargesFromCourtDateResults', () => {
+      it('Get unique charges from court date results', async () => {
+        const offencesPageService = offencesPageServiceConstruct()
+        const res = offencesPageService.getUniqueChargesFromCourtDateResults(CourtDateResultsUnsentencedMock)
+
+        // Expect the last hearing for each of the two charges to be returned:
+        expect(res).toEqual(CourtDateResultsUnsentencedMock.slice(-2))
+      })
+
+      describe('With inactive charges', () => {
+        const courtDateResultInactiveCharge = {
+          ...CourtDateResultsUnsentencedMock[0],
+          charge: {
+            ...CourtDateResultsUnsentencedMock[0].charge,
+            chargeId: 99999,
+            active: false,
+          },
+        }
+        const courtDateResultsWithInactiveCharge = [...CourtDateResultsUnsentencedMock, courtDateResultInactiveCharge]
+
+        it('returns only unique active charges', async () => {
+          const offencesPageService = offencesPageServiceConstruct()
+          const res = offencesPageService.getUniqueChargesFromCourtDateResults(courtDateResultsWithInactiveCharge)
+
+          expect(res).toEqual(CourtDateResultsUnsentencedMock.slice(-2))
+        })
+
+        it('returns empty when all results are for inactive charges ', async () => {
+          const offencesPageService = offencesPageServiceConstruct()
+          const res = offencesPageService.getUniqueChargesFromCourtDateResults([courtDateResultInactiveCharge])
+
+          expect(res).toEqual([])
+        })
+      })
     })
   })
 
