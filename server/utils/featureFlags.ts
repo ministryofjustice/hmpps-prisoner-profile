@@ -37,5 +37,8 @@ export const offencesMoved: FeatureFlagMethod = scheduledFeatureFlag(config.feat
 
 export const propertySummaryTileEnabled: FeatureFlagMethod = () => config.featureToggles.propertySummaryTileEnabled
 
+export const addressContactCaseloadCheckEnabled: FeatureFlagMethod = () =>
+  config.featureToggles.addressContactCaseloadCheckEnabled
+
 export const retiredFieldsAlertsDecember2026Enabled: FeatureFlagMethod = () =>
   isAfter(Date.now(), config.featureToggles.retiredFieldsAlerts.enabledFrom)

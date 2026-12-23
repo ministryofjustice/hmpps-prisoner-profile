@@ -44,14 +44,14 @@
       text: "Addresses",
       href: "#addresses",
       template: "partials/personalPage/addresses.njk",
-      condition: isGranted(CorePersonRecordPermission.read_address, prisonerPermissions) and isInUsersCaseLoad(prisonId, user) and not isHighProfilePrisonerOutsideCaseloads
+      condition: isGranted(CorePersonRecordPermission.read_address, prisonerPermissions) and (not addressContactCaseloadCheckEnabled() or isInUsersCaseLoad(prisonId, user)) and not isHighProfilePrisonerOutsideCaseloads
     },
     {
       id: "global-numbers-and-email-addresses",
       text: "Phone and email",
       href: "#phones-and-emails",
       template: "partials/personalPage/globalNumbersAndEmailAddresses.njk",
-      condition: (isGranted(CorePersonRecordPermission.read_phone_numbers, prisonerPermissions) or isGranted(CorePersonRecordPermission.read_email_addresses, prisonerPermissions)) and isInUsersCaseLoad(prisonId, user)
+      condition: (isGranted(CorePersonRecordPermission.read_phone_numbers, prisonerPermissions) or isGranted(CorePersonRecordPermission.read_email_addresses, prisonerPermissions)) and (not addressContactCaseloadCheckEnabled() or isInUsersCaseLoad(prisonId, user))
     },
     {
       text: "Next of kin",
