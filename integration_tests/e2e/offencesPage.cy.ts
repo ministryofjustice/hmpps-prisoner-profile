@@ -176,13 +176,6 @@ context('Offences Page Sentenced', () => {
       offencesPage.sectionSumaryOffences().contains('Recall to Prison')
     })
 
-    it('Should not contain inactive charges', () => {
-      const offencesPage = Page.verifyOnPage(OffencesPage)
-      offencesPage.showAllText().click({ force: true })
-      offencesPage.sectionSumaryOffences().should('exist')
-      offencesPage.sectionSumaryOffences().should('not.contain.text', 'Vehicle interference - motor vehicle')
-    })
-
     it('Should not display accordion toggle if no sentences/offences/terms', () => {
       const offencesPage = Page.verifyOnPage(OffencesPage)
       offencesPage.sectionSummaryUnsentencedNoToggle().should('exist')

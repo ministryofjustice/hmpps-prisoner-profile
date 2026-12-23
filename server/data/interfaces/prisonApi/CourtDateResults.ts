@@ -22,5 +22,4 @@ interface Charge {
   sentenceSequence?: number
   sentenceDate?: string
   resultDescription: string
-  active?: boolean
 }
