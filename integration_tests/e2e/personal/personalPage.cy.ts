@@ -107,6 +107,18 @@ context('When signed in', () => {
       page.sidebarLinks().should('not.contain.text', 'Property')
     })
 
+    it('Hides the addresses card', () => {
+      const page = Page.verifyOnPage(PersonalPage)
+      cy.getDataQa('hidden-addresses').should('exist')
+      page.sidebarLinks().should('not.contain.text', 'Addresses')
+    })
+
+    it('Hides the phone and email card', () => {
+      const page = Page.verifyOnPage(PersonalPage)
+      cy.getDataQa('hidden-global-numbers-and-email-addresses').should('exist')
+      page.sidebarLinks().should('not.contain.text', 'Phone and email')
+    })
+
     it('Hides the fields within personal details', () => {
       cy.getDataQa('hidden-city-or-town-of-birth-key').should('exist')
       cy.getDataQa('hidden-country-of-birth-key').should('exist')

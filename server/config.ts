@@ -447,6 +447,7 @@ export default {
     },
 
     propertySummaryTileEnabled: toBoolean(get('PROPERTY_SUMMARY_TILE_ENABLED', 'false')),
+    addressContactCaseloadCheckEnabled: toBoolean(get('ADDRESS_CONTACT_CASELOAD_CHECK_ENABLED', 'false')),
     csraServiceEnabled: toBoolean(get('CSRA_SERVICE_ENABLED', 'false')),
 
     retiredFieldsAlerts: {

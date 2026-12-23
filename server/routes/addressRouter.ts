@@ -1,4 +1,5 @@
-import { Router } from 'express'
+import { type RequestHandler, Router } from 'express'
+import { NotFound } from 'http-errors'
 import {
   CorePersonRecordPermission,
   PrisonerBasePermission,
@@ -12,8 +13,21 @@ import { Page } from '../services/interfaces/auditService/page'
 import getPrisonerData from '../middleware/getPrisonerDataMiddleware'
 import getDuplicatePrisonerData from '../middleware/getDuplicatePrisonerDataMiddleware'
 import { featureFlagGuard } from '../middleware/featureFlagGuard'
-import { editAddressSpecificPhoneNumbersEnabled } from '../utils/featureFlags'
+import { addressContactCaseloadCheckEnabled, editAddressSpecificPhoneNumbersEnabled } from '../utils/featureFlags'
 import { highProfilePrisonerGuard } from '../middleware/highProfilePrisonerGuard'
+import { isInUsersCaseLoad } from '../utils/utils'
+import { PrisonUser } from '../interfaces/HmppsUser'
+
+const addressCaseloadGuard: RequestHandler = (req, res, next) => {
+  if (!addressContactCaseloadCheckEnabled()) {
+    return next()
+  }
+  const { prisonId } = req.middleware.prisonerData
+  if (isInUsersCaseLoad(prisonId, res.locals.user as PrisonUser)) {
+    return next()
+  }
+  return next(new NotFound('User is not allowed to access this page'))
+}
 
 export default function addressRouter(services: Services): Router {
   const router = Router()
@@ -73,6 +87,7 @@ export default function addressRouter(services: Services): Router {
     getDuplicatePrisonerData(services),
     prisonerPermissionsGuard(prisonPermissionsService, { requestDependentOn: [PrisonerBasePermission.read] }),
     highProfilePrisonerGuard('outside-caseloads'),
+    addressCaseloadGuard,
     (req, res) => addressController.displayAddresses(req, res),
   )
 
