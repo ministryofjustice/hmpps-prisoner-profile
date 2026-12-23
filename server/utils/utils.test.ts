@@ -64,7 +64,6 @@ import config from '../config'
 import ReferenceCode from '../data/interfaces/prisonApi/ReferenceCode'
 import type { AlertsListQueryParams } from '../data/interfaces/prisonApi/PagedList'
 import CommunityManager from '../data/interfaces/deliusApi/CommunityManager'
-import Address from '../services/interfaces/personalPageService/Address'
 import type { SortOption } from '../interfaces/SortParams'
 import { PersonalRelationshipsContact } from '../data/interfaces/personalRelationshipsApi/personalRelationshipsApiClient'
 import { ReferenceDataOverride } from '../controllers/personal/referenceDataOverride'
@@ -72,6 +71,7 @@ import { emptyAlertsMock, pagedActiveAlertsMock } from '../data/localMockData/pa
 import { CaseLoadsDummyDataB } from '../data/localMockData/caseLoad'
 import { mockPrisonerContact } from '../data/localMockData/contactDetail'
 import { azureUserMock, externalUserMock, prisonUserMock, probationUserMock } from '../data/localMockData/user'
+import PrisonApiAddress from '../data/interfaces/prisonApi/PrisonApiAddress'
 
 describe('utils', () => {
   describe('convert to title case', () => {
@@ -339,7 +339,7 @@ describe('utils', () => {
 
   describe('Address to lines', () => {
     it('Maps a full address', () => {
-      const address: Address = {
+      const address: PrisonApiAddress = {
         flat: '7',
         premise: 'some premise',
         street: 'street field',
@@ -348,7 +348,7 @@ describe('utils', () => {
         postalCode: 'LS1 AAA',
         county: 'West Yorkshire',
         country: 'England',
-      }
+      } as PrisonApiAddress
 
       const lines = addressToLines(address)
       expect(lines[0]).toEqual('Flat 7, some premise, street field')
@@ -359,24 +359,24 @@ describe('utils', () => {
     })
 
     it('Does not add Flat prefix if it already exists', () => {
-      const address: Address = {
+      const address: PrisonApiAddress = {
         flat: 'flat 7',
         premise: 'some premise',
         street: 'street field',
-      }
+      } as PrisonApiAddress
 
       expect(addressToLines(address)[0]).toEqual('flat 7, some premise, street field')
     })
 
     it('Maps a partial address', () => {
-      const address: Address = {
+      const address: PrisonApiAddress = {
         premise: 'premises address',
         street: 'street field',
         locality: 'locality field',
         postalCode: 'LS1 AAA',
         county: 'West Yorkshire',
         country: 'England',
-      }
+      } as PrisonApiAddress
 
       const lines = addressToLines(address)
       expect(lines[0]).toEqual('premises address, street field')
@@ -386,18 +386,18 @@ describe('utils', () => {
     })
 
     it('does not return a country on its own', () => {
-      const address: Address = {
+      const address: PrisonApiAddress = {
         country: 'England',
-      }
+      } as PrisonApiAddress
 
       const lines = addressToLines(address)
       expect(lines).toEqual([])
     })
 
     it('does return single lines that are not country', () => {
-      const address: Address = {
+      const address: PrisonApiAddress = {
         premise: 'premises address',
-      }
+      } as PrisonApiAddress
 
       const lines = addressToLines(address)
       expect(lines).toEqual(['premises address'])

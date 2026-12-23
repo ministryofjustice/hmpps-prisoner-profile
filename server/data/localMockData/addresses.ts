@@ -1,4 +1,4 @@
-import Address from '../interfaces/prisonApi/Address'
+import Address from '../interfaces/prisonApi/PrisonApiAddress'
 
 export const mockAddresses: Address[] = [
   {

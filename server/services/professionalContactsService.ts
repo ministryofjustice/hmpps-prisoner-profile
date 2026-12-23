@@ -10,7 +10,7 @@ import {
   sortByDateTime,
   SortType,
 } from '../utils/utils'
-import Address from '../data/interfaces/prisonApi/Address'
+import PrisonApiAddress from '../data/interfaces/prisonApi/PrisonApiAddress'
 import StaffContacts, { Contact, YouthStaffContacts } from '../data/interfaces/prisonApi/StaffContacts'
 import { PrisonerProfileDeliusApiClient } from '../data/interfaces/deliusApi/prisonerProfileDeliusApiClient'
 import CommunityManager from '../data/interfaces/deliusApi/CommunityManager'
@@ -35,7 +35,7 @@ interface ProfessionalContact {
   teamName?: string
   emails: string[]
   phones: string[]
-  address?: Address & { label: string }
+  address?: PrisonApiAddress & { label: string }
   unallocated?: boolean
 }
 
@@ -181,7 +181,7 @@ export default class ProfessionalContactsService {
     }
   }
 
-  private sortByPrimaryAndStartDate = (left: Address, right: Address) => {
+  private sortByPrimaryAndStartDate = (left: PrisonApiAddress, right: PrisonApiAddress) => {
     if (left.primary && !right.primary) return -1
     if (!left.primary && right.primary) return 1
 
@@ -456,7 +456,7 @@ function mapPomToProfessionalContact(
 
 function mapPrisonApiContactToProfessionalContact(
   contact: Contact,
-  address: Address,
+  address: PrisonApiAddress,
   emails: AgenciesEmail[],
   phones: Telephone[],
 ): Result<ProfessionalContact, ProfessionalContactApiError> {

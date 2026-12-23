@@ -1,13 +1,13 @@
-import { isBefore, compareAsc } from 'date-fns'
-import Address from '../data/interfaces/prisonApi/Address'
+import { compareAsc, isBefore } from 'date-fns'
+import PrisonApiAddress from '../data/interfaces/prisonApi/PrisonApiAddress'
 
-const sortAddressesByStartDate = (leftAddress: Address, rightAddress: Address) => {
+const sortAddressesByStartDate = (leftAddress: PrisonApiAddress, rightAddress: PrisonApiAddress) => {
   const left = leftAddress.startDate ? new Date(leftAddress.startDate) : new Date()
   const right = rightAddress.startDate ? new Date(rightAddress.startDate) : new Date()
   return compareAsc(left, right)
 }
 
-export const getMostRecentAddress = (addresses: Address[] = []): Address | undefined => {
+export const getMostRecentAddress = (addresses: PrisonApiAddress[] = []): PrisonApiAddress | undefined => {
   const activeAddresses = addresses.filter(
     address => !address.endDate || isBefore(new Date(), new Date(address.endDate)),
   )

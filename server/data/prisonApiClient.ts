@@ -19,7 +19,7 @@ import CourtCase from './interfaces/prisonApi/CourtCase'
 import OffenceHistoryDetail from './interfaces/prisonApi/OffenceHistoryDetail'
 import OffenderSentenceTerms from './interfaces/prisonApi/OffenderSentenceTerms'
 import PrisonerSentenceDetails from './interfaces/prisonApi/PrisonerSentenceDetails'
-import Address from './interfaces/prisonApi/Address'
+import PrisonApiAddress from './interfaces/prisonApi/PrisonApiAddress'
 import ReferenceCode, { ReferenceCodeDomain } from './interfaces/prisonApi/ReferenceCode'
 import { ReasonableAdjustments } from './interfaces/prisonApi/ReasonableAdjustment'
 import CourtDateResults from './interfaces/prisonApi/CourtDateResults'
@@ -181,7 +181,7 @@ export default class PrisonApiRestClient extends RestClient implements PrisonApi
   }
 
   // NB: This can return 404 for released prisoners
-  getAddresses(prisonerNumber: string): Promise<Address[] | null> {
+  getAddresses(prisonerNumber: string): Promise<PrisonApiAddress[] | null> {
     return this.getAndIgnore404({ path: `/api/offenders/${prisonerNumber}/addresses` })
   }
 
@@ -214,7 +214,7 @@ export default class PrisonApiRestClient extends RestClient implements PrisonApi
     )
   }
 
-  getAddressesForPerson(personId: number): Promise<Address[]> {
+  getAddressesForPerson(personId: number): Promise<PrisonApiAddress[]> {
     return this.get({ path: `/api/persons/${personId}/addresses` }, this.token)
   }
 

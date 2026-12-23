@@ -2,7 +2,7 @@ import { NotFound } from 'http-errors'
 import { OsAddress, OsPlacesAddressService } from '@ministryofjustice/hmpps-connect-dps-shared-items'
 import { RestClientBuilder } from '../data'
 import { PrisonApiClient } from '../data/interfaces/prisonApi/prisonApiClient'
-import Address from '../data/interfaces/prisonApi/Address'
+import PrisonApiAddress from '../data/interfaces/prisonApi/PrisonApiAddress'
 import Telephone, { AddressPhoneNumberRequest } from '../data/interfaces/prisonApi/Telephone'
 import ReferenceDataService from './referenceData/referenceDataService'
 import AddressMapper, { AddressLocation } from './mappers/addressMapper'
@@ -175,7 +175,7 @@ export default class AddressService {
     return this.personIntegrationApiClientBuilder(token).createAddress(prisonerNumber, address)
   }
 
-  public async getAddressesFromPrisonAPI(token: string, prisonerNumber: string): Promise<Address[] | null> {
+  public async getAddressesFromPrisonAPI(token: string, prisonerNumber: string): Promise<PrisonApiAddress[] | null> {
     return this.prisonApiClientBuilder(token).getAddresses(prisonerNumber)
   }
 

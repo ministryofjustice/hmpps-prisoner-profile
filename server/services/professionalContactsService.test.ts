@@ -1,6 +1,6 @@
 import { prisonApiClientMock } from '../../tests/mocks/prisonApiClientMock'
 import { prisonServiceMock } from '../../tests/mocks/prisonServiceMock'
-import Address from '../data/interfaces/prisonApi/Address'
+import PrisonApiAddress from '../data/interfaces/prisonApi/PrisonApiAddress'
 import { AgenciesEmail } from '../data/interfaces/prisonApi/Agency'
 import Telephone from '../data/interfaces/prisonApi/Telephone'
 import { PrisonApiClient } from '../data/interfaces/prisonApi/prisonApiClient'
@@ -23,7 +23,7 @@ import StaffAllocation from '../data/interfaces/keyWorkerApi/StaffAllocation'
 import type PrisonService from './prisonService'
 import ProfessionalContactsService from './professionalContactsService'
 
-const mockAddress = (overrides?: Partial<Address>): Address => ({
+const mockAddress = (overrides?: Partial<PrisonApiAddress>): PrisonApiAddress => ({
   noFixedAddress: false,
   premise: 'Address',
   primary: true,

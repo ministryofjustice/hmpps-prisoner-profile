@@ -1,7 +1,7 @@
-import AddressUsage from './AddressUsage'
-import Telephone from './Telephone'
+import PrisonApiAddressUsage from './AddressUsage'
+import PrisonApiTelephone from './Telephone'
 
-export default interface Address {
+export default interface PrisonApiAddress {
   addressId?: number
   addressType?: string
   flat?: string
@@ -18,6 +18,6 @@ export default interface Address {
   noFixedAddress: boolean
   startDate?: string
   endDate?: string
-  phones?: Telephone[]
-  addressUsages?: AddressUsage[]
+  phones?: PrisonApiTelephone[]
+  addressUsages?: PrisonApiAddressUsage[]
 }
