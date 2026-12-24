@@ -52,6 +52,7 @@ export default class AddressMapper {
       (address.postTown && (await this.getNomisCodeFromOsPlacesPostTown(address.postTown, token))) || null
 
     return {
+      ...address,
       uprn: address.uprn,
       buildingNumber: address.buildingNumber ? `${address.buildingNumber}` : null,
       subBuildingName: address.subBuildingName,
