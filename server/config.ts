@@ -453,6 +453,12 @@ export default {
     retiredFieldsAlerts: {
       enabledFrom: get('RETIRED_FIELDS_ALERTS_DECEMBER_2026_ENABLED_FROM', '2099-01-01T00:00:00'),
     },
+
+    personRecordApiAddresses: {
+      enabledPrisons: get('PERSON_RECORD_API_ADDRESSES_ENABLED_PRISONS', []) as string[],
+      enabledPrisonsByDate: get('PERSON_RECORD_API_ADDRESSES_ENABLED_PRISONS_BY_DATE', []) as string[],
+      enabledPrisonsFrom: get('PERSON_RECORD_API_ADDRESSES_ENABLED_FROM', '2099-01-01T00:00:00'),
+    },
   },
   sentry: {
     dsn: get('SENTRY_DSN', null, requiredInProduction),
