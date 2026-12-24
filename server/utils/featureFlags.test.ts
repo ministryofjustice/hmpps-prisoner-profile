@@ -3,6 +3,7 @@ import config from '../config'
 import {
   editAddressSpecificPhoneNumbersEnabled,
   offencesMoved,
+  personRecordApiAddressesEnabled,
   retiredFieldsAlertsDecember2026Enabled,
 } from './featureFlags'
 
@@ -90,6 +91,38 @@ describe('featureToggles', () => {
       config.featureToggles.offencesMoved.enabledPrisonsFrom = formatISO(subMinutes(Date.now(), 1))
 
       expect(offencesMoved('MDI')).toBeTruthy()
+    })
+  })
+
+  describe('personRecordApiAddressesEnabled', () => {
+    afterEach(() => {
+      config.featureToggles.personRecordApiAddresses.enabledPrisons = []
+      config.featureToggles.personRecordApiAddresses.enabledPrisonsByDate = []
+      config.featureToggles.personRecordApiAddresses.enabledPrisonsFrom = '2099-01-01T00:00:00'
+    })
+
+    it('is not enabled for any caseload by default', () => {
+      expect(personRecordApiAddressesEnabled('MDI')).toBeFalsy()
+    })
+
+    it('is not enabled for any caseload when the wildcard is used by date but the date has not passed', () => {
+      config.featureToggles.personRecordApiAddresses.enabledPrisonsByDate = ['***']
+      config.featureToggles.personRecordApiAddresses.enabledPrisonsFrom = formatISO(addMinutes(Date.now(), 1))
+
+      expect(personRecordApiAddressesEnabled('MDI')).toBeFalsy()
+    })
+
+    it('is enabled when caseload is listed permanently', () => {
+      config.featureToggles.personRecordApiAddresses.enabledPrisons = ['MDI']
+
+      expect(personRecordApiAddressesEnabled('MDI')).toBeTruthy()
+    })
+
+    it('is enabled when caseload is listed by date and the date has passed', () => {
+      config.featureToggles.personRecordApiAddresses.enabledPrisonsByDate = ['MDI']
+      config.featureToggles.personRecordApiAddresses.enabledPrisonsFrom = formatISO(subMinutes(Date.now(), 1))
+
+      expect(personRecordApiAddressesEnabled('MDI')).toBeTruthy()
     })
   })
 

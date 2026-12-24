@@ -42,3 +42,7 @@ export const addressContactCaseloadCheckEnabled: FeatureFlagMethod = () =>
 
 export const retiredFieldsAlertsDecember2026Enabled: FeatureFlagMethod = () =>
   isAfter(Date.now(), config.featureToggles.retiredFieldsAlerts.enabledFrom)
+
+export const personRecordApiAddressesEnabled: FeatureFlagMethod = scheduledFeatureFlag(
+  config.featureToggles.personRecordApiAddresses,
+)
