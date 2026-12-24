@@ -85,6 +85,17 @@ describe('addressService', () => {
       )
     })
 
+    /**
+     * This is only important to help us gracefully handle the transition from the old Prison API to the new
+     * Person Record API, where we want to switch to storing the raw OsAddress object in the ephemeral data store.
+     * We can remove this test once we have switched to storing the raw OsAddress object.
+     */
+    it('preserves the original postTown and country OS places fields in the  DTO', async () => {
+      const result = await addressMapper.toAddressRequestDto({ postTown: 'Y Felinheli', country: 'W' }, clientToken)
+
+      expect(result).toMatchObject({ postTown: 'Y Felinheli', country: 'W' })
+    })
+
     it('handles undefined buildingNumber', async () => {
       const result = await addressMapper.toAddressRequestDto(
         {
