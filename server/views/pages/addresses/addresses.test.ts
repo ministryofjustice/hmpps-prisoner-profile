@@ -57,7 +57,6 @@ const render = (overrides = {}) => {
     otherAddresses: [] as AddressForDisplay[],
     prisonerNumber: 'G6123VU',
     prisonerName: { firstLast: 'John Saunders' },
-    editAddressSpecificPhoneNumbersEnabled: true,
     CorePersonRecordPermission,
     isGranted: () => true,
     appInsightsWebAnalyticsEnabled: () => false,
@@ -68,19 +67,6 @@ const render = (overrides = {}) => {
 }
 
 describe('Addresses page', () => {
-  it.each([false, true])('shows stored address phone values unchanged when the flag is %s', enabled => {
-    const $ = render({ editAddressSpecificPhoneNumbersEnabled: enabled })
-    const rows = $('.govuk-summary-list__row')
-
-    expect(rows.eq(4).find('dt').text().trim()).toBe('Phone numbers')
-    expect(
-      rows
-        .eq(enabled ? 5 : 4)
-        .find('.govuk-summary-list__value')
-        .text(),
-    ).toContain('02012  345678')
-  })
-
   it('renders address details and latest-first phone actions', () => {
     const $ = render()
     const rows = $('.govuk-summary-list__row')

@@ -1,7 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import type { NextFunction, Request, Response } from 'express'
 import { OsAddress } from '@ministryofjustice/hmpps-connect-dps-shared-items'
-import config from '../../../../config'
 import { auditServiceMock } from '../../../../../tests/mocks/auditServiceMock'
 import { justifiedHighProfilePrisonerAccessSpy } from '../../../../../tests/utils/justifiedHighProfilePrisonerAccessSpy'
 import { PrisonerMockDataA } from '../../../../data/localMockData/prisoner'
@@ -42,12 +41,10 @@ describe('Address Edit Controller', () => {
   let ephemeralDataService: EphemeralDataService
   let auditService: AuditService
   let controller: AddressEditController
-  let enabledAddressPhonePrisons: string[]
 
   const justifiedHighProfilePrisonerAccess = justifiedHighProfilePrisonerAccessSpy()
 
   beforeEach(() => {
-    enabledAddressPhonePrisons = [...config.featureToggles.editAddressSpecificPhoneNumbers.enabledPrisons]
     req = {
       id: '123',
       query: {},
@@ -85,7 +82,6 @@ describe('Address Edit Controller', () => {
   })
 
   afterEach(() => {
-    config.featureToggles.editAddressSpecificPhoneNumbers.enabledPrisons = enabledAddressPhonePrisons
     jest.resetAllMocks()
   })
 
@@ -367,7 +363,6 @@ describe('Address Edit Controller', () => {
             prisonerThumbnailImageUrl: `/api/prisoner/${prisonerNumber}/image?imageId=1413311&fullSizeImage=false`,
           },
           backLinkUrl: `/prisoner/${prisonerNumber}/personal/confirm-address?address=${addressCacheId}`,
-          addPhoneNumberEnabled: false,
         })
 
         expect(auditService.sendPageView).toHaveBeenCalledWith({

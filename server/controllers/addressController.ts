@@ -4,8 +4,6 @@ import type { AuditService } from '../services/interfaces/auditService'
 import { Page } from '../services/interfaces/auditService/page'
 import AddressService from '../services/addressService'
 import { getErrorStatus } from '../utils/errorHelpers'
-import type { PrisonUser } from '../interfaces/HmppsUser'
-import { editAddressSpecificPhoneNumbersEnabled } from '../utils/featureFlags'
 
 export default class AddressController {
   constructor(
@@ -27,8 +25,6 @@ export default class AddressController {
       .filter(address => !address.primaryAddress && !address.postalAddress)
       .sort((a, b) => (b.fromDate ?? '').localeCompare(a.fromDate ?? '')) // Sort by ISO date string in reverse order
 
-    const { activeCaseLoadId } = res.locals.user as PrisonUser
-
     this.auditService
       .sendPageView({
         user: res.locals.user,
@@ -46,7 +42,6 @@ export default class AddressController {
       primaryAddress,
       mailAddress,
       otherAddresses,
-      editAddressSpecificPhoneNumbersEnabled: editAddressSpecificPhoneNumbersEnabled(activeCaseLoadId),
     })
   }
 

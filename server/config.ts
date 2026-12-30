@@ -419,12 +419,6 @@ export default {
 
     highProfilePrisonersEnabled: toBoolean(get('HIGH_PROFILE_PRISONERS_ENABLED', 'false')),
 
-    editAddressSpecificPhoneNumbers: {
-      enabledPrisons: get('EDIT_ADDRESS_SPECIFIC_PHONE_NUMBERS_ENABLED_PRISONS', []) as string[],
-      enabledPrisonsByDate: get('EDIT_ADDRESS_SPECIFIC_PHONE_NUMBERS_ENABLED_PRISONS_BY_DATE', []) as string[],
-      enabledPrisonsFrom: get('EDIT_ADDRESS_SPECIFIC_PHONE_NUMBERS_ENABLED_FROM', '2099-01-01T00:00:00'),
-    },
-
     usePersonApi: {
       religion: toBoolean(get('USE_PERSON_API_FOR_RELIGION', 'false')),
     },
