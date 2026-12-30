@@ -5,7 +5,7 @@
 {% from "../../macros/summaryCardMacro.njk" import summaryCard %}
 {% from "govuk/components/summary-list/macro.njk" import govukSummaryList %}
 
-{% set canEditAddressPhoneNumbers = editAddressSpecificPhoneNumbersEnabled and isGranted(CorePersonRecordPermission.edit_address, prisonerPermissions) %}
+{% set canEditAddressPhoneNumbers = isGranted(CorePersonRecordPermission.edit_address, prisonerPermissions) %}
 
 {% macro addressDetails(address, classes='') %}
   {% if address %}
@@ -53,21 +53,19 @@
     %}
     {% set addressUrl = '/prisoner/' + prisonerNumber + '/addresses/' + address.addressId %}
     {% set phoneNumbers = (address.addressPhoneNumbersForDisplay or []) | sort(true, true, 'createDatetime') %}
-    {% if editAddressSpecificPhoneNumbersEnabled or not phoneNumbers.length %}
-      {%
-        set _ = rows.push({
-          key: { text: 'Phone numbers' },
-          value: { text: '' if phoneNumbers.length else 'Not entered' },
-          actions: {
-            items: [{
-              href: addressUrl + '/add-address-phone-number',
-              text: 'Add a phone number',
-              visuallyHiddenText: 'for this address'
-            }]
-          } if canEditAddressPhoneNumbers and address.addressId !== undefined
-        })
-      %}
-    {% endif %}
+    {%
+      set _ = rows.push({
+        key: { text: 'Phone numbers' },
+        value: { text: '' if phoneNumbers.length else 'Not entered' },
+        actions: {
+          items: [{
+            href: addressUrl + '/add-address-phone-number',
+            text: 'Add a phone number',
+            visuallyHiddenText: 'for this address'
+          }]
+        } if canEditAddressPhoneNumbers and address.addressId !== undefined
+      })
+    %}
     {% for phone in phoneNumbers %}
       {% set phoneHtml %}
         <p class="govuk-body govuk-!-margin-0">{{ phone.typeDescription or phone.type }}</p>
@@ -81,7 +79,7 @@
       {% endset %}
       {%
         set _ = rows.push({
-          key: { text: 'Phone numbers' if not editAddressSpecificPhoneNumbersEnabled and loop.first else '' },
+          key: { text: '' },
           value: { html: phoneHtml },
           actions: {
             items: [{

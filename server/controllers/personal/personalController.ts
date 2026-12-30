@@ -1,7 +1,6 @@
 import type { RequestHandler } from 'express'
-import type { PrisonUser } from '../../interfaces/HmppsUser'
 import { mapHeaderData } from '../../mappers/headerMappers'
-import { editAddressSpecificPhoneNumbersEnabled, propertySummaryTileEnabled } from '../../utils/featureFlags'
+import { propertySummaryTileEnabled } from '../../utils/featureFlags'
 import type { AuditService } from '../../services/interfaces/auditService'
 import { Page } from '../../services/interfaces/auditService/page'
 import type CareNeedsService from '../../services/careNeedsService'
@@ -22,7 +21,6 @@ export default class PersonalController {
       const { prisonerData, inmateDetail, alertSummaryData, clientToken } = req.middleware
       const { prisonId, prisonerNumber, bookingId } = prisonerData
       const { apiErrorCallback, user, prisonerPermissions } = res.locals
-      const { activeCaseLoadId } = user as PrisonUser
 
       const prisonerPropertyServiceEnabled =
         propertySummaryTileEnabled() && isServiceEnabled('prisoner-property', res.locals.feComponents?.sharedData)
@@ -70,7 +68,6 @@ export default class PersonalController {
         careNeeds: careNeeds.filter(need => need.isOngoing).sort((a, b) => b.startDate?.localeCompare(a.startDate)),
         security: { ...personalPageData.security, xrays },
         hasPastCareNeeds: careNeeds.some(need => !need.isOngoing),
-        editAddressSpecificPhoneNumbersEnabled: editAddressSpecificPhoneNumbersEnabled(activeCaseLoadId),
         hasPersonalId,
         hasHomeOfficeId,
         useCustomErrorBanner: true,
