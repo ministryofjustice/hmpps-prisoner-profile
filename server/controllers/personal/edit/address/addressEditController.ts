@@ -113,7 +113,7 @@ export default class AddressEditController {
         this.addressService.getCityCode(address.postTownCode, clientToken),
         this.addressService.getCountyCode(address.countyCode, clientToken),
         this.addressService.getCountryCode(address.countryCode, clientToken),
-        this.addressService.getAddresses(clientToken, prisonerNumber),
+        this.addressService.getAddresses(clientToken, prisonerNumber, prisonId),
       ])
 
       this.auditService
@@ -137,8 +137,8 @@ export default class AddressEditController {
           county: countyCode?.description,
           country: countryCode?.description,
         },
-        existingPrimary: !!existingAddresses.find(a => a.primaryAddress),
-        existingPostal: !!existingAddresses.find(a => a.postalAddress),
+        existingPrimary: existingAddresses.some(a => a.primaryAddress),
+        existingPostal: existingAddresses.some(a => a.postalAddress),
         errors,
         prisonerNumber,
         backLinkUrl: `/prisoner/${prisonerNumber}/personal/confirm-address?address=${addressCacheId}`,

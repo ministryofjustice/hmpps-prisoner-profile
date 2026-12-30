@@ -664,7 +664,6 @@ describe('PersonalPageService', () => {
       await constructService().get('token', PrisonerMockDataA, permissions)
 
       expect(addressService.getAddressesForDisplay).toHaveBeenCalledWith('token', PrisonerMockDataA.prisonerNumber)
-      expect(addressService.transformAddresses).not.toHaveBeenCalled()
     })
 
     it('Provides primary or postal addresses and a total count', async () => {

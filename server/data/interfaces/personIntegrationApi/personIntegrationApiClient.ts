@@ -345,6 +345,9 @@ export interface PersonIntegrationApiClient {
     imageSource: ImageSource,
   ): Promise<void>
 
+  /**
+   * @deprecated Use `PersonApiClient.getAddresses` (Person Record API) instead
+   */
   getAddresses(prisonerNumber: string): Promise<AddressResponseDto[]>
 
   createAddress(prisonerNumber: string, address: AddressRequestDto): Promise<AddressResponseDto>

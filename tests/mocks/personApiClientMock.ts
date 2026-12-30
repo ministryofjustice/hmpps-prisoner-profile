@@ -8,6 +8,7 @@ import {
 export const personApiClientMock = (): jest.Mocked<PersonApiClient> => ({
   getReligionCodes: jest.fn().mockResolvedValue(personApiReligionCodesMock),
   getRecord: jest.fn().mockResolvedValue(mockPersonRecord),
+  getAddresses: jest.fn().mockResolvedValue([]),
   getReligionHistory: jest.fn().mockResolvedValue(mockReligionHistory),
   updateReligion: jest.fn((_prisonerNumber, _request) => Promise.resolve()),
 })

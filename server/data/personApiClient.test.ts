@@ -1,6 +1,6 @@
 import nock from 'nock'
 import config from '../config'
-import { mockPersonRecord } from './localMockData/personApi/personRecordMock'
+import { mockPersonRecord, mockPersonRecordAddresses } from './localMockData/personApi/personRecordMock'
 import { personApiReligionCodesMock, mockReligionHistory } from './localMockData/personApi/religionMocks'
 import type { PersonApiClient } from './interfaces/personApi'
 import PersonApiRestClient from './personApiClient'
@@ -56,6 +56,14 @@ describe('Person API REST Client', () => {
         return personApiClient.getReligionHistory(prisonerNumber)
       },
       response: mockReligionHistory,
+    },
+    {
+      scenario: 'prison addresses',
+      url: `/person/prison/${prisonerNumber}/addresses`,
+      callApi() {
+        return personApiClient.getAddresses(prisonerNumber)
+      },
+      response: mockPersonRecordAddresses,
     },
   ])('should call $scenario endpoint and return data unchanged', async ({ url, callApi, response }) => {
     fakePersonApi.get(url).matchHeader('authorization', `Bearer ${token}`).reply(200, response)

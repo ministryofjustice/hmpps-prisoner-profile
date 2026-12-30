@@ -438,6 +438,21 @@ describe('Address Edit Controller', () => {
           expect.objectContaining({ existingPrimary: true, existingPostal: true }),
         )
       })
+
+      it('should pass the prison ID to getAddresses so the source can be chosen by the feature flag', async () => {
+        req = { ...req, query: { address: addressCacheId } } as unknown as Request
+        ephemeralDataService.getData = jest
+          .fn()
+          .mockReturnValue({ key: addressCacheId, value: { address: addressRequest, route: 'find-uk-address' } })
+
+        await controller.displayPrimaryOrPostalAddress()(req, res, next)
+
+        expect(addressService.getAddresses).toHaveBeenCalledWith(
+          clientToken,
+          prisonerNumber,
+          PrisonerMockDataA.prisonId,
+        )
+      })
     })
 
     describe('Submitting the page', () => {

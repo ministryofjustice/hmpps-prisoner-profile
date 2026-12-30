@@ -156,6 +156,7 @@ export const services = () => {
     osPlacesAddressService,
     prisonApiClientBuilder,
     personIntegrationApiClientBuilder,
+    personApiClientBuilder,
   )
   const prisonerLocationHistoryService = new PrisonerLocationHistoryService(
     prisonApiClientBuilder,

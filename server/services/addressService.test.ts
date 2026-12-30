@@ -6,10 +6,7 @@ import { prisonApiClientMock } from '../../tests/mocks/prisonApiClientMock'
 import AddressService from './addressService'
 import { osPlacesAddressServiceMock } from '../../tests/mocks/osPlacesAddressServiceMock'
 import { mockAddresses } from '../data/localMockData/addresses'
-import {
-  AddressResponseDto,
-  PersonIntegrationApiClient,
-} from '../data/interfaces/personIntegrationApi/personIntegrationApiClient'
+import { PersonIntegrationApiClient } from '../data/interfaces/personIntegrationApi/personIntegrationApiClient'
 import { personIntegrationApiClientMock } from '../../tests/mocks/personIntegrationApiClientMock'
 import { mockAddressRequestDto, mockAddressResponseDto } from '../data/localMockData/personIntegrationApi/addresses'
 import ReferenceDataService from './referenceData/referenceDataService'
@@ -19,8 +16,13 @@ import { prisonUserMock } from '../data/localMockData/user'
 import { ReferenceDataCodeDto } from '../data/interfaces/referenceData'
 import { AddressLocation } from './mappers/addressMapper'
 import { formatDateISO } from '../utils/dateHelpers'
-import { AddressForDisplay } from './interfaces/personalPageService/PersonalPage'
 import { mockOsAddresses } from '../data/localMockData/osAddressesMock'
+import { PersonApiClient } from '../data/interfaces/personApi'
+import { personApiClientMock } from '../../tests/mocks/personApiClientMock'
+import { mapPersonIntegrationAddressToPrisonerAddress } from '../utils/mappers/prisonerAddressMapper'
+import { personRecordApiAddressesEnabled } from '../utils/featureFlags'
+
+jest.mock('../utils/featureFlags')
 
 const clientToken = 'CLIENT_TOKEN'
 
@@ -30,11 +32,13 @@ describe('addressService', () => {
   let osPlacesAddressService: OsPlacesAddressService
   let prisonApiClient: jest.Mocked<PrisonApiClient>
   let personIntegrationApiClient: PersonIntegrationApiClient
+  let personApiClient: PersonApiClient
   let addressService: AddressService
 
   beforeEach(() => {
     prisonApiClient = prisonApiClientMock()
     personIntegrationApiClient = personIntegrationApiClientMock()
+    personApiClient = personApiClientMock()
     osPlacesAddressService = osPlacesAddressServiceMock()
 
     metricsService = new MetricsService() as jest.Mocked<MetricsService>
@@ -48,6 +52,7 @@ describe('addressService', () => {
       osPlacesAddressService,
       () => prisonApiClient,
       () => personIntegrationApiClient,
+      () => personApiClient,
     )
   })
 
@@ -81,10 +86,34 @@ describe('addressService', () => {
   })
 
   describe('getAddresses', () => {
-    it('Handles address data from person integration API correctly', async () => {
+    it('Handles address data from person integration API correctly when the feature flag is off', async () => {
+      jest.mocked(personRecordApiAddressesEnabled).mockReturnValue(false)
       personIntegrationApiClient.getAddresses = jest.fn(async () => [mockAddressResponseDto])
-      const addresses = await addressService.getAddresses('token', 'A1234AA')
-      expect(addresses).toEqual([mockAddressResponseDto])
+      const addresses = await addressService.getAddresses('token', 'A1234AA', 'MDI')
+      expect(addresses).toEqual([mapPersonIntegrationAddressToPrisonerAddress(mockAddressResponseDto)])
+      expect(personApiClient.getAddresses).not.toHaveBeenCalled()
+    })
+
+    it('Gets addresses from the person API when the feature flag is on for the prison', async () => {
+      jest.mocked(personRecordApiAddressesEnabled).mockReturnValue(true)
+      personApiClient.getAddresses = jest.fn(async () => [
+        {
+          cprAddressId: 'abc',
+          status: { code: 'PM' },
+          startDate: '2020-01-01',
+        },
+      ])
+      const addresses = await addressService.getAddresses('token', 'A1234AA', 'MDI')
+      expect(personRecordApiAddressesEnabled).toHaveBeenCalledWith('MDI')
+      expect(addresses).toEqual([
+        expect.objectContaining({
+          addressId: 'abc',
+          primaryAddress: true,
+          postalAddress: true,
+          startDate: '2020-01-01',
+        }),
+      ])
+      expect(personIntegrationApiClient.getAddresses).not.toHaveBeenCalled()
     })
   })
 
@@ -168,104 +197,6 @@ describe('addressService', () => {
       const [result] = await addressService.getAddressesForDisplay('token', 'A1234AA')
 
       expect(result.addressPhoneNumbersForDisplay[0]).toEqual(expect.objectContaining({ updatedOn }))
-    })
-
-    it.each([
-      [
-        'Adds phone type reference data to the result',
-        mockAddressResponseDto,
-        {
-          addressPhoneNumbersForDisplay: [
-            {
-              id: 123,
-              type: 'HOME',
-              typeDescription: 'Home',
-              number: '012345678',
-              extension: '567',
-            },
-          ],
-        },
-      ],
-      [
-        'Handles null toDate when filtering',
-        { addressPhoneNumbers: [], toDate: null },
-        { addressPhoneNumbers: [], addressPhoneNumbersForDisplay: [], toDate: null },
-      ],
-      [
-        'Handles building number returned as building name',
-        { buildingNumber: null, buildingName: '1' },
-        { buildingName: undefined, buildingNumber: '1' },
-      ],
-      [
-        'Handles building number as part of building name',
-        { buildingNumber: null, buildingName: 'The Place, 1' },
-        { buildingName: 'The Place', buildingNumber: '1' },
-      ],
-      [
-        'Handles subBuildingName if present',
-        { buildingNumber: '1', subBuildingName: 'Flat 2', buildingName: 'The Place' },
-        { subBuildingName: 'Flat 2', buildingName: 'The Place', buildingNumber: '1' },
-      ],
-      [
-        'Splits comma separated buildingName and populates subBuildingName',
-        { buildingNumber: null, subBuildingName: null, buildingName: 'The Flat, The Place, 1' },
-        { subBuildingName: 'The Flat', buildingName: 'The Place', buildingNumber: '1' },
-      ],
-      [
-        'Handles multiple commas separating buildingName',
-        { buildingNumber: null, subBuildingName: null, buildingName: 'Thing 1, Thing 2, Thing 3, The Place, 1' },
-        { subBuildingName: 'Thing 1', buildingName: 'Thing 2, Thing 3, The Place', buildingNumber: '1' },
-      ],
-      [
-        'Handles building number and building name',
-        { buildingNumber: '1', buildingName: 'The Place' },
-        { buildingNumber: '1', buildingName: 'The Place' },
-      ],
-    ])(
-      '%s',
-      async (
-        _: string,
-        addressOverride: Partial<AddressResponseDto>,
-        addressForDisplay: Partial<AddressForDisplay>,
-      ) => {
-        referenceDataService.getActiveReferenceDataCodes = jest
-          .fn()
-          .mockResolvedValue([{ code: 'HOME', description: 'Home' }])
-
-        const addresses = await addressService.transformAddresses('token', [
-          { ...mockAddressResponseDto, ...addressOverride } as AddressResponseDto,
-        ])
-        expect(addresses).toEqual([expect.objectContaining(addressForDisplay)])
-      },
-    )
-
-    it.each([{ addressPhoneNumbers: [] }, { addressPhoneNumbers: undefined }, { addressPhoneNumbers: null }])(
-      'handles missing address phone numbers ($addressPhoneNumbers)',
-      async ({ addressPhoneNumbers }) => {
-        const [result] = await addressService.transformAddresses(clientToken, [
-          {
-            ...mockAddressResponseDto,
-            addressPhoneNumbers,
-          },
-        ])
-
-        expect(result.addressPhoneNumbersForDisplay).toEqual([])
-      },
-    )
-
-    it('preserves the API phone order for the legacy display without mutating the response', async () => {
-      const address: AddressResponseDto = {
-        ...mockAddressResponseDto,
-        addressPhoneNumbers: [
-          { ...mockAddressResponseDto.addressPhoneNumbers[0], contactId: 1 },
-          { ...mockAddressResponseDto.addressPhoneNumbers[0], contactId: 2 },
-        ],
-      }
-      const originalAddress = structuredClone(address)
-      const [result] = await addressService.transformAddresses(clientToken, [address])
-
-      expect(result.addressPhoneNumbersForDisplay.map(phone => phone.id)).toEqual([1, 2])
-      expect(address).toEqual(originalAddress)
     })
   })
 
