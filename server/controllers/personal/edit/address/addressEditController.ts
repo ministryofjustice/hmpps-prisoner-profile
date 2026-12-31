@@ -16,7 +16,6 @@ import { displayManualEditAddressHandler, submitManualEditAddressHandler } from 
 import { displayConfirmAddressHandler } from '../../../handlers/confirmAddress'
 import { displayFindUkAddressHandler, submitFindUkAddressHandler } from '../../../handlers/findUkAddress'
 import getCommonRequestData from '../../../../utils/getCommonRequestData'
-import { editAddressSpecificPhoneNumbersEnabled } from '../../../../utils/featureFlags'
 
 export default class AddressEditController {
   constructor(
@@ -144,7 +143,6 @@ export default class AddressEditController {
         backLinkUrl: `/prisoner/${prisonerNumber}/personal/confirm-address?address=${addressCacheId}`,
         breadcrumbPrisonerName: prisonerName,
         miniBannerData,
-        addPhoneNumberEnabled: editAddressSpecificPhoneNumbersEnabled((res.locals.user as PrisonUser).activeCaseLoadId),
       })
     }
   }
@@ -198,10 +196,7 @@ export default class AddressEditController {
           addressIds: [createdAddress.addressId],
         })
 
-        if (
-          req.body.submitAction === 'saveAndContinueToAddPhoneNumber' &&
-          editAddressSpecificPhoneNumbersEnabled((res.locals.user as PrisonUser).activeCaseLoadId)
-        ) {
+        if (req.body.submitAction === 'saveAndContinueToAddPhoneNumber') {
           await this.ephemeralDataService.cacheData(
             { completedAddressId: createdAddress.addressId },
             addressCacheId as UUID,

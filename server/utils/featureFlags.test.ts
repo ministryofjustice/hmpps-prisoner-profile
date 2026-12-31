@@ -1,45 +1,8 @@
 import { addMinutes, formatISO, subMinutes } from 'date-fns'
 import config from '../config'
-import {
-  editAddressSpecificPhoneNumbersEnabled,
-  offencesMoved,
-  personRecordApiAddressesEnabled,
-  retiredFieldsAlertsDecember2026Enabled,
-} from './featureFlags'
+import { offencesMoved, personRecordApiAddressesEnabled, retiredFieldsAlertsDecember2026Enabled } from './featureFlags'
 
 describe('featureToggles', () => {
-  describe('editAddressSpecificPhoneNumbersEnabled', () => {
-    afterEach(() => {
-      config.featureToggles.editAddressSpecificPhoneNumbers.enabledPrisons = []
-      config.featureToggles.editAddressSpecificPhoneNumbers.enabledPrisonsByDate = []
-      config.featureToggles.editAddressSpecificPhoneNumbers.enabledPrisonsFrom = '2099-01-01T00:00:00'
-    })
-
-    it('is not enabled by default', () => {
-      expect(editAddressSpecificPhoneNumbersEnabled('MDI')).toBeFalsy()
-    })
-
-    it('is enabled when active case load is listed as permanently enabled', () => {
-      config.featureToggles.editAddressSpecificPhoneNumbers.enabledPrisons = ['MDI']
-
-      expect(editAddressSpecificPhoneNumbersEnabled('MDI')).toBeTruthy()
-    })
-
-    it('is not enabled when active case load is listed by date but the date has not passed', () => {
-      config.featureToggles.editAddressSpecificPhoneNumbers.enabledPrisonsByDate = ['MDI']
-      config.featureToggles.editAddressSpecificPhoneNumbers.enabledPrisonsFrom = formatISO(addMinutes(Date.now(), 1))
-
-      expect(editAddressSpecificPhoneNumbersEnabled('MDI')).toBeFalsy()
-    })
-
-    it('is enabled when active case load is listed by date and the date has passed', () => {
-      config.featureToggles.editAddressSpecificPhoneNumbers.enabledPrisonsByDate = ['MDI']
-      config.featureToggles.editAddressSpecificPhoneNumbers.enabledPrisonsFrom = formatISO(subMinutes(Date.now(), 1))
-
-      expect(editAddressSpecificPhoneNumbersEnabled('MDI')).toBeTruthy()
-    })
-  })
-
   describe('offencesMoved', () => {
     afterEach(() => {
       config.featureToggles.offencesMoved.enabledPrisons = []

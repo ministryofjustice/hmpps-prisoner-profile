@@ -77,7 +77,6 @@ describe('Address controller', () => {
           primaryAddress: primaryAndPostalAddress,
           mailAddress: undefined,
           otherAddresses: [latestOtherAddress, otherAddress],
-          editAddressSpecificPhoneNumbersEnabled: expect.any(Boolean),
         }),
       )
     })

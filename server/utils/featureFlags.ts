@@ -21,10 +21,6 @@ const scheduledFeatureFlag =
     )
   }
 
-export const editAddressSpecificPhoneNumbersEnabled: FeatureFlagMethod = scheduledFeatureFlag(
-  config.featureToggles.editAddressSpecificPhoneNumbers,
-)
-
 export const appInsightsWebAnalyticsEnabled: FeatureFlagMethod = (activeCaseLoadId: string) =>
   config.featureToggles.appInsightsWebAnalyticsEnabledPrisons.includes('***') ||
   config.featureToggles.appInsightsWebAnalyticsEnabledPrisons.includes(activeCaseLoadId)

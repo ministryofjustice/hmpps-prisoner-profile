@@ -56,7 +56,6 @@ const render = (overrides = {}) => {
   const params = {
     prisonerNumber: 'A1234BC',
     addresses: Result.fulfilled({ primaryOrPostal: [address], totalActive: 2 }),
-    editAddressSpecificPhoneNumbersEnabled: true,
     CorePersonRecordPermission,
     prisonerPermissions: {},
     isGranted: (permission: CorePersonRecordPermission) => permission === CorePersonRecordPermission.edit_address,
@@ -185,9 +184,8 @@ describe('Personal page addresses', () => {
     expect($('details').text()).toContain('Not entered')
   })
 
-  it.each([false, true])('leaves the no-address display unchanged with flag %s', enabled => {
+  it('leaves the no-address display unchanged', () => {
     const $ = render({
-      editAddressSpecificPhoneNumbersEnabled: enabled,
       addresses: Result.fulfilled({ primaryOrPostal: [], totalActive: 0 }),
     })
 
@@ -195,22 +193,6 @@ describe('Personal page addresses', () => {
     expect($('#addresses').text()).toContain('No active primary or postal addresses entered.')
     expect($('[data-qa="address-phone-numbers"]')).toHaveLength(0)
     expect($('[data-qa="all-addresses-link"]')).toHaveLength(0)
-  })
-
-  it('keeps the new display without editing links when the feature flag is disabled', () => {
-    const $ = render({
-      editAddressSpecificPhoneNumbersEnabled: false,
-      addresses: Result.fulfilled({ primaryOrPostal: [{ ...address, comment: null }], totalActive: 1 }),
-    })
-
-    expect($('.hmpps-address > h2').text()).toBe('Primary and postal address')
-    expect($('details').text()).not.toContain('Address phone numbers')
-    expect($('[data-qa="address-phone-numbers"]').text()).toContain(mockHomePhone.number)
-    expect($('[data-qa="address-phone-numbers"]').text()).toContain('Extension: 567')
-    expect($('details').text()).toContain('Comments')
-    expect($('details').text()).toContain('Not entered')
-    expect($('[data-qa="address-phone-numbers"]')).toHaveLength(1)
-    expect($('.hmpps-address a')).toHaveLength(0)
   })
 
   it('retains the API error display', () => {
