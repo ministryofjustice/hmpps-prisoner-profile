@@ -17,7 +17,13 @@ import { PersonalRelationshipsReferenceDataDomain } from '../data/interfaces/per
 import MetricsService from './metrics/metricsService'
 import { PrisonUser } from '../interfaces/HmppsUser'
 import { AddressForDisplay } from './interfaces/personalPageService/PersonalPage'
-import { transformPhones } from '../utils/transformPhones'
+import { PersonApiClient } from '../data/interfaces/personApi'
+import { PrisonerAddress } from './interfaces/addressService/PrisonerAddress'
+import {
+  mapPersonAddressToPrisonerAddress,
+  mapPersonIntegrationAddressToPrisonerAddress,
+} from '../utils/mappers/prisonerAddressMapper'
+import { personRecordApiAddressesEnabled } from '../utils/featureFlags'
 
 const numericStringRegex = /^[0-9]+$/i
 const buildingNumberAtEndOfStringRegex = /^(.*?),? ([0-9]+)$/i
@@ -31,35 +37,20 @@ export default class AddressService {
     private readonly osPlacesAddressService: OsPlacesAddressService,
     private readonly prisonApiClientBuilder: RestClientBuilder<PrisonApiClient>,
     private readonly personIntegrationApiClientBuilder: RestClientBuilder<PersonIntegrationApiClient>,
+    private readonly personApiClientBuilder: RestClientBuilder<PersonApiClient>,
   ) {
     this.addressMapper = new AddressMapper(referenceDataService)
   }
 
-  public async getAddresses(token: string, prisonerNumber: string): Promise<AddressResponseDto[]> {
-    return this.personIntegrationApiClientBuilder(token).getAddresses(prisonerNumber)
-  }
+  public async getAddresses(token: string, prisonerNumber: string, prisonId: string): Promise<PrisonerAddress[]> {
+    if (personRecordApiAddressesEnabled(prisonId)) {
+      const addresses = await this.personApiClientBuilder(token).getAddresses(prisonerNumber)
+      return (addresses ?? []).map(mapPersonAddressToPrisonerAddress)
+    }
 
-  async transformAddresses(token: string, addresses: AddressResponseDto[]): Promise<AddressForDisplay[]> {
-    const phoneTypes = await this.referenceDataService.getActiveReferenceDataCodes(
-      CorePersonRecordReferenceDataDomain.phoneTypes,
-      token,
-    )
-    return this.filterAndSortActiveAddresses(
-      addresses?.map(address => {
-        const buildingNumber = this.getBuildingNumberForDisplay(address.buildingNumber, address.buildingName)?.trim()
-        const buildingName = this.getBuildingNameForDisplay(address.buildingNumber, address.buildingName)?.trim()
-        const buildingParts = !address.subBuildingName && buildingName?.split(',')
-        const phoneNumbers = address.addressPhoneNumbers ?? []
-        return {
-          ...address,
-          buildingNumber,
-          subBuildingName: address.subBuildingName || (buildingParts?.length > 1 ? buildingParts[0]?.trim() : null),
-          buildingName: buildingParts?.length > 1 ? buildingParts.slice(1)?.join(',')?.trim() : buildingName,
-          addressTypes: address.addressTypes.filter(type => type.active),
-          addressPhoneNumbersForDisplay: transformPhones(phoneNumbers, phoneTypes),
-        } as AddressForDisplay
-      }) ?? [],
-    )
+    // deprecated path; still in-use until full Person Record API switchover is complete
+    const addresses = await this.personIntegrationApiClientBuilder(token).getAddresses(prisonerNumber)
+    return (addresses ?? []).map(mapPersonIntegrationAddressToPrisonerAddress)
   }
 
   async getAddressesForDisplay(token: string, prisonerNumber: string): Promise<AddressForDisplay[]> {

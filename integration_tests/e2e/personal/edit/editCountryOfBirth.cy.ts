@@ -23,6 +23,7 @@ context('Edit city or town of birth', () => {
         domain: 'COUNTRY',
         referenceData: CountryReferenceDataCodesMock,
       })
+      cy.refreshReferenceData('COUNTRY')
     },
     editUrl: `prisoner/${prisonerNumber}/personal/country-of-birth`,
     editPageWithTitle: EditPage,

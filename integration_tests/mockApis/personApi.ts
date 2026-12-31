@@ -1,8 +1,13 @@
 import type { SuperAgentRequest } from 'superagent'
 import { stubGetWithBody } from './utils'
 import { stubFor, stubPing } from './wiremock'
-import type { PersonRecord, ReligionHistoryItem, UpdateReligionRequest } from '../../server/data/interfaces/personApi'
-import { mockPersonRecord } from '../../server/data/localMockData/personApi/personRecordMock'
+import type {
+  PersonRecord,
+  PersonRecordAddressResponseDto,
+  ReligionHistoryItem,
+  UpdateReligionRequest,
+} from '../../server/data/interfaces/personApi'
+import { mockPersonRecord, mockPersonRecordAddresses } from '../../server/data/localMockData/personApi/personRecordMock'
 import { personApiReligionCodesMock } from '../../server/data/localMockData/personApi/religionMocks'
 
 export default {
@@ -43,6 +48,18 @@ export default {
       },
     })
   },
+
+  stubPersonApiGetAddresses: ({
+    prisonerNumber,
+    response = mockPersonRecordAddresses,
+  }: {
+    prisonerNumber: string
+    response?: PersonRecordAddressResponseDto[]
+  }) =>
+    stubGetWithBody({
+      path: `/personRecord/person/prison/${prisonerNumber}/addresses`,
+      body: response,
+    }),
 
   stubPersonApiGetRecordNotFound: ({ prisonerNumber }: { prisonerNumber: string }) =>
     stubFor({

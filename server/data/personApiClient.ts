@@ -5,6 +5,7 @@ import type {
   PersonApiClient,
   PersonApiReferenceDataCode,
   PersonRecord,
+  PersonRecordAddressResponseDto,
   ReligionHistoryItem,
   UpdateReligionRequest,
 } from './interfaces/personApi'
@@ -20,6 +21,10 @@ export default class PersonApiRestClient extends RestClient implements PersonApi
 
   getRecord(prisonerNumber: string): Promise<PersonRecord> {
     return this.get({ path: `/person/prison/${encodeURIComponent(prisonerNumber)}` }, this.token)
+  }
+
+  getAddresses(prisonerNumber: string): Promise<PersonRecordAddressResponseDto[]> {
+    return this.get({ path: `/person/prison/${encodeURIComponent(prisonerNumber)}/addresses` }, this.token)
   }
 
   getReligionHistory(prisonerNumber: string): Promise<ReligionHistoryItem[]> {
